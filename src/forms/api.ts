@@ -1,15 +1,15 @@
 import { post } from "@/api";
 
-import type { User, WithId } from "@/types";
+import type { UserIdentity } from "@/types";
 import type { LogInFormValues, SignUpFormValues } from "./types";
 
 export const submitSignUpForm = (
   formData: Omit<SignUpFormValues, "confirmPassword">,
 ) =>
-  post<Omit<SignUpFormValues, "confirmPassword">, WithId<User>>(
+  post<Omit<SignUpFormValues, "confirmPassword">, UserIdentity>(
     "auth/signup",
     formData,
   );
 
 export const submitLogInForm = (formData: LogInFormValues) =>
-  post<LogInFormValues, WithId<User>>("auth/login", formData);
+  post<LogInFormValues, UserIdentity>("auth/login", formData);

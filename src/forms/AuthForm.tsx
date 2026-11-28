@@ -6,8 +6,6 @@ import Input from "@/components/Input";
 
 import { AuthContext } from "@/contexts/Auth/AuthContext";
 
-import type { User, WithId } from "@/types";
-
 import { submitLogInForm, submitSignUpForm } from './api'
 
 const AuthForm = ({
@@ -17,7 +15,7 @@ const AuthForm = ({
   signUp?: boolean;
   className?: string;
 }) => {
-  const { setUser } = use(AuthContext)
+  const { setUser, setAvailableYears } = use(AuthContext)
   const [signUp, setSignUp] = useState(_signUp)
   const [error, setError] = useState<string | null>(null)
 
@@ -33,8 +31,7 @@ const AuthForm = ({
       return setError("Passwords do not match.")
     }
 
-    let userTransaction: () => Promise<WithId<User>>;
-
+    let userTransaction;
     if (formData.email) {
       userTransaction = () => submitSignUpForm({
         username: formData.username,
@@ -49,7 +46,10 @@ const AuthForm = ({
     }
 
     userTransaction()
-      .then(setUser)
+      .then(response => {
+        setUser(response.user)
+        setAvailableYears(response.availableYears)
+      })
       .catch(err => setError(err.message))
   }
 

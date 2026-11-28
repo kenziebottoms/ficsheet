@@ -7,7 +7,7 @@ import { hashPassword } from "./password.ts";
 import { insertUser, selectAvailableYears } from "../../db/queries.ts";
 import type { ApiError } from "../../types.ts";
 
-import type { User, WithId } from "../../../src/types.ts";
+import type { User, UserIdentity, WithId } from "../../../src/types.ts";
 import type { SignUpFormValues } from "../../../src/forms/types.js";
 
 /** Root URL: /api/auth */
@@ -35,10 +35,18 @@ authRouter.post("/login", (req, res) => {
         }
 
         console.log("setting cookie");
-        return res.cookie("jwt", token, { signed: true }).status(200).json({
-          id: user.id,
-          username: user.username,
-        });
+        const availableYears = selectAvailableYears();
+        return res
+          .cookie("jwt", token, { signed: true })
+          .status(200)
+          .json({
+            user: {
+              id: user.id,
+              email: user.email,
+              username: user.username,
+            },
+            availableYears,
+          } as UserIdentity);
       },
     );
   })(req, res);
@@ -59,9 +67,13 @@ authRouter.post("/signup", function (req, res) {
         hashedPassword: hash,
       });
       return res.status(201).json({
-        id: user.id,
-        username: user.username,
-      });
+        user: {
+          id: user.id,
+          email: user.email,
+          username: user.username,
+        },
+        availableYears: [],
+      } as UserIdentity);
     })
     .catch((err: ApiError) => res.status(err.status).json(err));
 });
@@ -82,7 +94,7 @@ authRouter.get("/me", (req, res) => {
   return res.status(200).json({
     user: req.user,
     availableYears,
-  });
+  } as UserIdentity);
 });
 
 /**

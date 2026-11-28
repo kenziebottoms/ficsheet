@@ -163,3 +163,8 @@ export type DataCache = {
   runningTotal: RunningTotal[];
   refreshData: (year?: number) => void;
 };
+
+export type UserIdentity = {
+  user: WithId<User>;
+  availableYears: number[];
+};
