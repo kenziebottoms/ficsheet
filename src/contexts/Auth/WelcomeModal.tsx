@@ -22,9 +22,9 @@ const WelcomeModal = ({
       className='bg-zinc-800'
       signUp={activeFormType === 'signup'}
     />}
-    {activeFormType == null && <>
+    {activeFormType == null && <div className='flex flex-col gap-2 items-center'>
       <div className="text-lg text-center mb-2">Are you new here?</div>
-      <div className='bg-zinc-900 p-2 rounded-lg flex flex-row flex-wrap items-stretch gap-2'>
+      <div className='w-full bg-zinc-900 p-2 rounded-lg flex flex-row flex-wrap items-stretch gap-2'>
         <Button
           style="secondary"
           icon={Login}
@@ -41,16 +41,16 @@ const WelcomeModal = ({
         >
           Sign up
         </Button>
-        <Button
-          style="subtle"
-          onClick={() => setOpen(false)}
-          icon={Visibility}
-          className='grow h-20'
-        >
-          Guest mode
-        </Button>
       </div>
-    </>}
+      <Button
+        style="subtle"
+        onClick={() => setOpen(false)}
+        icon={Visibility}
+        className='grow h-12'
+      >
+        Continue in guest mode
+      </Button>
+    </div>}
   </Modal>
 }
 

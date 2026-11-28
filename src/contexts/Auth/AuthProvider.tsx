@@ -31,7 +31,9 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
         open={showWelcomeModal}
         setOpen={setShowWelcomeModal}
       />}
-      {children}
+      <div className={(user == null && showWelcomeModal) ? "blur-md" : ""}>
+        {children}
+      </div>
     </AuthContext.Provider>
   );
 }

@@ -1,19 +1,19 @@
+import { use } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 
-import { AuthProvider } from '@/contexts/Auth/AuthProvider'
+import { AuthContext } from '@/contexts/Auth/AuthContext'
 
 import AdminPanel from './AdminPanel'
 import App from './App'
 
 const Router = () => {
-  return <AuthProvider>
-    <BrowserRouter>
-      <Routes>
-        {import.meta.env.DEV && <Route path="admin" element={<AdminPanel />} />}
-        <Route index path="*" element={<App />} />
-      </Routes>
-    </BrowserRouter>
-  </AuthProvider>
+  const { user } = use(AuthContext)
+  return <BrowserRouter>
+    <Routes>
+      {import.meta.env.DEV && user != null && <Route path="admin" element={<AdminPanel />} />}
+      <Route index path="*" element={<App />} />
+    </Routes>
+  </BrowserRouter>
 }
 
 export default Router
