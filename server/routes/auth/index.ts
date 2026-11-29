@@ -2,7 +2,7 @@ import express from "express";
 import jwt from "jsonwebtoken";
 
 import passport from "./passportStrategy.ts";
-import { hashPassword } from "./password.ts";
+import { hashPassword } from "./utils.ts";
 
 import { insertUser, selectAvailableYears } from "../../db/queries.ts";
 import type { ApiError } from "../../types.ts";

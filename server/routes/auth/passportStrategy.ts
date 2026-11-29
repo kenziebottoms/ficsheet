@@ -3,7 +3,7 @@ import { selectUserByUsername } from "../../db/queries.ts";
 import type { User, WithId } from "../../../src/types.ts";
 import type { ApiError, PassportCallback } from "../../types.ts";
 
-import { verifyPassword } from "./password.ts";
+import { verifyPassword } from "./utils.ts";
 
 var passport = require("passport");
 var LocalStrategy = require("passport-local");
