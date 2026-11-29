@@ -84,12 +84,16 @@ export const selectDailyTotals = (year: number) =>
 export const selectFandoms = (year?: number) =>
   get<Fandom[]>(`${year ? `year/${year}/` : ""}fandoms`);
 export const selectGoals = (year: number | null, queryParams = "") =>
-  get<WithId<Goal>[]>(`${year ? `year/${year}/` : ""}goals${queryParams}`);
+  get<WithId<WithUserId<Goal>>[]>(
+    `${year ? `year/${year}/` : ""}goals${queryParams}`,
+  );
 export const selectUsers = (queryParams = "") =>
   get<WithId<User>[]>(`users${queryParams}`);
 export const selectShips = () => get<Ship[]>(`ships`);
 export const selectFics = (year: number | null, queryParams = "") =>
-  get<WithId<Fic>[]>(`${year ? `year/${year}/` : ""}fics${queryParams}`);
+  get<WithId<WithUserId<Fic>>[]>(
+    `${year ? `year/${year}/` : ""}fics${queryParams}`,
+  );
 
 export const selectRunningTotal = (year?: number) =>
   get<RunningTotal[]>(`${year ? `year/${year}/` : ""}runningTotal`);

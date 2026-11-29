@@ -29,7 +29,7 @@ export const selectGoals = (
   orderClause = "ORDER BY goal.start_date ASC",
 ): WithId<Goal>[] => {
   const goals = select<WithId<Goal>>(
-    `goal.id, goal.name, goal.color, goal.fic_id AS ficId, \
+    `goal.id, goal.userId, goal.name, goal.color, goal.fic_id AS ficId, \
     goal.fandom, goal.ship, goal_fic.name as fic, \
     goal.start_date as startDate, goal.end_date as endDate, \
     goal.target_word_count as targetWordCount, \
