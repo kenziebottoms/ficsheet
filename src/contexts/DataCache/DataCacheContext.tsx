@@ -1,5 +1,5 @@
 import { createContext } from "react";
 
-import type { DataCache } from "@/types";
+import type { DataCacheValue } from "./types";
 
-export const DataCacheContext = createContext({} as DataCache)
+export const DataCacheContext = createContext({} as DataCacheValue)

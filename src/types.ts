@@ -1,7 +1,3 @@
-/**
- * Non-referential types, alphabetical
- */
-
 export type Bin = {
   bin: string;
   count: number;
@@ -128,24 +124,4 @@ export type WordCountEntry = {
   ship?: string | null;
   ficId?: number | null;
   count: number;
-};
-
-/**
- * Referential types
- */
-export type DataCache = {
-  year: number;
-  dailyEntries: WithId<WordCountEntry>[];
-  dailyTotals: DailyTotal[];
-  fandoms: Fandom[];
-  fics: WithId<Fic>[];
-  allFics: WithId<Fic>[];
-  goals: WithId<Goal>[];
-  runningTotal: RunningTotal[];
-  refreshData: (year?: number) => void;
-};
-
-export type UserIdentity = {
-  user: WithId<User>;
-  availableYears: number[];
 };

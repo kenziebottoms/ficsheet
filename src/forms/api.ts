@@ -1,10 +1,11 @@
 import { post, put, restDelete } from "@/api";
 
-import type { Fic, Goal, UserIdentity, WithId, WordCountEntry } from "@/types";
+import type { Fic, Goal, WithId, WordCountEntry } from "@/types";
 import type {
   EntryFormValues,
   LogInFormValues,
   SignUpFormValues,
+  UserIdentity,
 } from "./types";
 
 /** AuthForm */

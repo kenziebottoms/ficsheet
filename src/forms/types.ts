@@ -1,3 +1,5 @@
+import type { User, WithId } from "@/types";
+
 export type AuthFormVariant = "login" | "signup";
 
 export type EntryFormValues = {
@@ -18,4 +20,9 @@ export type LogInFormValues = {
 export type SignUpFormValues = LogInFormValues & {
   email: string;
   confirmPassword: string;
+};
+
+export type UserIdentity = {
+  user: WithId<User>;
+  availableYears: number[];
 };
