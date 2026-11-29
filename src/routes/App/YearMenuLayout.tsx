@@ -12,7 +12,7 @@ import YearNavMenu from '@/components/YearNavMenu';
 import { AuthContext } from '@/contexts/Auth/AuthContext';
 
 const YearMenuLayout = () => {
-  const { user, setUser, showAuthForm } = use(AuthContext)
+  const { user, showAuthForm } = use(AuthContext)
 
   return <div className='w-100vw h-full'>
     <div className="w-full flex flex-col gap-2 sm:flex-row items-center justify-between pt-2 pr-2">
@@ -62,7 +62,7 @@ const YearMenuLayout = () => {
         small
         icon={Logout}
         className="whitespace-nowrap"
-        onClick={() => logOut().then(() => setUser(null))}
+        onClick={() => logOut().then(() => location.reload())}
       >
         Log out
       </Button>}
