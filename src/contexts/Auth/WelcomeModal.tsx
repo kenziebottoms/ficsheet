@@ -4,6 +4,7 @@ import { Login, PersonAdd, Visibility } from '@mui/icons-material';
 import Button from '@/components/Button'
 import Modal from '@/components/Modal'
 import AuthForm from '@/forms/AuthForm';
+import type { AuthFormVariant } from '@/forms/types';
 
 import { AuthContext } from './AuthContext';
 
@@ -14,7 +15,7 @@ const WelcomeModal = ({
 }: {
   open: boolean;
   setOpen: (newOpen: boolean) => void;
-  activeFormType: 'signup' | 'login' | null;
+  activeFormType: AuthFormVariant | null;
 }) => {
   const { showAuthForm } = use(AuthContext)
 

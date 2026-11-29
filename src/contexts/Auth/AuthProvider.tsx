@@ -12,7 +12,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
   const [user, setUser] = useState<WithId<User> | null>(null)
   const [availableYears, setAvailableYears] = useState<number[]>([])
   const [showWelcomeModal, setShowWelcomeModal] = useState(true)
-  const [activeFormType, setActiveFormType] = useState<'signup' | 'login' | null>(null);
+  const [activeFormType, setActiveFormType] = useState<AuthFormVariant | null>(null);
 
   const showAuthForm = (formType: AuthFormVariant | null) => {
     setShowWelcomeModal(true)
