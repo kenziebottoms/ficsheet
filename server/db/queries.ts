@@ -17,10 +17,24 @@ export const db = new DatabaseSync("ficsheet.sqlite");
 
 export const selectEntries = (
   whereClause = "",
+  orderClause = "",
   userId: number,
 ): WithId<WordCountEntry>[] => {
+  const userWhereClause = `word_count.userId = ${userId}`;
   const entries = select<WithId<WordCountEntry>>(
-    `word_count.id, word_count.userId, date, fic_id as ficId, IIF(fic_id, fic_table.name, word_count.fic) as fic, IIF(fic_id, fic_table.ship, null) as ship, IIF(fic_id, fic_table.fandom, word_count.fandom) as fandom, count from word_count LEFT JOIN fic as fic_table ON fic_table.id = fic_id ${whereClause ? `${whereClause} AND word_count.userId = ${userId}` : `WHERE word_count.userId = ${userId}`}`,
+    `word_count.id, word_count.userId, date, fic_id as ficId, \
+    IIF(fic_id, fic_table.name, word_count.fic) as fic, \
+    IIF(fic_id, fic_table.ship, null) as ship, \
+    IIF(fic_id, fic_table.fandom, word_count.fandom) as fandom, count \
+    FROM word_count \
+    LEFT JOIN fic as fic_table ON \
+    fic_table.id = fic_id \
+    ${
+      whereClause
+        ? `${whereClause} AND ${userWhereClause}`
+        : `WHERE ${userWhereClause}`
+    } \
+    ${orderClause}`,
   );
   return entries;
 };
@@ -90,7 +104,7 @@ export const getEntry = (
   id: string | number,
   userId: number,
 ): WithId<WordCountEntry> | null => {
-  const entry = selectEntries(`where word_count.id = ${id}`, userId);
+  const entry = selectEntries(`where word_count.id = ${id}`, undefined, userId);
   if (entry.length > 0) {
     return entry[0];
   }
@@ -207,7 +221,7 @@ export const getEntriesByYear = (
   year: number | string | null,
   orderClause = "ORDER BY date ASC",
   userId: number,
-) => selectEntries(`${getYearlyWhereClause(year)} ${orderClause};`, userId);
+) => selectEntries(getYearlyWhereClause(year), orderClause, userId);
 export const getFandomsByYear = (
   year: number | string | null,
   userId: number,
