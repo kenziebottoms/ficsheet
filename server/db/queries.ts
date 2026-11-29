@@ -43,30 +43,32 @@ export const selectGoals = (
   orderClause = "ORDER BY goal.start_date ASC",
   userId: number,
 ): WithId<Goal>[] => {
-  const userWhereClause = `goal.userId = ${userId}`;
   const goals = select<WithId<Goal>>(
-    `goal.id, goal.userId, goal.name, goal.color, goal.fic_id AS ficId, \
-    goal.fandom, goal.ship, goal_fic.name as fic, \
+    `goal.id, goal.userId, goal.name, goal.color, \
+    goal.fic_id AS ficId, goal.fandom, goal.ship, \
     goal.start_date as startDate, goal.end_date as endDate, \
     goal.target_word_count as targetWordCount, \
+    goal_fic.name as fic, goal_fic.userId as ficUserId,
     COALESCE(SUM(word_counts.[count]), 0) AS totalWordsWritten \
     FROM goal \
     LEFT JOIN fic goal_fic ON goal_fic.id = goal.fic_id \
     LEFT JOIN ( \
-      SELECT [count], word_count.userId, date, fic_id, fic.fandom, fic.ship \
+      SELECT [count], word_count.userId as userId, date, fic_id, fic.fandom, fic.ship \
       FROM word_count \
       JOIN fic ON fic.id = word_count.fic_id \
     ) word_counts ON ( \
-      goal_fic.userId = ${userId} AND word_counts.userId = ${userId} \
+      (word_counts.userId = ${userId}) \
       AND (word_counts.date >= goal.start_date) \
       AND (goal.end_date IS NULL OR word_counts.date <= goal.end_date) \
       AND (goal.fic_id IS NULL OR goal.fic_id = word_counts.fic_id) \
       AND (goal.fandom IS NULL OR goal.fandom = word_counts.fandom) \
       AND (goal.ship IS NULL OR goal.ship = word_counts.ship) \
     ) \
-    ${whereClause ? `${whereClause} AND ${userWhereClause}` : `WHERE ${userWhereClause}`} \
+    ${whereClause} \
     GROUP BY goal.id \
-    HAVING (goal.end_date IS NOT NULL OR totalWordsWritten < targetWordCount )\
+    HAVING (goal.userId = ${userId}) \
+    AND (goal_fic.userId = ${userId}) \
+    AND (goal.end_date IS NOT NULL OR totalWordsWritten < targetWordCount) \
     ${orderClause};`,
   );
   return goals;
@@ -253,7 +255,9 @@ export const getGoalsByYear = (
 ) => {
   const validatedYear = validateYear(year);
   return selectGoals(
-    `${getYearlyWhereClause(year, "goal.start_date")} OR (goal.start_date < '${validatedYear}-01-01' AND goal.end_date IS NULL)`,
+    validatedYear
+      ? `${getYearlyWhereClause(year, "goal.start_date")} OR (goal.start_date < '${validatedYear}-01-01' AND goal.end_date IS NULL)`
+      : "",
     orderClause,
     userId,
   );
