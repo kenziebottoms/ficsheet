@@ -7,9 +7,10 @@ import { logOut } from '@/api';
 import Button from '@/components/Button';
 import Footer from '@/components/Footer';
 import Logo from '@/components/Logo';
-import YearNavMenu from '@/components/YearNavMenu';
 
 import { AuthContext } from '@/contexts/Auth/AuthContext';
+
+import YearNavMenu from './YearNavMenu';
 
 const YearMenuLayout = () => {
   const { user, showAuthForm } = use(AuthContext)
