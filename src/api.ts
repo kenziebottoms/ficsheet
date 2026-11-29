@@ -4,7 +4,6 @@ import {
   type WordCountEntry,
   type RunningTotal,
   type DailyTotal,
-  type EntryFormValues,
   type Fic,
   type Fandom,
   type Ship,
@@ -77,7 +76,6 @@ export const importFic = (entryId: number) =>
   post<never, WithId<WordCountEntry>>(`entries/${entryId}/importFic`);
 export const importFicsForYear = (year: number) =>
   post<never, WithId<WordCountEntry>[]>(`year/${year}/entries/importFics`);
-export const deleteEntry = (id: number) => restDelete(`entries/${id}`);
 export const selectAllWordCounts = (year: number | null, queryParams = "") =>
   get<WithId<WordCountEntry>[]>(
     `${year ? `year/${year}/` : ""}entries${queryParams}`,
@@ -97,25 +95,14 @@ export const selectGoals = (year: number | null, queryParams = "") =>
   get<WithId<Goal>[]>(`${year ? `year/${year}/` : ""}goals${queryParams}`);
 export const selectUsers = (queryParams = "") =>
   get<WithId<User>[]>(`users${queryParams}`);
-export const insertGoal = (goal: Omit<Goal, "totalWordsWritten">) =>
-  post<Omit<Goal, "totalWordsWritten">, WithId<Goal>>(`goals`, goal);
-export const putGoal = (goal: WithId<Goal>) =>
-  put<WithId<Goal>, WithId<Goal>>(`goals/${goal.id}`, goal);
-export const deleteGoal = (id: number) => restDelete(`goals/${id}`);
 export const selectShips = () => get<Ship[]>(`ships`);
-export const insertFics = (fics: Fic[]) => post<Fic[], Fic[]>(`fics`, fics);
-export const putFic = (fic: Fic) => put<Fic, Fic>(`fics/${fic.id}`, fic);
 export const selectFics = (year: number | null, queryParams = "") =>
   get<WithId<Fic>[]>(`${year ? `year/${year}/` : ""}fics${queryParams}`);
-export const deleteFic = (id: number) => restDelete(`fics/${id}`);
 
 export const selectRunningTotal = (year?: number) =>
   get<RunningTotal[]>(`${year ? `year/${year}/` : ""}runningTotal`);
 export const deleteEntriesByYear = (year: number) =>
   restDelete(`year/${year}/entries`);
-
-export const submitEntryForm = (formData: EntryFormValues) =>
-  post<EntryFormValues, WithId<WordCountEntry>>(`entries/form`, formData);
 
 export const logOut = () => post(`auth/logout`);
 export const whoAmI = () =>

@@ -5,16 +5,11 @@ import { DataCacheContext } from '@/contexts/DataCache/DataCacheContext';
 
 import type { Fic } from '@/types';
 
-import Button from './Button';
-import Input from './Input';
-import { deleteFic, insertFics, putFic } from '@/api';
+import Button from '@/components/Button';
+import Input from '@/components/Input';
 
-export type FicFormValues = {
-  id?: number;
-  name: string;
-  fandom: string;
-  ship: string;
-}
+import { deleteFic, insertFics, putFic } from './api';
+
 type Props = {
   className?: string;
   values?: Partial<Fic> | null;
@@ -38,7 +33,7 @@ const FicForm = ({
     // Prevent the browser from reloading the page
     e.preventDefault();
 
-    const formData = Object.fromEntries(new FormData(e.target).entries()) as Partial<FicFormValues>;
+    const formData = Object.fromEntries(new FormData(e.target).entries()) as Record<string, string>;
     const fic: Fic = {
       id: values?.id,
       name: formData.name || '',

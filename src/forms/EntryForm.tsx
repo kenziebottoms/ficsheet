@@ -2,8 +2,6 @@ import { useState, type SubmitEventHandler } from 'react';
 import { addDays, isBefore, parse } from 'date-fns';
 import { Add, ArrowDropDown, DeleteForever, EditCalendar } from '@mui/icons-material';
 
-import { deleteEntry, submitEntryForm } from '@/api';
-
 import Button from '@/components/Button';
 import DateInput from '@/components/DateInput';
 import FicDropdown from '@/components/FicDropdown';
@@ -11,9 +9,11 @@ import Input from '@/components/Input';
 import TextArea from '@/components/TextArea';
 import Toggle from '@/components/Toggle';
 
-import type { EntryFormValues, WordCountEntry } from '@/types';
+import type { WordCountEntry } from '@/types';
 import { countWords } from '@/utils';
 
+import { deleteEntry, submitEntryForm } from './api';
+import type { EntryFormValues } from './types';
 
 type Props = {
   className?: string;

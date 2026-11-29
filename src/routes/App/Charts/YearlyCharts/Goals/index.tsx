@@ -5,10 +5,11 @@ import { isPast, parse } from 'date-fns'
 import { DataCacheContext } from '@/contexts/DataCache/DataCacheContext'
 
 import Button from '@/components/Button'
-import GoalForm from '@/components/GoalForm'
-import EntryForm from '@/components/EntryForm'
 import Modal from '@/components/Modal'
 import Toggle from '@/components/Toggle'
+
+import GoalForm from '@/forms/GoalForm'
+import EntryForm from '@/forms/EntryForm'
 
 import type { Goal, WithId, WordCountEntry } from '@/types'
 

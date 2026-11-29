@@ -6,9 +6,10 @@ import { deleteEntriesByYear, exportData } from "@/api";
 import { DataCacheContext } from "@/contexts/DataCache/DataCacheContext";
 
 import Button from "@/components/Button";
-import EntryForm from "@/components/EntryForm";
 import Modal from "@/components/Modal";
 import Toggle from "@/components/Toggle";
+
+import EntryForm from "@/forms/EntryForm";
 
 import type { WordCountEntry } from "@/types";
 
