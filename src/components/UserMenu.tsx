@@ -1,0 +1,62 @@
+import { use, useState } from "react"
+import { NavLink } from "react-router"
+import { AccountCircle, Logout, Troubleshoot, Visibility } from "@mui/icons-material"
+
+import { logOut } from "@/api"
+import Button from "@/components/Button"
+import { AuthContext } from "@/contexts/Auth/AuthContext"
+
+const UserMenu = () => {
+  const { user, showAuthForm } = use(AuthContext)
+  const [showMenu, setShowMenu] = useState(false)
+
+  if (user == null) {
+    return <Button
+      style="cautionary"
+      icon={Visibility}
+      onClick={() => showAuthForm(null)}
+      iconFirst
+      small
+    >
+      Guest Mode
+    </Button>
+  }
+
+  return <div>
+    <Button
+      icon={AccountCircle}
+      iconFirst
+      className="whitespace-nowrap"
+      style={showMenu ? "active_transparent" : "transparent"}
+      onClick={() => setShowMenu(!showMenu)}
+      small
+    >
+      {user.username}
+    </Button>
+
+    <div className={`block p-2 border border-fuchsia-300 bg-zinc-900 rounded-b-lg shadow-lg/60 absolute top-[1.85rem] right-4 w-30 max-h-80 overflow-y-auto space-y-2 transition-all duration-100 ${showMenu ? 'opacity-100 translate-y-4 z-10' : 'opacity-0 translate-y-0 -z-10'}`}>
+      {import.meta.env.DEV && user != null && <NavLink to="/admin" className="block grow-0 shrink-0">
+        <Button
+          style="transparent"
+          small
+          icon={Troubleshoot}
+          className="w-full"
+        >
+          Admin
+        </Button>
+      </NavLink>}
+
+      <Button
+        style="cautionary"
+        small
+        icon={Logout}
+        className="whitespace-nowrap"
+        onClick={() => logOut().then(() => location.reload())}
+      >
+        Log out
+      </Button>
+    </div>
+  </div>
+}
+
+export default UserMenu
