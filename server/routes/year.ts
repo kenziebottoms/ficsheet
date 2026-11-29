@@ -1,10 +1,11 @@
 import express, { type Request } from "express";
 import _ from "lodash";
 
-import {
-  type WithId,
-  type WordCountEntry,
-  type RunningTotal,
+import type {
+  WithId,
+  WordCountEntry,
+  RunningTotal,
+  User,
 } from "../../src/types.ts";
 
 import {
@@ -53,8 +54,9 @@ yearRouter.get("/dailyTotals", (req: YearRequest, res) => {
  * GET /api/year/:year/entries
  */
 yearRouter.get("/entries", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching word counts (${req.params.year})`);
-  const data = getEntriesByYear(req.params.year);
+  const data = getEntriesByYear(req.params.year, undefined, user.id);
   return res.json(data).status(200);
 });
 
@@ -71,8 +73,9 @@ yearRouter.get("/goals", (req: YearRequest, res) => {
  * POST /api/year/:year/entries/importFics
  */
 yearRouter.post("/entries/importFics", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`importing fics (${req.params.year})`);
-  const entries = getEntriesByYear(req.params.year);
+  const entries = getEntriesByYear(req.params.year, undefined, user.id);
   const results = entries.map(importFicForEntry);
   // LTTB: pattern matching
   const errors = results.filter(
@@ -104,8 +107,9 @@ yearRouter.delete("/entries", (req: YearRequest, res) => {
  * GET /api/year/:year/export
  */
 yearRouter.get("/export", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching fics (${req.params.year})`);
-  const entries = getEntriesByYear(req.params.year);
+  const entries = getEntriesByYear(req.params.year, undefined, user.id);
   const fics = getFicsByYear(req.params.year);
   const goals = getGoalsByYear(req.params.year);
   return res.json({ entries, fics, goals }).status(200);

@@ -1,13 +1,13 @@
 import { DatabaseSync } from "node:sqlite";
 
-import {
-  type WithId,
-  type Fandom,
-  type Fic,
-  type Goal,
-  type Ship,
-  type WordCountEntry,
-  type User,
+import type {
+  WithId,
+  Fandom,
+  Fic,
+  Goal,
+  Ship,
+  WordCountEntry,
+  User,
 } from "../../src/types.ts";
 
 import { validateId } from "../routes/entries.ts";
@@ -16,10 +16,11 @@ import type { ApiError, UserWithPassword } from "../types.ts";
 export const db = new DatabaseSync("ficsheet.sqlite");
 
 export const selectEntries = (
-  whereClause?: string,
+  whereClause = "",
+  userId: number,
 ): WithId<WordCountEntry>[] => {
   const entries = select<WithId<WordCountEntry>>(
-    `word_count.id, word_count.userId, date, fic_id as ficId, IIF(fic_id, fic_table.name, word_count.fic) as fic, IIF(fic_id, fic_table.ship, null) as ship, IIF(fic_id, fic_table.fandom, word_count.fandom) as fandom, count from word_count LEFT JOIN fic as fic_table ON fic_table.id = fic_id ${whereClause ?? ""}`,
+    `word_count.id, word_count.userId, date, fic_id as ficId, IIF(fic_id, fic_table.name, word_count.fic) as fic, IIF(fic_id, fic_table.ship, null) as ship, IIF(fic_id, fic_table.fandom, word_count.fandom) as fandom, count from word_count LEFT JOIN fic as fic_table ON fic_table.id = fic_id ${whereClause ? `${whereClause} AND word_count.user_id = ${userId}` : `WHERE word_count.user_id = ${userId}`}`,
   );
   return entries;
 };
@@ -84,8 +85,9 @@ export const selectAvailableYears = (): number[] => {
 
 export const getEntry = (
   id: string | number,
+  userId: number,
 ): WithId<WordCountEntry> | null => {
-  const entry = selectEntries(`where word_count.id = ${id}`);
+  const entry = selectEntries(`where word_count.id = ${id}`, userId);
   if (entry.length > 0) {
     return entry[0];
   }
@@ -94,23 +96,27 @@ export const getEntry = (
 
 export const updateEntry = (
   entry: WithId<WordCountEntry>,
+  userId: number,
 ): WithId<WordCountEntry> => {
   const { id, date, count, fic = "", fandom = "", ficId = null } = entry;
   const insert = db.prepare(
     `UPDATE word_count \
     SET date = ?, count = ?, fic = ?, fandom = ?, fic_id = ? \
-    WHERE id = ?;`,
+    WHERE id = ? AND userId = ?;`,
   );
-  insert.run(date, count, fic, fandom, ficId, id);
+  insert.run(date, count, fic, fandom, ficId, id, userId);
   return entry;
 };
 
-export const insertEntry = (entry: WordCountEntry): WithId<WordCountEntry> => {
+export const insertEntry = (
+  entry: WordCountEntry,
+  userId: number,
+): WithId<WordCountEntry> => {
   const { date, count, fic = "", fandom = "", ficId = null } = entry;
   const insert = db.prepare(
-    `INSERT INTO word_count (date, count, fic, fandom, fic_id) VALUES (?, ?, ?, ?, ?)`,
+    `INSERT INTO word_count (date, count, fic, fandom, fic_id, userId) VALUES (?, ?, ?, ?, ?, ?)`,
   );
-  const result = insert.run(date, count, fic, fandom, ficId);
+  const result = insert.run(date, count, fic, fandom, ficId, userId);
   return {
     ...entry,
     id: result.lastInsertRowid as number,
@@ -190,9 +196,10 @@ export const updateGoal = (goal: WithId<Goal>): WithId<Goal> => {
 };
 
 export const getEntriesByYear = (
-  year?: number | string | null,
+  year: number | string | null,
   orderClause = "ORDER BY date ASC",
-) => selectEntries(`${getYearlyWhereClause(year)} ${orderClause};`);
+  userId: number,
+) => selectEntries(`${getYearlyWhereClause(year)} ${orderClause};`, userId);
 export const getFandomsByYear = (year?: number | string) =>
   select<Fandom>(`fic.fandom as name, min(date) as firstWritten, max(date) as lastWritten,
     SUM(count) as totalWordsWritten \
@@ -348,6 +355,7 @@ export const getFicById = (ficId: string | number): WithId<Fic> | null => {
 
 export const importFicForEntry = (
   entry: WithId<WordCountEntry>,
+  userId: number,
 ): WithId<WordCountEntry> | ApiError => {
   const { id } = entry;
 
@@ -372,7 +380,7 @@ export const importFicForEntry = (
       ...entry,
       ficId,
     };
-    updateEntry(newEntry);
+    updateEntry(newEntry, userId);
     return newEntry;
   } else {
     return {
