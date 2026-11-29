@@ -1,6 +1,6 @@
 import { use } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
-import { Login, Logout, Troubleshoot } from '@mui/icons-material';
+import { Login, Logout, PersonAdd, Troubleshoot } from '@mui/icons-material';
 
 import { logOut } from '@/api';
 
@@ -12,7 +12,7 @@ import YearNavMenu from '@/components/YearNavMenu';
 import { AuthContext } from '@/contexts/Auth/AuthContext';
 
 const YearMenuLayout = () => {
-  const { user, setUser, setShowWelcomeModal } = use(AuthContext)
+  const { user, setUser, showAuthForm } = use(AuthContext)
 
   return <div className='w-100vw h-full'>
     <div className="w-full flex flex-col gap-2 sm:flex-row items-center justify-between pt-2 pr-2">
@@ -24,7 +24,7 @@ const YearMenuLayout = () => {
 
       <div className='grow' />
 
-      {import.meta.env.DEV && <NavLink to="/admin" className="grow-0 shrink-0">
+      {import.meta.env.DEV && user != null && <NavLink to="/admin" className="grow-0 shrink-0">
         <Button
           style="transparent"
           small
@@ -34,15 +34,28 @@ const YearMenuLayout = () => {
         </Button>
       </NavLink>}
 
-      {user == null && <Button
-        style="cautionary"
-        small
-        icon={Login}
-        className="whitespace-nowrap"
-        onClick={() => setShowWelcomeModal(true)}
-      >
-        Log in
-      </Button>}
+      <div className='grow' />
+
+      {user == null && <>
+        <Button
+          style="transparent"
+          small
+          icon={Login}
+          className="whitespace-nowrap"
+          onClick={() => showAuthForm('login')}
+        >
+          Log in
+        </Button>
+        <Button
+          style="transparent"
+          small
+          icon={PersonAdd}
+          className="whitespace-nowrap"
+          onClick={() => showAuthForm('signup')}
+        >
+          Sign up
+        </Button>
+      </>}
 
       {user != null && <Button
         style="cautionary"

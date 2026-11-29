@@ -1,3 +1,5 @@
+export type AuthFormVariant = "login" | "signup";
+
 export type LogInFormValues = {
   username: string;
   password: string;

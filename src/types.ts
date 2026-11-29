@@ -2,6 +2,8 @@
  * Non-referential types, alphabetical
  */
 
+import type { AuthFormVariant } from "@/forms/types";
+
 export type Bin = {
   bin: string;
   count: number;
@@ -150,6 +152,7 @@ export type AuthContextValue = {
   setShowWelcomeModal: (newShow: boolean) => void;
   availableYears: number[];
   setAvailableYears: (newYears: number[]) => void;
+  showAuthForm: (activeFormType: AuthFormVariant | null) => void;
 };
 
 export type DataCache = {

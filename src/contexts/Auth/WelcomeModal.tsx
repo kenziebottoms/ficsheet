@@ -1,18 +1,22 @@
-import { useState } from 'react';
+import { use } from 'react';
 import { Login, PersonAdd, Visibility } from '@mui/icons-material';
 
 import Button from '@/components/Button'
 import Modal from '@/components/Modal'
 import AuthForm from '@/forms/AuthForm';
 
+import { AuthContext } from './AuthContext';
+
 const WelcomeModal = ({
   open,
   setOpen,
+  activeFormType,
 }: {
   open: boolean;
   setOpen: (newOpen: boolean) => void;
+  activeFormType: 'signup' | 'login' | null;
 }) => {
-  const [activeFormType, setActiveFormType] = useState<'signup' | 'login' | null>(null);
+  const { showAuthForm } = use(AuthContext)
 
   return <Modal
     open={open}
@@ -29,7 +33,7 @@ const WelcomeModal = ({
           style="secondary"
           icon={Login}
           className='grow h-20'
-          onClick={() => setActiveFormType('login')}
+          onClick={() => showAuthForm('login')}
         >
           Log in
         </Button>
@@ -37,7 +41,7 @@ const WelcomeModal = ({
           style="primary"
           icon={PersonAdd}
           className='grow h-20'
-          onClick={() => setActiveFormType('signup')}
+          onClick={() => showAuthForm('signup')}
         >
           Sign up
         </Button>

@@ -8,4 +8,5 @@ export const AuthContext = createContext({
   setShowWelcomeModal: () => { },
   availableYears: [],
   setAvailableYears: () => { },
+  showAuthForm: () => { },
 } as AuthContextValue);
