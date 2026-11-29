@@ -30,7 +30,6 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
     <AuthContext.Provider value={{
       user,
       setUser,
-      setShowWelcomeModal,
       availableYears,
       setAvailableYears,
       showAuthForm,
