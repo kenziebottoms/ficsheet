@@ -1,10 +1,7 @@
 import express, { type Request } from "express";
 
-import {
-  type EntryFormValues,
-  type WithId,
-  type WordCountEntry,
-} from "../../src/types.ts";
+import type { EntryFormValues } from "../../src/forms/types.ts";
+import { type WithId, type WordCountEntry } from "../../src/types.ts";
 
 import { readJson } from "../csvHandler.ts";
 import {

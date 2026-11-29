@@ -7,8 +7,11 @@ import { hashPassword } from "./utils.ts";
 import { insertUser, selectAvailableYears } from "../../db/queries.ts";
 import type { ApiError } from "../../types.ts";
 
-import type { User, UserIdentity, WithId } from "../../../src/types.ts";
-import type { SignUpFormValues } from "../../../src/forms/types.js";
+import type { User, WithId } from "../../../src/types.ts";
+import type {
+  SignUpFormValues,
+  UserIdentity,
+} from "../../../src/forms/types.js";
 
 /** Root URL: /api/auth */
 const authRouter = express.Router();
