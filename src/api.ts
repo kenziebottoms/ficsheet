@@ -103,11 +103,8 @@ export const putGoal = (goal: WithId<Goal>) =>
   put<WithId<Goal>, WithId<Goal>>(`goals/${goal.id}`, goal);
 export const deleteGoal = (id: number) => restDelete(`goals/${id}`);
 export const selectShips = () => get<Ship[]>(`ships`);
-export const insertFics = (fics: Fic[]) => post<Fic[], Fic[]>(`fics`, fics);
-export const putFic = (fic: Fic) => put<Fic, Fic>(`fics/${fic.id}`, fic);
 export const selectFics = (year: number | null, queryParams = "") =>
   get<WithId<Fic>[]>(`${year ? `year/${year}/` : ""}fics${queryParams}`);
-export const deleteFic = (id: number) => restDelete(`fics/${id}`);
 
 export const selectRunningTotal = (year?: number) =>
   get<RunningTotal[]>(`${year ? `year/${year}/` : ""}runningTotal`);

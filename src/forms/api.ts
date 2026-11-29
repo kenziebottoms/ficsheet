@@ -1,8 +1,11 @@
-import { post } from "@/api";
+import { post, put, restDelete } from "@/api";
 
-import type { UserIdentity } from "@/types";
+import type { Fic, UserIdentity } from "@/types";
 import type { LogInFormValues, SignUpFormValues } from "./types";
 
+/** AuthForm */
+export const submitLogInForm = (formData: LogInFormValues) =>
+  post<LogInFormValues, UserIdentity>("auth/login", formData);
 export const submitSignUpForm = (
   formData: Omit<SignUpFormValues, "confirmPassword">,
 ) =>
@@ -11,5 +14,7 @@ export const submitSignUpForm = (
     formData,
   );
 
-export const submitLogInForm = (formData: LogInFormValues) =>
-  post<LogInFormValues, UserIdentity>("auth/login", formData);
+/** FicForm */
+export const insertFics = (fics: Fic[]) => post<Fic[], Fic[]>(`fics`, fics);
+export const putFic = (fic: Fic) => put<Fic, Fic>(`fics/${fic.id}`, fic);
+export const deleteFic = (id: number) => restDelete(`fics/${id}`);
