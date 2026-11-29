@@ -22,7 +22,7 @@ export const ButtonBackgroundClassNames: Record<ButtonStyle, string> = {
   subtle:
     "bg-linear-45/shorter from-zinc-600 via-zinc-400 to-zinc-600 from-20% via-80% to-90%",
   transparent: "border-2 border-pink-300",
-  active_transparent: "bg-pink-300",
+  active_transparent: "border-2 border-pink-300 bg-pink-300",
   cautionary: "border-2 border-orange-400",
 };
 
