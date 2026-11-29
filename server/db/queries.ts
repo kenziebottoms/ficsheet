@@ -20,14 +20,16 @@ export const selectEntries = (
   userId: number,
 ): WithId<WordCountEntry>[] => {
   const entries = select<WithId<WordCountEntry>>(
-    `word_count.id, word_count.userId, date, fic_id as ficId, IIF(fic_id, fic_table.name, word_count.fic) as fic, IIF(fic_id, fic_table.ship, null) as ship, IIF(fic_id, fic_table.fandom, word_count.fandom) as fandom, count from word_count LEFT JOIN fic as fic_table ON fic_table.id = fic_id ${whereClause ? `${whereClause} AND word_count.user_id = ${userId}` : `WHERE word_count.user_id = ${userId}`}`,
+    `word_count.id, word_count.userId, date, fic_id as ficId, IIF(fic_id, fic_table.name, word_count.fic) as fic, IIF(fic_id, fic_table.ship, null) as ship, IIF(fic_id, fic_table.fandom, word_count.fandom) as fandom, count from word_count LEFT JOIN fic as fic_table ON fic_table.id = fic_id ${whereClause ? `${whereClause} AND word_count.userId = ${userId}` : `WHERE word_count.userId = ${userId}`}`,
   );
   return entries;
 };
 export const selectGoals = (
   whereClause = "",
   orderClause = "ORDER BY goal.start_date ASC",
+  userId: number,
 ): WithId<Goal>[] => {
+  const userWhereClause = `goal.userId = ${userId}`;
   const goals = select<WithId<Goal>>(
     `goal.id, goal.userId, goal.name, goal.color, goal.fic_id AS ficId, \
     goal.fandom, goal.ship, goal_fic.name as fic, \
@@ -37,17 +39,18 @@ export const selectGoals = (
     FROM goal \
     LEFT JOIN fic goal_fic ON goal_fic.id = goal.fic_id \
     LEFT JOIN ( \
-      SELECT [count], date, fic_id, fic.fandom, fic.ship \
+      SELECT [count], word_count.userId, date, fic_id, fic.fandom, fic.ship \
       FROM word_count \
       JOIN fic ON fic.id = word_count.fic_id \
     ) word_counts ON ( \
-      (word_counts.date >= goal.start_date) \
+      goal_fic.userId = ${userId} AND word_counts.userId = ${userId} \
+      AND (word_counts.date >= goal.start_date) \
       AND (goal.end_date IS NULL OR word_counts.date <= goal.end_date) \
       AND (goal.fic_id IS NULL OR goal.fic_id = word_counts.fic_id) \
       AND (goal.fandom IS NULL OR goal.fandom = word_counts.fandom) \
       AND (goal.ship IS NULL OR goal.ship = word_counts.ship) \
     ) \
-    ${whereClause} \
+    ${whereClause ? `${whereClause} AND ${userWhereClause}` : `WHERE ${userWhereClause}`} \
     GROUP BY goal.id \
     HAVING (goal.end_date IS NOT NULL OR totalWordsWritten < targetWordCount )\
     ${orderClause};`,
@@ -76,9 +79,9 @@ export const selectUserByUsername = (
   return null;
 };
 
-export const selectAvailableYears = (): number[] => {
+export const selectAvailableYears = (userId: number): number[] => {
   const data = select<{ year: string }>(
-    `DISTINCT strftime('%Y', date) as year FROM word_count ORDER BY year DESC`,
+    `DISTINCT strftime('%Y', date) as year FROM word_count WHERE word_count.userId = ${userId} ORDER BY year DESC`,
   );
   return data.map(({ year }) => parseInt(year, 10));
 };
@@ -123,7 +126,7 @@ export const insertEntry = (
   };
 };
 
-export const insertGoal = (goal: Goal): WithId<Goal> => {
+export const insertGoal = (goal: Goal, userId: number): WithId<Goal> => {
   const {
     name,
     fandom = null,
@@ -135,7 +138,7 @@ export const insertGoal = (goal: Goal): WithId<Goal> => {
     color,
   } = goal;
   const insert = db.prepare(
-    `INSERT INTO goal (name, start_date, end_date, fandom, fic_id, ship, target_word_count, color) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO goal (name, start_date, end_date, fandom, fic_id, ship, target_word_count, color, userId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   const result = insert.run(
     name,
@@ -146,6 +149,7 @@ export const insertGoal = (goal: Goal): WithId<Goal> => {
     ship,
     targetWordCount,
     color,
+    userId,
   );
   return {
     ...goal,
@@ -166,7 +170,10 @@ export const insertUser = (user: UserWithPassword): WithId<User> => {
   };
 };
 
-export const updateGoal = (goal: WithId<Goal>): WithId<Goal> => {
+export const updateGoal = (
+  goal: WithId<Goal>,
+  userId: number,
+): WithId<Goal> => {
   const {
     id,
     name,
@@ -179,7 +186,7 @@ export const updateGoal = (goal: WithId<Goal>): WithId<Goal> => {
     color,
   } = goal;
   const update = db.prepare(
-    `UPDATE goal SET name = ?, start_date = ?, end_date = ?, fandom = ?, fic_id = ?, ship = ?, target_word_count = ?, color = ? WHERE id = ?;`,
+    `UPDATE goal SET name = ?, start_date = ?, end_date = ?, fandom = ?, fic_id = ?, ship = ?, target_word_count = ?, color = ? WHERE id = ? and userId = ?;`,
   );
   update.run(
     name,
@@ -191,6 +198,7 @@ export const updateGoal = (goal: WithId<Goal>): WithId<Goal> => {
     targetWordCount,
     color,
     id,
+    userId,
   );
   return goal;
 };
@@ -200,75 +208,100 @@ export const getEntriesByYear = (
   orderClause = "ORDER BY date ASC",
   userId: number,
 ) => selectEntries(`${getYearlyWhereClause(year)} ${orderClause};`, userId);
-export const getFandomsByYear = (year?: number | string) =>
+export const getFandomsByYear = (
+  year: number | string | null,
+  userId: number,
+) =>
   select<Fandom>(`fic.fandom as name, min(date) as firstWritten, max(date) as lastWritten,
     SUM(count) as totalWordsWritten \
     FROM word_count JOIN fic ON word_count.fic_id = fic.id \
-    ${getYearlyWhereClause(year)} GROUP BY fic.fandom ORDER BY fic.fandom ASC`);
-export const getFicsByYear = (year?: number | string) =>
-  select<WithId<Fic>>(
+    ${getYearlyWhereClause(year)} \
+    AND word_count.userId = ${userId} AND fic.userId = ${userId} \
+    GROUP BY fic.fandom ORDER BY fic.fandom ASC`);
+export const getFicsByYear = (year: number | string | null, userId: number) => {
+  const initialWhereClause = getYearlyWhereClause(year);
+  const userWhereClause = `word_count.userId = ${userId} AND fic.userId = ${userId}`;
+  const whereClause = initialWhereClause
+    ? `${initialWhereClause} AND ${userWhereClause}`
+    : `WHERE ${userWhereClause}`;
+  return select<WithId<Fic>>(
     `fic.*, min(date) as firstWritten, max(date) as lastWritten,
     SUM(count) as totalWordsWritten \
     FROM word_count JOIN fic ON word_count.fic_id = fic.id \
-    ${getYearlyWhereClause(year)} GROUP BY fic.id ORDER BY name ASC`,
+    ${whereClause} \
+    GROUP BY fic.id ORDER BY name ASC`,
   );
+};
 export const getGoalsByYear = (
   year: number | string | null,
   orderClause = "ORDER BY goal.start_date ASC",
+  userId: number,
 ) => {
   const validatedYear = validateYear(year);
   return selectGoals(
     `${getYearlyWhereClause(year, "goal.start_date")} OR (goal.start_date < '${validatedYear}-01-01' AND goal.end_date IS NULL)`,
     orderClause,
+    userId,
   );
 };
-export const getAllFics = (orderClause = `ORDER BY fic.id ASC`) =>
-  select<WithId<Fic>>(`* FROM fic ${orderClause};`);
-export const getAllShips = () =>
+export const getAllFics = (
+  orderClause = `ORDER BY fic.id ASC`,
+  userId: number,
+) => select<WithId<Fic>>(`* FROM fic WHERE userId = ${userId} ${orderClause};`);
+export const getAllShips = (userId: number) =>
   select<Ship>(
     `ship as name, fic.fandom, SUM(count) as totalWordsWritten, min(date) as firstWritten, max(date) as lastWritten \
-    from fic JOIN word_count on word_count.fic_id = fic.id WHERE ship NOT null GROUP BY ship ORDER BY totalWordsWritten DESC`,
+    from fic JOIN word_count on word_count.fic_id = fic.id \
+    WHERE ship NOT null \
+    AND word_count.userId = ${userId} AND fic.userId = ${userId} \
+    GROUP BY ship ORDER BY totalWordsWritten DESC`,
   );
 export const insertFic = (
   fic: Pick<Fic, "name" | "fandom" | "ship">,
+  userId: number,
 ): number | null => {
   console.log("inserting fic", fic);
   const { name, fandom, ship = null } = fic;
   const insert = db.prepare(
-    `INSERT INTO fic (name, fandom, ship) VALUES (?, ?, ?)`,
+    `INSERT INTO fic (name, fandom, ship, userId) VALUES (?, ?, ?, ?)`,
   );
-  const ficId = insert.run(name, fandom, ship).lastInsertRowid as number;
+  const ficId = insert.run(name, fandom, ship, userId)
+    .lastInsertRowid as number;
   return ficId;
 };
 
-export const updateFic = (fic: WithId<Fic>): WithId<Fic> => {
+export const updateFic = (fic: WithId<Fic>, userId: number): WithId<Fic> => {
   console.log("updating fic", fic);
   const { id, name, fandom, ship = null } = fic;
   const insert = db.prepare(
     `UPDATE fic \
     SET name = ?, fandom = ?, ship = ?
-    WHERE id = ?;`,
+    WHERE id = ? and userId = ?;`,
   );
-  insert.run(name, fandom, ship, id);
+  insert.run(name, fandom, ship, id, userId);
   return fic;
 };
 
-export const deleteEntry = (id: string) => {
-  const deleteQuery = db.prepare(`DELETE FROM word_count WHERE id = ?`);
-  deleteQuery.run(id);
+export const deleteEntry = (id: string, userId: number) => {
+  const deleteQuery = db.prepare(
+    `DELETE FROM word_count WHERE id = ? and userId = ?`,
+  );
+  deleteQuery.run(id, userId);
 };
-export const deleteFic = (id: string) => {
-  const deleteQuery = db.prepare(`DELETE FROM fic WHERE id = ?`);
-  deleteQuery.run(id);
+export const deleteFic = (id: string, userId: number) => {
+  const deleteQuery = db.prepare(`DELETE FROM fic WHERE id = ? and userId = ?`);
+  deleteQuery.run(id, userId);
 };
-export const deleteGoal = (id: string) => {
-  const deleteQuery = db.prepare(`DELETE FROM goal WHERE id = ?`);
-  deleteQuery.run(id);
+export const deleteGoal = (id: string, userId: number) => {
+  const deleteQuery = db.prepare(
+    `DELETE FROM goal WHERE id = ? and userId = ?`,
+  );
+  deleteQuery.run(id, userId);
 };
 
-export const deleteEntriesByYear = (year: string) => {
+export const deleteEntriesByYear = (year: string, userId: number) => {
   const deleteQuery = db.prepare(
-    `DELETE FROM word_count ${getYearlyWhereClause(year)}`,
+    `DELETE FROM word_count ${getYearlyWhereClause(year)} AND word_count.userId = ${userId}`,
   );
   deleteQuery.run();
 };
@@ -306,10 +339,14 @@ export const getYearlyWhereClause = (
   }
 };
 
-export const getFicByTitle = (ficTitle?: string): WithId<Fic> | null => {
+export const getFicByTitle = (
+  ficTitle: string,
+  userId: number,
+): WithId<Fic> | null => {
   if (!ficTitle) return null;
   const ficLookup = select<WithId<Fic>>(
-    `* FROM fic WHERE UPPER(name) = '${ficTitle.replace(/\'/g, "''").toUpperCase()}' LIMIT 1;`,
+    `* FROM fic WHERE UPPER(name) = '${ficTitle.replace(/\'/g, "''").toUpperCase()}' \
+    AND fic.userId = ${userId} LIMIT 1;`,
   );
   if (!ficLookup || ficLookup.length === 0) {
     return null;
@@ -319,24 +356,31 @@ export const getFicByTitle = (ficTitle?: string): WithId<Fic> | null => {
 
 export const findOrCreateFicForEntry = (
   entry: WordCountEntry,
+  userId: number,
 ): number | null => {
-  const ficLookup = getFicByTitle(entry.fic);
+  const ficLookup = getFicByTitle(entry.fic || "", userId);
   if (ficLookup != null) {
     return ficLookup.id;
   }
 
   if (entry.fic != null && entry.fandom != null) {
-    return insertFic({
-      name: entry.fic,
-      fandom: entry.fandom,
-      ship: null,
-    });
+    return insertFic(
+      {
+        name: entry.fic,
+        fandom: entry.fandom,
+        ship: null,
+      },
+      userId,
+    );
   }
 
   return null;
 };
 
-export const getFicById = (ficId: string | number): WithId<Fic> | null => {
+export const getFicById = (
+  ficId: string | number,
+  userId: number,
+): WithId<Fic> | null => {
   const id = validateId(`${ficId}`);
   if (!id) {
     return null;
@@ -345,7 +389,8 @@ export const getFicById = (ficId: string | number): WithId<Fic> | null => {
   const ficLookup = select<WithId<Fic>>(
     `fic.*, min(date) as firstWritten, max(date) as lastWritten,
     SUM(count) as totalWordsWritten \
-    FROM word_count JOIN fic ON word_count.fic_id = fic.id WHERE fic.id = ${id}`,
+    FROM word_count JOIN fic ON word_count.fic_id = fic.id \
+    WHERE fic.id = ${id} AND fic.userId = ${userId} AND word_count.userId = ${userId}`,
   );
 
   if (ficLookup && ficLookup.length > 0) return ficLookup[0];
@@ -373,7 +418,7 @@ export const importFicForEntry = (
     };
   }
 
-  const ficId = findOrCreateFicForEntry(entry);
+  const ficId = findOrCreateFicForEntry(entry, userId);
 
   if (ficId != null) {
     const newEntry = {

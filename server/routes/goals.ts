@@ -1,6 +1,6 @@
 import express, { type Request } from "express";
 
-import { type WithId, type Goal } from "../../src/types.ts";
+import type { WithId, Goal, User } from "../../src/types.ts";
 
 import {
   deleteGoal,
@@ -8,7 +8,7 @@ import {
   insertGoal,
   updateGoal,
 } from "../db/queries.ts";
-import { type RequestWithId } from "../types.ts";
+import type { RequestWithId } from "../types.ts";
 
 import { validateId } from "./entries.ts";
 
@@ -19,6 +19,7 @@ const goalsRouter = express.Router();
  * GET /api/goals
  */
 goalsRouter.get("/", (req, res) => {
+  const user = req.user as WithId<User>;
   console.log("fetching goals");
   const { orderBy = "start_date", dir = "DESC" } = req.query as Record<
     string,
@@ -46,7 +47,7 @@ goalsRouter.get("/", (req, res) => {
         "Please supply a valid order property (goal.id|target_word_count|fandom|ship|goal.name|start_date|end_date).",
       );
   }
-  const data = getGoalsByYear(null, `ORDER BY ${orderBy} ${dir}`);
+  const data = getGoalsByYear(null, `ORDER BY ${orderBy} ${dir}`, user.id);
   return res.json(data).status(200);
 });
 
@@ -55,8 +56,9 @@ goalsRouter.get("/", (req, res) => {
  * BODY: Goal
  */
 goalsRouter.post("/", (req, res) => {
+  const user = req.user as WithId<User>;
   console.log("posting goal: ", req.body);
-  const result = insertGoal(req.body satisfies Goal);
+  const result = insertGoal(req.body satisfies Goal, user.id);
   return res.json(result).status(200);
 });
 
@@ -76,8 +78,9 @@ goalsRouter.use("/:id", (req: Request<{ id?: string }>, res, next) => {
  * BODY: Goal
  */
 goalsRouter.delete("/:id", (req: RequestWithId, res) => {
+  const user = req.user as WithId<User>;
   console.log("deleting goal: ", req.params.id);
-  deleteGoal(req.params.id);
+  deleteGoal(req.params.id, user.id);
   return res.json(req.params.id).status(204);
 });
 
@@ -86,6 +89,7 @@ goalsRouter.delete("/:id", (req: RequestWithId, res) => {
  */
 goalsRouter.put("/:id", (req: RequestWithId, res) => {
   const goal = req.body as WithId<Goal>;
+  const user = req.user as WithId<User>;
   console.log("putting goal: ", goal);
 
   if (goal == null || goal.id == null) {
@@ -102,7 +106,7 @@ goalsRouter.put("/:id", (req: RequestWithId, res) => {
       );
   }
 
-  updateGoal(goal);
+  updateGoal(goal, user.id);
   return res.json(goal).status(204);
 });
 

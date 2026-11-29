@@ -62,11 +62,14 @@ entriesRouter.post("/form", (req, res) => {
     if (!formData.fandom) {
       return res.status(400).send("Please supply a valid fandom.");
     }
-    ficId = insertFic({
-      name: formData.fic,
-      fandom: formData.fandom,
-      ship: formData.ship,
-    });
+    ficId = insertFic(
+      {
+        name: formData.fic,
+        fandom: formData.fandom,
+        ship: formData.ship,
+      },
+      user.id,
+    );
   }
 
   if (ficId == null) {
@@ -184,8 +187,9 @@ entriesRouter.get("/:id", (req: RequestWithId, res) => {
  * DELETE /api/entries/:id
  */
 entriesRouter.delete("/:id", (req: RequestWithId, res) => {
+  const user = req.user as WithId<User>;
   console.log("deleting word counts entry: ", req.params.id);
-  deleteEntry(req.params.id);
+  deleteEntry(req.params.id, user.id);
   return res.json(req.params.id).status(204);
 });
 /**

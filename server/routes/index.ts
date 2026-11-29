@@ -42,7 +42,7 @@ apiRouter.get("/export", (req, res) => {
   const user = req.user as WithId<User>;
   console.log(`fetching fics (all time)`);
   const entries = getEntriesByYear(null, undefined, user.id);
-  const fics = getFicsByYear();
+  const fics = getFicsByYear(null, user.id);
   return res.json({ entries, fics }).status(200);
 });
 
@@ -51,9 +51,10 @@ apiRouter.use("/fics", ficsRouter);
 /**
  * GET /api/fandoms
  */
-apiRouter.get("/fandoms", (_req, res) => {
+apiRouter.get("/fandoms", (req, res) => {
+  const user = req.user as WithId<User>;
   console.log("fetching fandoms (all time)");
-  const data = getFandomsByYear();
+  const data = getFandomsByYear(null, user.id);
   return res.json(data).status(200);
 });
 
@@ -74,9 +75,10 @@ apiRouter.get("/runningTotal", (req, res) => {
 /**
  * GET /api/ships
  */
-apiRouter.get("/ships", (_req, res) => {
+apiRouter.get("/ships", (req, res) => {
+  const user = req.user as WithId<User>;
   console.log("Getting ships (all time)");
-  const data = getAllShips();
+  const data = getAllShips(user.id);
   return res.json(data).status(200);
 });
 

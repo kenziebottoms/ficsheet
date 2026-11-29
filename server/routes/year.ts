@@ -64,8 +64,9 @@ yearRouter.get("/entries", (req: YearRequest, res) => {
  * GET /api/year/:year/goals
  */
 yearRouter.get("/goals", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching goals (${req.params.year})`);
-  const data = getGoalsByYear(req.params.year);
+  const data = getGoalsByYear(req.params.year, undefined, user.id);
   return res.json(data).status(200);
 });
 
@@ -98,8 +99,9 @@ yearRouter.post("/entries/importFics", (req: YearRequest, res) => {
  * DELETE /api/year/:year/entries
  */
 yearRouter.delete("/entries", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`forgetting ${req.params.year})`);
-  deleteEntriesByYear(req.params.year);
+  deleteEntriesByYear(req.params.year, user.id);
   res.json(req.params.year).status(204);
 });
 
@@ -110,8 +112,8 @@ yearRouter.get("/export", (req: YearRequest, res) => {
   const user = req.user as WithId<User>;
   console.log(`fetching fics (${req.params.year})`);
   const entries = getEntriesByYear(req.params.year, undefined, user.id);
-  const fics = getFicsByYear(req.params.year);
-  const goals = getGoalsByYear(req.params.year);
+  const fics = getFicsByYear(req.params.year, user.id);
+  const goals = getGoalsByYear(req.params.year, undefined, user.id);
   return res.json({ entries, fics, goals }).status(200);
 });
 
@@ -119,8 +121,9 @@ yearRouter.get("/export", (req: YearRequest, res) => {
  * GET /api/year/:year/fandoms
  */
 yearRouter.get("/fandoms", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching fandoms (${req.params.year}`);
-  const data = getFandomsByYear(req.params.year);
+  const data = getFandomsByYear(req.params.year, user.id);
   return res.json(data).status(200);
 });
 
@@ -128,8 +131,9 @@ yearRouter.get("/fandoms", (req: YearRequest, res) => {
  * GET /api/year/:year/fics
  */
 yearRouter.get("/fics", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching fics (${req.params.year})`);
-  const data = getFicsByYear(req.params.year);
+  const data = getFicsByYear(req.params.year, user.id);
   return res.json(data).status(200);
 });
 
