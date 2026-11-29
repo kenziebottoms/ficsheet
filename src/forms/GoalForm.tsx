@@ -2,8 +2,6 @@ import { useEffect, useState, type SubmitEventHandler } from 'react';
 import { parse } from 'date-fns';
 import { DeleteForever, Flag } from '@mui/icons-material';
 
-import { deleteGoal, insertGoal, putGoal, } from '@/api';
-
 import type {
   Goal,
   GoalColor,
@@ -11,12 +9,14 @@ import type {
   WithId,
 } from '@/types';
 
-import Button from './Button';
-import ButtonGroup from './ButtonGroup';
-import DateInput from './DateInput';
-import Dropdown from './Dropdown';
-import FicDropdown from './FicDropdown';
-import Input from './Input';
+import Button from '@/components/Button';
+import ButtonGroup from '@/components/ButtonGroup';
+import DateInput from '@/components/DateInput';
+import Dropdown from '@/components/Dropdown';
+import FicDropdown from '@/components/FicDropdown';
+import Input from '@/components/Input';
+
+import { deleteGoal, insertGoal, putGoal, } from './api';
 
 type Props = {
   className?: string;

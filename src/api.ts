@@ -95,11 +95,6 @@ export const selectGoals = (year: number | null, queryParams = "") =>
   get<WithId<Goal>[]>(`${year ? `year/${year}/` : ""}goals${queryParams}`);
 export const selectUsers = (queryParams = "") =>
   get<WithId<User>[]>(`users${queryParams}`);
-export const insertGoal = (goal: Omit<Goal, "totalWordsWritten">) =>
-  post<Omit<Goal, "totalWordsWritten">, WithId<Goal>>(`goals`, goal);
-export const putGoal = (goal: WithId<Goal>) =>
-  put<WithId<Goal>, WithId<Goal>>(`goals/${goal.id}`, goal);
-export const deleteGoal = (id: number) => restDelete(`goals/${id}`);
 export const selectShips = () => get<Ship[]>(`ships`);
 export const selectFics = (year: number | null, queryParams = "") =>
   get<WithId<Fic>[]>(`${year ? `year/${year}/` : ""}fics${queryParams}`);
