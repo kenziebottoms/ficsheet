@@ -4,7 +4,6 @@ import {
   type WordCountEntry,
   type RunningTotal,
   type DailyTotal,
-  type EntryFormValues,
   type Fic,
   type Fandom,
   type Ship,
@@ -77,7 +76,6 @@ export const importFic = (entryId: number) =>
   post<never, WithId<WordCountEntry>>(`entries/${entryId}/importFic`);
 export const importFicsForYear = (year: number) =>
   post<never, WithId<WordCountEntry>[]>(`year/${year}/entries/importFics`);
-export const deleteEntry = (id: number) => restDelete(`entries/${id}`);
 export const selectAllWordCounts = (year: number | null, queryParams = "") =>
   get<WithId<WordCountEntry>[]>(
     `${year ? `year/${year}/` : ""}entries${queryParams}`,
@@ -110,9 +108,6 @@ export const selectRunningTotal = (year?: number) =>
   get<RunningTotal[]>(`${year ? `year/${year}/` : ""}runningTotal`);
 export const deleteEntriesByYear = (year: number) =>
   restDelete(`year/${year}/entries`);
-
-export const submitEntryForm = (formData: EntryFormValues) =>
-  post<EntryFormValues, WithId<WordCountEntry>>(`entries/form`, formData);
 
 export const logOut = () => post(`auth/logout`);
 export const whoAmI = () =>
