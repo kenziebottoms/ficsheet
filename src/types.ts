@@ -2,8 +2,6 @@
  * Non-referential types, alphabetical
  */
 
-import type { AuthFormVariant } from "@/forms/types";
-
 export type Bin = {
   bin: string;
   count: number;
@@ -145,15 +143,6 @@ export type WordCountEntry = {
 /**
  * Referential types
  */
-
-export type AuthContextValue = {
-  user: WithId<User> | null;
-  setUser: (newUser: WithId<User> | null) => void;
-  availableYears: number[];
-  setAvailableYears: (newYears: number[]) => void;
-  showAuthForm: (activeFormType: AuthFormVariant | null) => void;
-};
-
 export type DataCache = {
   year: number;
   dailyEntries: WithId<WordCountEntry>[];
