@@ -148,9 +148,15 @@ yearRouter.get("/fics", (req: YearRequest, res) => {
  * GET /api/year/:year/runningTotal
  */
 yearRouter.get("/runningTotal", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching running totals (${req.params.year})`);
+  const whereClause = validateYear(req.params.year)
+    ? getYearlyWhereClause(req.params.year)
+    : "";
+  const userWhereClause = `word_count.userId = ${user.id}`;
   const data = select<RunningTotal>(
-    `date, SUM(count) OVER (ORDER BY date) AS running_total FROM word_count ${getYearlyWhereClause(req.params.year)}`,
+    `date, SUM(count) OVER (ORDER BY date) AS running_total FROM word_count \
+    ${whereClause ? `${whereClause} AND ${userWhereClause}` : userWhereClause}`,
   );
   return res.json(data).status(200);
 });
