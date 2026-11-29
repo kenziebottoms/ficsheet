@@ -78,6 +78,7 @@ authRouter.post("/signup", function (req, res) {
     .catch((err: ApiError) => res.status(err.status).json(err));
 });
 
+/** Require JWT authentication from here on out */
 authRouter.use(
   "/",
   passport.authenticate("jwt-cookiecombo", { session: false }),

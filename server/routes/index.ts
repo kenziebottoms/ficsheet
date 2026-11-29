@@ -27,6 +27,7 @@ const apiRouter = express.Router({
 
 apiRouter.use("/auth", authRouter);
 
+/** Require JWT authentication from here on out */
 apiRouter.use(
   "/",
   passport.authenticate("jwt-cookiecombo", { session: false }),
