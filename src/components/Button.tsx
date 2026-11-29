@@ -16,6 +16,7 @@ type Props = PropsWithChildren & {
   className?: string;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
   icon?: SvgIconComponent;
+  iconFirst?: boolean;
   disabled?: boolean;
   label?: string;
 }
@@ -28,6 +29,7 @@ const Button = ({
   circular = false,
   className = '',
   icon: Icon,
+  iconFirst = false,
   disabled,
   children,
   label,
@@ -46,8 +48,9 @@ const Button = ({
     ].join(" ")}
     disabled={disabled}
   >
+    {Icon && iconFirst && <Icon color={IconColors[style]} />}
     {children}
-    {Icon && <Icon color={IconColors[style]} />}
+    {Icon && !iconFirst && <Icon color={IconColors[style]} />}
   </button>
 }
 
