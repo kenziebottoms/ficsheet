@@ -121,6 +121,11 @@ export type TimelineData = {
   range: [number, number][];
 };
 
+export type User = {
+  username: string;
+  email: string;
+};
+
 export type WithId<T> = T & {
   id: number;
 };
@@ -138,7 +143,6 @@ export type WordCountEntry = {
 /**
  * Referential types
  */
-
 export type DataCache = {
   year: number;
   dailyEntries: WithId<WordCountEntry>[];
@@ -149,4 +153,9 @@ export type DataCache = {
   goals: WithId<Goal>[];
   runningTotal: RunningTotal[];
   refreshData: (year?: number) => void;
+};
+
+export type UserIdentity = {
+  user: WithId<User>;
+  availableYears: number[];
 };
