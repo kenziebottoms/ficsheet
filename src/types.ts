@@ -115,6 +115,9 @@ export type User = {
 export type WithId<T> = T & {
   id: number;
 };
+export type WithUserId<T> = T & {
+  userId: number;
+};
 
 export type WordCountEntry = {
   id?: number;

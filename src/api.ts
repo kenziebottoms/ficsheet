@@ -10,6 +10,7 @@ import {
   type WithId,
   type Goal,
   type User,
+  type WithUserId,
 } from "@/types";
 
 import { getDatesBetween } from "@/utils/dates";
@@ -68,7 +69,7 @@ export const exportData = (year?: number) =>
 export const importFic = (entryId: number) =>
   post<never, WithId<WordCountEntry>>(`entries/${entryId}/importFic`);
 export const selectAllWordCounts = (year: number | null, queryParams = "") =>
-  get<WithId<WordCountEntry>[]>(
+  get<WithId<WithUserId<WordCountEntry>>[]>(
     `${year ? `year/${year}/` : ""}entries${queryParams}`,
   );
 export const selectDailyTotals = (year: number) =>

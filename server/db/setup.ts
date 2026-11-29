@@ -10,7 +10,8 @@ export const createTables = () => {
       count INTEGER NOT NULL,
       fic TEXT NOT NULL,
       fandom TEXT NOT NULL,
-      fic_id INTEGER
+      fic_id INTEGER,
+      userId INTEGER NOT NULL
     ) STRICT;
     CREATE TABLE IF NOT EXISTS fic (
       id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,

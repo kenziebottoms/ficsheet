@@ -19,7 +19,7 @@ export const selectEntries = (
   whereClause?: string,
 ): WithId<WordCountEntry>[] => {
   const entries = select<WithId<WordCountEntry>>(
-    `word_count.id, date, fic_id as ficId, IIF(fic_id, fic_table.name, word_count.fic) as fic, IIF(fic_id, fic_table.ship, null) as ship, IIF(fic_id, fic_table.fandom, word_count.fandom) as fandom, count from word_count LEFT JOIN fic as fic_table ON fic_table.id = fic_id ${whereClause ?? ""}`,
+    `word_count.id, word_count.userId, date, fic_id as ficId, IIF(fic_id, fic_table.name, word_count.fic) as fic, IIF(fic_id, fic_table.ship, null) as ship, IIF(fic_id, fic_table.fandom, word_count.fandom) as fandom, count from word_count LEFT JOIN fic as fic_table ON fic_table.id = fic_id ${whereClause ?? ""}`,
   );
   return entries;
 };
