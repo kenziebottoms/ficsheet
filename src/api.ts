@@ -65,17 +65,8 @@ export const exportData = (year?: number) =>
   get<{ entries: WithId<WordCountEntry>[]; fics: WithId<Fic>[] }>(
     `${year ? `year/${year}/` : ""}export`,
   );
-export const insertEntries = (entries: WordCountEntry[]) =>
-  post<WordCountEntry[], WithId<WordCountEntry>[]>(`entries`, entries);
-export const putEntry = (entry: WithId<WordCountEntry>) =>
-  put<WithId<WordCountEntry>, WithId<WordCountEntry>>(
-    `entries/${entry.id}`,
-    entry,
-  );
 export const importFic = (entryId: number) =>
   post<never, WithId<WordCountEntry>>(`entries/${entryId}/importFic`);
-export const importFicsForYear = (year: number) =>
-  post<never, WithId<WordCountEntry>[]>(`year/${year}/entries/importFics`);
 export const selectAllWordCounts = (year: number | null, queryParams = "") =>
   get<WithId<WordCountEntry>[]>(
     `${year ? `year/${year}/` : ""}entries${queryParams}`,
