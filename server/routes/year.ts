@@ -43,9 +43,16 @@ yearRouter.use("/", (req: Request<{ year?: string }>, res, next) => {
  * GET /api/year/:year/dailyTotals
  */
 yearRouter.get("/dailyTotals", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching daily totals (${req.params.year})`);
+  const whereClause = validateYear(req.params.year)
+    ? getYearlyWhereClause(req.params.year)
+    : "";
+  const userWhereClause = `word_count.userId = ${user.id}`;
   const data = select(
-    `date, SUM(count) as daily_total FROM word_count ${getYearlyWhereClause(req.params.year)} GROUP BY date`,
+    `date, SUM(count) as daily_total FROM word_count \
+    ${whereClause ? `${whereClause} AND ${userWhereClause}` : userWhereClause} \
+    GROUP BY date`,
   );
   return res.json(data).status(200);
 });
