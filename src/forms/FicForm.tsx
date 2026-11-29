@@ -10,12 +10,6 @@ import Input from '@/components/Input';
 
 import { deleteFic, insertFics, putFic } from './api';
 
-export type FicFormValues = {
-  id?: number;
-  name: string;
-  fandom: string;
-  ship: string;
-}
 type Props = {
   className?: string;
   values?: Partial<Fic> | null;
@@ -39,7 +33,7 @@ const FicForm = ({
     // Prevent the browser from reloading the page
     e.preventDefault();
 
-    const formData = Object.fromEntries(new FormData(e.target).entries()) as Partial<FicFormValues>;
+    const formData = Object.fromEntries(new FormData(e.target).entries()) as Record<string, string>;
     const fic: Fic = {
       id: values?.id,
       name: formData.name || '',

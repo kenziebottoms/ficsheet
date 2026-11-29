@@ -1,5 +1,15 @@
 export type AuthFormVariant = "login" | "signup";
 
+export type EntryFormValues = {
+  id: number | null;
+  date: string;
+  fic: string | null;
+  ficId: number | null;
+  fandom: string | null;
+  ship: string | null;
+  count: number;
+};
+
 export type LogInFormValues = {
   username: string;
   password: string;

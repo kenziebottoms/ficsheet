@@ -3,12 +3,13 @@ import _ from 'lodash'
 import { Add, ArrowDropDown, ArrowDropUp, Edit } from '@mui/icons-material'
 
 import Button from '@/components/Button'
-import FicForm from '@/components/FicForm'
 import Modal from '@/components/Modal'
 import Table from '@/components/Table'
 
 import { DataCacheContext } from '@/contexts/DataCache/DataCacheContext'
 import { MonthContext } from '@/contexts/Month/MonthContext'
+
+import FicForm from '@/forms/FicForm'
 
 import type { Fic } from '@/types'
 

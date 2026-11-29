@@ -9,10 +9,11 @@ import Input from '@/components/Input';
 import TextArea from '@/components/TextArea';
 import Toggle from '@/components/Toggle';
 
-import type { EntryFormValues, WordCountEntry } from '@/types';
+import type { WordCountEntry } from '@/types';
 import { countWords } from '@/utils';
 
 import { deleteEntry, submitEntryForm } from './api';
+import type { EntryFormValues } from './types';
 
 type Props = {
   className?: string;

@@ -1,14 +1,11 @@
 import { post, put, restDelete } from "@/api";
 
+import type { Fic, Goal, UserIdentity, WithId, WordCountEntry } from "@/types";
 import type {
   EntryFormValues,
-  Fic,
-  Goal,
-  UserIdentity,
-  WithId,
-  WordCountEntry,
-} from "@/types";
-import type { LogInFormValues, SignUpFormValues } from "./types";
+  LogInFormValues,
+  SignUpFormValues,
+} from "./types";
 
 /** AuthForm */
 export const submitLogInForm = (formData: LogInFormValues) =>
