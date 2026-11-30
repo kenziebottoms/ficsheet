@@ -67,7 +67,6 @@ export const selectGoals = (
     ${whereClause} \
     GROUP BY goal.id \
     HAVING (goal.userId = ${userId}) \
-    AND (goal_fic.userId = ${userId}) \
     AND (goal.end_date IS NOT NULL OR totalWordsWritten < targetWordCount) \
     ${orderClause};`,
   );
