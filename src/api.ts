@@ -10,7 +10,6 @@ import {
   type WithId,
   type Goal,
   type User,
-  type WithUserId,
 } from "@/types";
 
 import { getDatesBetween } from "@/utils/dates";
@@ -69,7 +68,7 @@ export const exportData = (year?: number) =>
 export const importFic = (entryId: number) =>
   post<never, WithId<WordCountEntry>>(`entries/${entryId}/importFic`);
 export const selectAllWordCounts = (year: number | null, queryParams = "") =>
-  get<WithId<WithUserId<WordCountEntry>>[]>(
+  get<WithId<WordCountEntry>[]>(
     `${year ? `year/${year}/` : ""}entries${queryParams}`,
   );
 export const selectDailyTotals = (year: number) =>
@@ -84,16 +83,12 @@ export const selectDailyTotals = (year: number) =>
 export const selectFandoms = (year?: number) =>
   get<Fandom[]>(`${year ? `year/${year}/` : ""}fandoms`);
 export const selectGoals = (year: number | null, queryParams = "") =>
-  get<WithId<WithUserId<Goal>>[]>(
-    `${year ? `year/${year}/` : ""}goals${queryParams}`,
-  );
+  get<WithId<Goal>[]>(`${year ? `year/${year}/` : ""}goals${queryParams}`);
 export const selectUsers = (queryParams = "") =>
   get<WithId<User>[]>(`users${queryParams}`);
 export const selectShips = () => get<Ship[]>(`ships`);
 export const selectFics = (year: number | null, queryParams = "") =>
-  get<WithId<WithUserId<Fic>>[]>(
-    `${year ? `year/${year}/` : ""}fics${queryParams}`,
-  );
+  get<WithId<Fic>[]>(`${year ? `year/${year}/` : ""}fics${queryParams}`);
 
 export const selectRunningTotal = (year?: number) =>
   get<RunningTotal[]>(`${year ? `year/${year}/` : ""}runningTotal`);

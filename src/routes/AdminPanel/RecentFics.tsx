@@ -15,7 +15,6 @@ const RecentFics = () => {
       const response = await selectFics(null, '?orderBy=fic.id&dir=DESC');
       setData(response.slice(0, 50).map(response => ([
         response.id,
-        response.userId,
         response.name,
         response.ship,
         response.fandom,
@@ -28,7 +27,7 @@ const RecentFics = () => {
   return <div className='p-2'>
     <h3>Recent Fics</h3>
     <Table
-      headers={['id', 'userId', 'name', 'ship', 'fandom']}
+      headers={['id', 'name', 'ship', 'fandom']}
       data={data}
     />
   </div>

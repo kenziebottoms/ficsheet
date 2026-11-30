@@ -15,7 +15,6 @@ const RecentEntries = () => {
       const response = await selectAllWordCounts(null, '?orderBy=word_count.id&dir=DESC');
       setData(response.slice(0, 50).map(response => ([
         response.id,
-        response.userId,
         response.date,
         response.count,
         `${response.fic} (${response.fandom})`,
@@ -28,7 +27,7 @@ const RecentEntries = () => {
   return <div className='p-2'>
     <h3>Recent Entries</h3>
     <Table
-      headers={['id', 'userId', 'date', 'count', 'fic']}
+      headers={['id', 'date', 'count', 'fic']}
       data={data}
     />
   </div>

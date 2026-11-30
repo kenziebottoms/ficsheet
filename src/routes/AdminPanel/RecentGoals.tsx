@@ -15,7 +15,6 @@ const RecentGoals = () => {
       const response = await selectGoals(null, '?orderBy=goal.id&dir=DESC');
       setData(response.slice(0, 50).map(response => ([
         response.id,
-        response.userId,
         response.name,
         response.targetWordCount,
         response.startDate,
@@ -32,7 +31,7 @@ const RecentGoals = () => {
   return <div className='p-2'>
     <h3>Recent Goals</h3>
     <Table
-      headers={['id', 'userId', 'name', 'targetWordCount', 'startDate', 'endDate', 'fic', 'fandom', 'ship']}
+      headers={['id', 'name', 'targetWordCount', 'startDate', 'endDate', 'fic', 'fandom', 'ship']}
       data={data}
     />
   </div>
