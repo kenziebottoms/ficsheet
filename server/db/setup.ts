@@ -10,13 +10,15 @@ export const createTables = () => {
       count INTEGER NOT NULL,
       fic TEXT NOT NULL,
       fandom TEXT NOT NULL,
-      fic_id INTEGER
+      fic_id INTEGER,
+      userId INTEGER NOT NULL
     ) STRICT;
     CREATE TABLE IF NOT EXISTS fic (
       id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
       name TEXT NOT NULL,
       fandom TEXT NOT NULL,
-      ship TEXT
+      ship TEXT,
+      userId INTEGER NOT NULL
     ) STRICT;
     CREATE TABLE IF NOT EXISTS goal (
       id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -27,7 +29,8 @@ export const createTables = () => {
       fandom TEXT,
       ship TEXT,
       target_word_count INTEGER NOT NULL,
-      color TEXT NOT NULL
+      color TEXT NOT NULL,
+      userId INTEGER NOT NULL
     ) STRICT;
     CREATE TABLE IF NOT EXISTS user (
       id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,

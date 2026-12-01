@@ -1,6 +1,6 @@
 import express from "express";
 
-import { type RunningTotal } from "../../src/types.ts";
+import type { User, WithId, RunningTotal } from "../../src/types.ts";
 
 import {
   getAllShips,
@@ -38,10 +38,11 @@ apiRouter.use("/entries", entriesRouter);
 /**
  * GET /api/export
  */
-apiRouter.get("/export", (_req, res) => {
+apiRouter.get("/export", (req, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching fics (all time)`);
-  const entries = getEntriesByYear();
-  const fics = getFicsByYear();
+  const entries = getEntriesByYear(null, undefined, user.id);
+  const fics = getFicsByYear(null, user.id);
   return res.json({ entries, fics }).status(200);
 });
 
@@ -50,9 +51,10 @@ apiRouter.use("/fics", ficsRouter);
 /**
  * GET /api/fandoms
  */
-apiRouter.get("/fandoms", (_req, res) => {
+apiRouter.get("/fandoms", (req, res) => {
+  const user = req.user as WithId<User>;
   console.log("fetching fandoms (all time)");
-  const data = getFandomsByYear();
+  const data = getFandomsByYear(null, user.id);
   return res.json(data).status(200);
 });
 
@@ -61,10 +63,11 @@ apiRouter.use("/goals", goalsRouter);
 /**
  * GET /api/runningTotal
  */
-apiRouter.get("/runningTotal", (_req, res) => {
+apiRouter.get("/runningTotal", (req, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching running total (all time)`);
   const data = select<RunningTotal>(
-    `date, strftime('%m-%d', date) as monthDay, SUM(count) OVER (ORDER BY date) AS running_total FROM word_count`,
+    `date, strftime('%m-%d', date) as monthDay, SUM(count) OVER (ORDER BY date) AS running_total FROM word_count WHERE word_count.userId = ${user.id}`,
   );
   return res.json(data).status(200);
 });
@@ -72,9 +75,10 @@ apiRouter.get("/runningTotal", (_req, res) => {
 /**
  * GET /api/ships
  */
-apiRouter.get("/ships", (_req, res) => {
+apiRouter.get("/ships", (req, res) => {
+  const user = req.user as WithId<User>;
   console.log("Getting ships (all time)");
-  const data = getAllShips();
+  const data = getAllShips(user.id);
   return res.json(data).status(200);
 });
 

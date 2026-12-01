@@ -19,7 +19,9 @@ export const computeHistogramBins = (
 
   for (const value of values) {
     const index = Math.min(Math.floor((value - min) / step), binCount - 1);
-    bins[index].count += 1;
+    if (index) {
+      bins[index].count += 1;
+    }
   }
   return bins.map((bin) => ({
     bin: `${bin.x0.toFixed(1)}-${bin.x1.toFixed(1)}`,

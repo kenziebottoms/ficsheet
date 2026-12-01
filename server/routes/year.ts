@@ -1,10 +1,11 @@
 import express, { type Request } from "express";
 import _ from "lodash";
 
-import {
-  type WithId,
-  type WordCountEntry,
-  type RunningTotal,
+import type {
+  WithId,
+  WordCountEntry,
+  RunningTotal,
+  User,
 } from "../../src/types.ts";
 
 import {
@@ -42,9 +43,16 @@ yearRouter.use("/", (req: Request<{ year?: string }>, res, next) => {
  * GET /api/year/:year/dailyTotals
  */
 yearRouter.get("/dailyTotals", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching daily totals (${req.params.year})`);
+  const whereClause = validateYear(req.params.year)
+    ? getYearlyWhereClause(req.params.year)
+    : "";
+  const userWhereClause = `word_count.userId = ${user.id}`;
   const data = select(
-    `date, SUM(count) as daily_total FROM word_count ${getYearlyWhereClause(req.params.year)} GROUP BY date`,
+    `date, SUM(count) as daily_total FROM word_count \
+    ${whereClause ? `${whereClause} AND ${userWhereClause}` : userWhereClause} \
+    GROUP BY date`,
   );
   return res.json(data).status(200);
 });
@@ -53,8 +61,9 @@ yearRouter.get("/dailyTotals", (req: YearRequest, res) => {
  * GET /api/year/:year/entries
  */
 yearRouter.get("/entries", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching word counts (${req.params.year})`);
-  const data = getEntriesByYear(req.params.year);
+  const data = getEntriesByYear(req.params.year, undefined, user.id);
   return res.json(data).status(200);
 });
 
@@ -62,8 +71,9 @@ yearRouter.get("/entries", (req: YearRequest, res) => {
  * GET /api/year/:year/goals
  */
 yearRouter.get("/goals", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching goals (${req.params.year})`);
-  const data = getGoalsByYear(req.params.year);
+  const data = getGoalsByYear(req.params.year, undefined, user.id);
   return res.json(data).status(200);
 });
 
@@ -71,8 +81,9 @@ yearRouter.get("/goals", (req: YearRequest, res) => {
  * POST /api/year/:year/entries/importFics
  */
 yearRouter.post("/entries/importFics", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`importing fics (${req.params.year})`);
-  const entries = getEntriesByYear(req.params.year);
+  const entries = getEntriesByYear(req.params.year, undefined, user.id);
   const results = entries.map(importFicForEntry);
   // LTTB: pattern matching
   const errors = results.filter(
@@ -95,8 +106,9 @@ yearRouter.post("/entries/importFics", (req: YearRequest, res) => {
  * DELETE /api/year/:year/entries
  */
 yearRouter.delete("/entries", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`forgetting ${req.params.year})`);
-  deleteEntriesByYear(req.params.year);
+  deleteEntriesByYear(req.params.year, user.id);
   res.json(req.params.year).status(204);
 });
 
@@ -104,10 +116,11 @@ yearRouter.delete("/entries", (req: YearRequest, res) => {
  * GET /api/year/:year/export
  */
 yearRouter.get("/export", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching fics (${req.params.year})`);
-  const entries = getEntriesByYear(req.params.year);
-  const fics = getFicsByYear(req.params.year);
-  const goals = getGoalsByYear(req.params.year);
+  const entries = getEntriesByYear(req.params.year, undefined, user.id);
+  const fics = getFicsByYear(req.params.year, user.id);
+  const goals = getGoalsByYear(req.params.year, undefined, user.id);
   return res.json({ entries, fics, goals }).status(200);
 });
 
@@ -115,8 +128,9 @@ yearRouter.get("/export", (req: YearRequest, res) => {
  * GET /api/year/:year/fandoms
  */
 yearRouter.get("/fandoms", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching fandoms (${req.params.year}`);
-  const data = getFandomsByYear(req.params.year);
+  const data = getFandomsByYear(req.params.year, user.id);
   return res.json(data).status(200);
 });
 
@@ -124,8 +138,9 @@ yearRouter.get("/fandoms", (req: YearRequest, res) => {
  * GET /api/year/:year/fics
  */
 yearRouter.get("/fics", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching fics (${req.params.year})`);
-  const data = getFicsByYear(req.params.year);
+  const data = getFicsByYear(req.params.year, user.id);
   return res.json(data).status(200);
 });
 
@@ -133,9 +148,15 @@ yearRouter.get("/fics", (req: YearRequest, res) => {
  * GET /api/year/:year/runningTotal
  */
 yearRouter.get("/runningTotal", (req: YearRequest, res) => {
+  const user = req.user as WithId<User>;
   console.log(`fetching running totals (${req.params.year})`);
+  const whereClause = validateYear(req.params.year)
+    ? getYearlyWhereClause(req.params.year)
+    : "";
+  const userWhereClause = `word_count.userId = ${user.id}`;
   const data = select<RunningTotal>(
-    `date, SUM(count) OVER (ORDER BY date) AS running_total FROM word_count ${getYearlyWhereClause(req.params.year)}`,
+    `date, SUM(count) OVER (ORDER BY date) AS running_total FROM word_count \
+    ${whereClause ? `${whereClause} AND ${userWhereClause}` : userWhereClause}`,
   );
   return res.json(data).status(200);
 });

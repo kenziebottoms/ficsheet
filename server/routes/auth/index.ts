@@ -38,7 +38,7 @@ authRouter.post("/login", (req, res) => {
         }
 
         console.log("setting cookie");
-        const availableYears = selectAvailableYears();
+        const availableYears = selectAvailableYears(user.id);
         return res
           .cookie("jwt", token, { signed: true })
           .status(200)
@@ -91,10 +91,8 @@ authRouter.use(
  * GET /api/auth/me
  */
 authRouter.get("/me", (req, res) => {
-  if (req.user == null) {
-    return res.status(401).json({ message: "Unauthenticated" });
-  }
-  const availableYears = selectAvailableYears();
+  const user = req.user as WithId<User>;
+  const availableYears = selectAvailableYears(user.id);
   return res.status(200).json({
     user: req.user,
     availableYears,
@@ -104,7 +102,7 @@ authRouter.get("/me", (req, res) => {
 /**
  * POST /api/auth/logout
  */
-authRouter.post("/logout", (req, res) => {
+authRouter.post("/logout", (_req, res) => {
   return res
     .clearCookie("jwt")
     .status(200)
