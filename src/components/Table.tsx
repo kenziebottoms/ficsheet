@@ -1,16 +1,18 @@
 import type { ReactNode } from "react";
 
 type Props = {
+  className?: string;
   headers: (string | ReactNode)[];
   onHeaderClick?: (headerIndex: number) => void;
   data: ReactNode[][];
 }
 const Table = ({
+  className = '',
   headers,
   onHeaderClick = () => { },
   data,
 }: Props) => {
-  return <table className="font-mono w-full rounded-xl bg-zinc-950 border-b border-primary/50">
+  return <table className={`font-mono rounded-xl bg-zinc-950 border-b border-primary/50 ${className}`}>
     <thead className="font-medium rounded-t-xl">
       <tr className='rounded-t-xl bg-pink-700/50 from-30% via-80% to-90%'>
         {headers.map((header, headerIndex) => <th
