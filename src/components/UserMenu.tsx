@@ -27,7 +27,7 @@ const UserMenu = () => {
       icon={AccountCircle}
       iconFirst
       className="whitespace-nowrap min-w-36"
-      style={showMenu ? "active_transparent" : "transparent"}
+      style={showMenu ? "active_outline" : "outline"}
       onClick={() => setShowMenu(!showMenu)}
       small
     >
@@ -37,7 +37,7 @@ const UserMenu = () => {
     <div className={`flex flex-col gap-2 p-2 border border-fuchsia-300 bg-zinc-900 rounded-b-lg shadow-lg/60 absolute top-[1.89rem] right-4 w-32 max-h-80 overflow-y-auto transition-all duration-100 ${showMenu ? 'opacity-100 translate-y-4 z-10' : 'opacity-0 translate-y-0 -z-10'}`}>
       {import.meta.env.DEV && user != null && <NavLink to="/admin" className="block grow-0 shrink-0">
         <Button
-          style="transparent"
+          style="outline"
           small
           icon={Troubleshoot}
           className="w-full"

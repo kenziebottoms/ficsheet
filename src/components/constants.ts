@@ -4,8 +4,8 @@ export const ElementStyleTextClassNames: Record<ElementStyle, string> = {
   primary: "text-white text-shadow-lg/50 text-shadow-violet-800",
   secondary: "text-white text-shadow-lg/50 text-shadow-pink-950",
   subtle: "text-white text-shadow-lg/30",
-  transparent: "text-pink-300",
-  active_transparent: "text-zinc-800",
+  outline: "text-pink-300",
+  active_outline: "text-zinc-800",
   cautionary: "text-orange-400",
 };
 export const ElementStyleBackgroundClassNames: Record<ElementStyle, string> = {
@@ -15,8 +15,8 @@ export const ElementStyleBackgroundClassNames: Record<ElementStyle, string> = {
     "bg-linear-45/oklab from-pink-700 via-pink-400 to-pink-700 from-30% via-80% to-90%",
   subtle:
     "bg-linear-45/shorter from-zinc-600 via-zinc-400 to-zinc-600 from-20% via-80% to-90%",
-  transparent: "border-2 border-pink-300",
-  active_transparent: "border-2 border-pink-300 bg-pink-300",
+  outline: "border-2 border-pink-300",
+  active_outline: "border-2 border-pink-300 bg-pink-300",
   cautionary: "border-2 border-orange-400",
 };
 
@@ -36,7 +36,7 @@ export const IconColors: Record<
   primary: undefined,
   secondary: undefined,
   subtle: undefined,
-  transparent: "secondary",
-  active_transparent: "inherit",
+  outline: "secondary",
+  active_outline: "inherit",
   cautionary: "warning",
 };

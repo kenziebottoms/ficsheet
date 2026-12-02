@@ -34,7 +34,7 @@ const FicDropdown = ({
       <Button
         icon={Restore}
         onClick={() => setShowOldFics(true)}
-        style="transparent"
+        style="outline"
         small
         className='self-end pt-2 pb-2'
         label="Show Older Fics"

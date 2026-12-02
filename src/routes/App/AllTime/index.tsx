@@ -59,7 +59,7 @@ const AllTime = () => {
           {ships.length}
         </Badge>
         <Button
-          style="transparent"
+          style="outline"
           icon={ContentPaste}
           onClick={() => exportData().then(copyPrettyJson)}
           className='self-start'

@@ -2,8 +2,8 @@ export const ElementStyles = [
   "primary",
   "secondary",
   "subtle",
-  "transparent",
-  "active_transparent",
+  "outline",
+  "active_outline",
   "cautionary",
 ] as const;
 export type ElementStyle = (typeof ElementStyles)[number];

@@ -32,7 +32,7 @@ const FicManager = () => {
     fic.ship,
     _.sumBy(_.filter(filteredEntries, { ficId: fic.id }), 'count').toLocaleString(),
     <Button
-      style="transparent"
+      style="outline"
       icon={Edit}
       onClick={() => setFicFormValues(fic)}
       small
@@ -72,7 +72,7 @@ const FicManager = () => {
     </Modal>
     <Table
       headers={[...sortableHeaders, 'Words Written', <Button
-        style="transparent"
+        style="outline"
         icon={Add}
         onClick={() => setFicFormValues({})}
         small

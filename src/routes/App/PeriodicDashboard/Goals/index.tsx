@@ -61,7 +61,7 @@ const Goals = () => {
 
       <div className='flex flex-row gap-2'>
         <Button
-          style="transparent"
+          style="outline"
           icon={OutlinedFlag}
           onClick={() => setGoalFormValues({})}
           small

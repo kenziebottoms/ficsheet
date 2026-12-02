@@ -30,7 +30,7 @@ const EntryButton = ({
       onClick={() => importFic(entry.id).then(() => refreshData(year))}
     />}
     <Button
-      style="transparent"
+      style="outline"
       small
       onClick={() => onClick(entry)}
       icon={Edit}

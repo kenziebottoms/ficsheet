@@ -55,7 +55,7 @@ const EntryList = memo(({
           {entries.map((entry) => <EntryButton key={entry.id} entry={entry} onClick={setEditedEntry} />)}
           <div className="grow" />
           <Button
-            style="transparent"
+            style="outline"
             small
             onClick={() => setEditedEntry({ date })}
             icon={Add}

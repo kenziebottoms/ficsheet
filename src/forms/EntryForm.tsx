@@ -91,7 +91,7 @@ const EntryForm = ({
       <Button
         icon={typeNewFic ? ArrowDropDown : Add}
         onClick={() => setTypeNewFic(!typeNewFic)}
-        style="transparent"
+        style="outline"
         small
         className='self-end pt-2 pb-2'
         label={typeNewFic ? "Select existing fic" : "Add new fic"}

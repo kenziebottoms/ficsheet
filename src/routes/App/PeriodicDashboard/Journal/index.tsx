@@ -79,7 +79,7 @@ const Journal = () => {
 
         <div className="flex flex-row gap-2">
           <Button
-            style="transparent"
+            style="outline"
             icon={ContentPasteGoOutlined}
             onClick={handleExport}
             small

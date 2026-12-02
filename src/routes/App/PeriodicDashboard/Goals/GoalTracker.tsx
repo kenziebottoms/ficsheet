@@ -71,7 +71,7 @@ const GoalTracker = memo(({
         {goal.name}
 
         <Button
-          style="transparent"
+          style="outline"
           className="opacity-0 group-hover:opacity-80"
           small
           icon={Edit}
