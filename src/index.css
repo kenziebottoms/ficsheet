@@ -1,24 +1,24 @@
-@import "tailwindcss";
-
 @font-face {
   font-family: "SUSE Mono";
-  src: url('./assets/SUSEMono.ttf') format('truetype');
+  src: url('@/assets/SUSEMono.ttf');
 }
 @font-face {
   font-family: "SUSE Mono";
-  src: url('./assets/SUSEMono-Italic.ttf') format('truetype');
+  src: url('@/assets/SUSEMono-Italic.ttf');
   font-style: italic;
 }
 @font-face {
   font-family: "Atkinson Hyperlegible";
-  src: url('./assets/AtkinsonHyperlegible-Regular.ttf') format('truetype');
+  src: url('@/assets/AtkinsonHyperlegible-Regular.ttf');
   font-weight: 400;
 }
 @font-face {
   font-family: "Atkinson Hyperlegible";
-  src: url('./assets/SUSEMono-Bold.ttf') format('truetype');
+  src: url('@/assets/AtkinsonHyperlegible-Bold.ttf');
   font-weight: 700;
 }
+
+@import "tailwindcss";
 
 @theme {
   --color-background: var(--color-zinc-900);
