@@ -15,7 +15,7 @@ export const countWords = (input?: string | null) => {
     // remove #(#)/#(#) date stamps
     .replace(/\b\d{1,2}\/\d{1,2}\b/, "")
     .trim();
-  return pastedWords.split(/\s+/g).length;
+  return pastedWords.split(/[\s—]+/g).length;
 };
 
 /**

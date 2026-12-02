@@ -20,6 +20,7 @@ suite("countWords", () => {
     ["double  space", 2],
     ["tab\tseparated", 2],
     ["hypen-ated", 1],
+    ["m—dashed", 2],
     ["with a 1/2 date stamp in the middle", 7],
     ["with a 12/2 date stamp in the middle", 7],
     ["with a 1/24 date stamp in the middle", 7],
