@@ -11,9 +11,8 @@ function App() {
     <Routes>
       <Route index path="/" element={<Redirect to={`/year/${new Date().getFullYear()}/month/all`} />} />
       <Route path="year" element={<YearMenuLayout />}>
-        <Route index path="/year" element={<Redirect to={`/year/${new Date().getFullYear()}/month/all`} />} />
         <Route path="all" element={<AllTime />} />
-        <Route path=":year/month/:month/*" element={<Charts />} />
+        <Route path=":year/month?/:month?/*" element={<Charts />} />
       </Route>
     </Routes>
   )
