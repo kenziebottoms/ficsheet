@@ -8,7 +8,7 @@ const BadgeContainerClassNames: Record<ElementStyle, string> = {
   secondary: "border-pink-500",
   subtle: "border-zinc-500",
   outline: "",
-  cautionary: "",
+  cautionary_outline: "",
   active_outline: "",
 };
 const BadgeBodyClassNames: Record<ElementStyle, string> = {
@@ -16,7 +16,7 @@ const BadgeBodyClassNames: Record<ElementStyle, string> = {
   secondary: "text-pink-300 text-shadow-lg/50 text-shadow-pink-950 bg-linear-45/oklab from-pink-900/50 via-pink-600/50 to-pink-900/50 from-30% via-80% to-90%",
   subtle: "text-zinc-400 text-shadow-lg/30 bg-linear-45/shorter from-zinc-800/50 via-zinc-600/50 to-zinc-800/50 from-20% via-80% to-90%",
   outline: "",
-  cautionary: "",
+  cautionary_outline: "",
   active_outline: "",
 };
 

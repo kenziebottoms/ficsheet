@@ -4,6 +4,6 @@ export const ElementStyles = [
   "subtle",
   "outline",
   "active_outline",
-  "cautionary",
+  "cautionary_outline",
 ] as const;
 export type ElementStyle = (typeof ElementStyles)[number];

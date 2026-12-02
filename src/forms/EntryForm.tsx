@@ -141,7 +141,7 @@ const EntryForm = ({
     </Button>
     {values?.id != null && (
       <Button
-        style="cautionary"
+        style="cautionary_outline"
         icon={DeleteForever}
         onClick={() => deleteEntry(values.id as number).then(() => onCompleted([]))}
         className='mt-4'

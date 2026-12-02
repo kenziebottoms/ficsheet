@@ -25,7 +25,7 @@ const EntryButton = ({
     </Pill>
     {entry.ficId == null && <Button
       icon={Refresh}
-      style="cautionary"
+      style="cautionary_outline"
       className='rounded-none'
       onClick={() => importFic(entry.id).then(() => refreshData(year))}
     />}

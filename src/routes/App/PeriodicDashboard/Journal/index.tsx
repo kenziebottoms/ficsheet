@@ -62,7 +62,7 @@ const Journal = () => {
     <div className='space-y-2'>
       <div className='bg-zinc-900 p-2 rounded-md flex flex-row flex-wrap justify-between gap-4'>
         <Button
-          style="cautionary"
+          style="cautionary_outline"
           icon={confirmDelete ? AutoDelete : Delete}
           onClick={() => confirmDelete ? handleDelete() : setConfirmDelete(true)}
           small

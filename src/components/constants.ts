@@ -6,7 +6,7 @@ export const ElementStyleTextClassNames: Record<ElementStyle, string> = {
   subtle: "text-white text-shadow-lg/30",
   outline: "text-pink-300",
   active_outline: "text-zinc-800",
-  cautionary: "text-orange-400",
+  cautionary_outline: "text-orange-400",
 };
 export const ElementStyleBackgroundClassNames: Record<ElementStyle, string> = {
   primary:
@@ -17,7 +17,7 @@ export const ElementStyleBackgroundClassNames: Record<ElementStyle, string> = {
     "bg-linear-45/shorter from-zinc-600 via-zinc-400 to-zinc-600 from-20% via-80% to-90%",
   outline: "border-2 border-pink-300",
   active_outline: "border-2 border-pink-300 bg-pink-300",
-  cautionary: "border-2 border-orange-400",
+  cautionary_outline: "border-2 border-orange-400",
 };
 
 export const IconColors: Record<
@@ -38,5 +38,5 @@ export const IconColors: Record<
   subtle: undefined,
   outline: "secondary",
   active_outline: "inherit",
-  cautionary: "warning",
+  cautionary_outline: "warning",
 };

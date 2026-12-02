@@ -12,7 +12,7 @@ const UserMenu = () => {
 
   if (user == null) {
     return <Button
-      style="cautionary"
+      style="cautionary_outline"
       icon={Visibility}
       onClick={() => showAuthForm(null)}
       iconFirst
@@ -47,7 +47,7 @@ const UserMenu = () => {
       </NavLink>}
 
       <Button
-        style="cautionary"
+        style="cautionary_outline"
         small
         icon={Logout}
         className="whitespace-nowrap"

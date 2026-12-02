@@ -87,7 +87,7 @@ const FicForm = ({
     </Button>
     {values?.id != null && (
       <Button
-        style="cautionary"
+        style="cautionary_outline"
         icon={DeleteForever}
         onClick={() => deleteFic(values.id as number).then(() => onCompleted(null))}
         className='mt-4'
