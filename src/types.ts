@@ -3,10 +3,6 @@ export type Bin = {
   count: number;
 };
 
-export type ContainerProps = {
-  className?: string;
-};
-
 export type DailyTotal = {
   date: string;
   daily_total: number;
@@ -22,11 +18,6 @@ export const DaysOfWeek = [
   "Saturday",
 ] as const;
 export type DayOfWeek = (typeof DaysOfWeek)[number];
-
-export type DropdownOption<T> = {
-  value: T;
-  label: string;
-};
 
 export type Fandom = {
   name: string;

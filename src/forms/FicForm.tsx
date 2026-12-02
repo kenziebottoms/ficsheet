@@ -6,7 +6,8 @@ import { DataCacheContext } from '@/contexts/DataCache/DataCacheContext';
 import type { Fic } from '@/types';
 
 import Button from '@/components/Button';
-import Input from '@/components/Input';
+
+import Input from '@/forms/Input';
 
 import { deleteFic, insertFics, putFic } from './api';
 

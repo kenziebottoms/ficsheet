@@ -2,6 +2,11 @@ import type { User, WithId } from "@/types";
 
 export type AuthFormVariant = "login" | "signup";
 
+export type DropdownOption<T> = {
+  value: T;
+  label: string;
+};
+
 export type EntryFormValues = {
   id: number | null;
   date: string;

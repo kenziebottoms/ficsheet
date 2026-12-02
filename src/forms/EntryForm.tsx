@@ -3,11 +3,12 @@ import { addDays, isBefore, parse } from 'date-fns';
 import { Add, ArrowDropDown, DeleteForever, EditCalendar } from '@mui/icons-material';
 
 import Button from '@/components/Button';
-import DateInput from '@/components/DateInput';
-import FicDropdown from '@/components/FicDropdown';
-import Input from '@/components/Input';
-import TextArea from '@/components/TextArea';
 import Toggle from '@/components/Toggle';
+
+import DateInput from '@/forms/DateInput';
+import FicDropdown from '@/forms/FicDropdown';
+import Input from '@/forms/Input';
+import TextArea from '@/forms/TextArea';
 
 import type { WordCountEntry } from '@/types';
 import { countWords } from '@/utils';

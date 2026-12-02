@@ -2,9 +2,10 @@ import { use, useState, type SubmitEventHandler } from "react";
 import { Login, PersonAdd } from "@mui/icons-material";
 
 import Button from "@/components/Button";
-import Input from "@/components/Input";
 
 import { AuthContext } from "@/contexts/Auth/AuthContext";
+
+import Input from "@/forms/Input";
 
 import { submitLogInForm, submitSignUpForm } from './api'
 

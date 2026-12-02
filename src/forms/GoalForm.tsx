@@ -11,10 +11,11 @@ import type {
 
 import Button from '@/components/Button';
 import ButtonGroup from '@/components/ButtonGroup';
-import DateInput from '@/components/DateInput';
-import Dropdown from '@/components/Dropdown';
-import FicDropdown from '@/components/FicDropdown';
-import Input from '@/components/Input';
+
+import DateInput from '@/forms/DateInput';
+import Dropdown from '@/forms/Dropdown';
+import FicDropdown from '@/forms/FicDropdown';
+import Input from '@/forms/Input';
 
 import { deleteGoal, insertGoal, putGoal, } from './api';
 

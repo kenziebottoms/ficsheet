@@ -2,7 +2,8 @@ import { use, useState } from 'react'
 import { Restore } from '@mui/icons-material';
 
 import Button from '@/components/Button';
-import Dropdown from '@/components/Dropdown';
+
+import Dropdown from '@/forms/Dropdown';
 
 import { DataCacheContext } from '@/contexts/DataCache/DataCacheContext';
 

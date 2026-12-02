@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import _ from "lodash";
 
-import type { DropdownOption } from "@/types";
+import type { DropdownOption } from "./types";
 
 type Props<T extends string | number> = {
   name: string;
