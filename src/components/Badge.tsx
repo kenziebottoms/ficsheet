@@ -1,6 +1,7 @@
 import type { PropsWithChildren, ReactNode } from "react";
 
-import { ButtonTextClassNames, ButtonBackgroundClassNames, type ButtonStyle } from "./constants";
+import { ButtonTextClassNames, ButtonBackgroundClassNames, } from "./constants";
+import type { ButtonStyle } from "./types";
 
 const BadgeContainerClassNames: Record<ButtonStyle, string> = {
   primary: "border-indigo-500",

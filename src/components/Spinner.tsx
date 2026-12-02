@@ -1,4 +1,5 @@
-import { ButtonBackgroundClassNames, type ButtonStyle } from './constants';
+import { ButtonBackgroundClassNames, } from './constants';
+import type { ButtonStyle } from './types';
 
 const Spinner = ({
   style = 'primary'

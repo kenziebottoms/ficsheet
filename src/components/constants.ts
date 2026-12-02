@@ -1,10 +1,4 @@
-export type ButtonStyle =
-  | "primary"
-  | "secondary"
-  | "subtle"
-  | "transparent"
-  | "active_transparent"
-  | "cautionary";
+import type { ButtonStyle } from "./types";
 
 export const ButtonTextClassNames: Record<ButtonStyle, string> = {
   primary: "text-white text-shadow-lg/50 text-shadow-violet-800",

@@ -4,9 +4,9 @@ import type { SvgIconComponent } from '@mui/icons-material';
 import {
   ButtonTextClassNames,
   ButtonBackgroundClassNames,
-  type ButtonStyle,
   IconColors
 } from './constants';
+import type { ButtonStyle } from './types'
 
 type Props = PropsWithChildren & {
   type?: "submit" | "reset" | "button";
@@ -43,7 +43,7 @@ const Button = ({
       small ? 'text-md gap-2' : 'text-xl gap-3',
       'flex flex-row items-center justify-center font-medium cursor-pointer transition duration-150 ease-in-out hover:brightness-125 hover:saturate-75 outline-primary-highlight focus-within:outline-primary-highlight',
       className,
-      ButtonBackgroundClassNames[style],
+      `${ButtonBackgroundClassNames[style]}`,
       ButtonTextClassNames[style],
     ].join(" ")}
     disabled={disabled}
