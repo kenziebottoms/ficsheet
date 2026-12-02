@@ -1,52 +1,24 @@
-import { useState } from 'react';
-import { Flag, PieChart, TableChart, TextSnippet, type SvgIconComponent } from '@mui/icons-material';
+import { Routes, Route, useParams } from 'react-router';
 
-import Button from '@/components/Button';
-
-import { MonthProvider } from '@/contexts/Month/MonthProvider';
-
-import { type MonthlyChartTabName } from '../constants';
+import Redirect from '@/components/Redirect';
 
 import Journal from './Journal';
 import MonthlyCharts from './MonthlyCharts';
 import Goals from './Goals';
 import FicManager from './FicManager';
-
-const TabIcons: Record<MonthlyChartTabName, SvgIconComponent> = {
-  charts: PieChart,
-  journal: TableChart,
-  fics: TextSnippet,
-  goals: Flag,
-}
+import TabMenuLayout from './TabMenuLayout';
 
 const YearlyCharts = () => {
-  const [activeTab, setActiveTab] = useState<MonthlyChartTabName>('charts')
-
-  return <div className="bg-zinc-900 pt-2 space-y-3">
-    <MonthProvider>
-      <div className="bg-zinc-800 px-2 md:px-5 py-2 rounded-xl md:rounded-full text-zinc-400 grid grid-cols-1 sm:grid-cols-2 md:flex md:flex-row md:flex-wrap justify-around gap-2">
-        {(['charts', 'fics', 'goals', 'journal'] as const).map(tab =>
-          <Button
-            key={tab}
-            style={activeTab === tab ? "primary" : "subtle"}
-            icon={TabIcons[tab]}
-            onClick={() => setActiveTab(tab)}
-            className='capitalize font-mono'
-          >
-            {tab}
-          </Button>
-        )}
-      </div>
-
-      {activeTab === 'charts' && <MonthlyCharts />}
-
-      {activeTab === 'goals' && <Goals />}
-
-      {activeTab === 'journal' && <Journal />}
-
-      {activeTab === 'fics' && <FicManager />}
-    </MonthProvider>
-  </div>
+  const { month, year } = useParams()
+  return <Routes>
+    <Route element={<TabMenuLayout />}>
+      <Route index path="/" element={<Redirect to={`/year/${year}/month/${month}/charts`} />} />
+      <Route path="charts" element={<MonthlyCharts />} />
+      <Route path="goals" element={<Goals />} />
+      <Route path="journal" element={<Journal />} />
+      <Route path="fics" element={<FicManager />} />
+    </Route>
+  </Routes>
 }
 
 export default YearlyCharts

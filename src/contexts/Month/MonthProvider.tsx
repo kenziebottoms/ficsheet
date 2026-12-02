@@ -15,7 +15,7 @@ import { MonthContext } from "./MonthContext";
 export const MonthProvider = ({ children }: PropsWithChildren) => {
   // month=null means select the entire year
   const { month: m } = useParams()
-  const month = m == null ? null : parseInt(m, 10)
+  const month = (m === 'all' || m == null) ? null : parseInt(m, 10)
   const { dailyEntries, dailyTotals, year } = use(DataCacheContext)
   const thisYear = new Date().getFullYear()
 
@@ -39,7 +39,7 @@ export const MonthProvider = ({ children }: PropsWithChildren) => {
       }}>
         <div className='flex flex-row items-end gap-2'>
           <NavLink
-            to={`/year/${year}`}
+            to={`/year/${year}/month/all`}
             className={({ isActive }) => `block whitespace-nowrap transition-all ${isActive ? 'mt-2' : 'mb-2'} `}
           >
             {({ isActive }) => (

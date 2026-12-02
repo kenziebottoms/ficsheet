@@ -9,11 +9,11 @@ import YearMenuLayout from './YearMenuLayout';
 function App() {
   return (
     <Routes>
-      <Route index element={<Redirect to={`/year/${new Date().getFullYear()}`} />} />
+      <Route index path="/" element={<Redirect to={`/year/${new Date().getFullYear()}/month/all`} />} />
       <Route path="year" element={<YearMenuLayout />}>
-        <Route index element={<Redirect to={`/year/${new Date().getFullYear()}`} />} />
+        <Route index path="/year" element={<Redirect to={`/year/${new Date().getFullYear()}/month/all`} />} />
         <Route path="all" element={<AllTime />} />
-        <Route index path=":year/month?/:month?" element={<Charts />} />
+        <Route path=":year/month/:month/*" element={<Charts />} />
       </Route>
     </Routes>
   )
