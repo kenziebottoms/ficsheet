@@ -2,7 +2,7 @@ import { use, useEffect, useState, type PropsWithChildren } from "react";
 import { NavLink, useParams } from "react-router";
 
 import Button from "@/components/Button";
-import { ButtonBackgroundClassNames } from "@/components/constants";
+import { ElementStyleBackgroundClassNames } from "@/components/constants";
 
 import { MonthNames, type DailyTotal, type WithId, type WordCountEntry } from "@/types";
 
@@ -75,7 +75,7 @@ export const MonthProvider = ({ children }: PropsWithChildren) => {
         <div className={[
           'rounded-md p-3 flex flex-col gap-3',
           month == null ? 'rounded-tl-none' : '',
-          ButtonBackgroundClassNames[month === null ? 'primary' : 'secondary']
+          ElementStyleBackgroundClassNames[month === null ? 'primary' : 'secondary']
         ].join(' ')}>
           {children}
         </div>

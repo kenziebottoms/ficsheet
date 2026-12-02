@@ -3,7 +3,7 @@ import { Close } from '@mui/icons-material';
 
 import Button from '@/components/Button';
 
-import { ButtonBackgroundClassNames } from './constants';
+import { ElementStyleBackgroundClassNames } from './constants';
 
 type Props = PropsWithChildren & {
   open: boolean;
@@ -66,7 +66,7 @@ const Modal = ({
       `absolute mx-auto top-1/8 left-1/4 w-1/2 p-3 rounded-lg transition-all duration-100`,
       isOpeningOrClosing ? 'opacity-0 translate-y-0' : 'opacity-100 -translate-y-4',
       className,
-      ButtonBackgroundClassNames.secondary,
+      ElementStyleBackgroundClassNames.secondary,
     ].join(" ")}>
       <Button
         onClick={closeModal}

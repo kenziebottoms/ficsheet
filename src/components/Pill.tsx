@@ -1,13 +1,13 @@
 import type { PropsWithChildren } from "react"
 
-import type { ButtonStyle } from "./types"
+import type { ElementStyle } from "./types"
 
-const PillClassNames: Partial<Record<ButtonStyle, string>> = {
+const PillClassNames: Partial<Record<ElementStyle, string>> = {
   primary: "bg-pink-700/50 text-pink-300",
 };
 
 type Props = PropsWithChildren & {
-  style: ButtonStyle;
+  style: ElementStyle;
   className?: string;
 }
 const Pill = ({

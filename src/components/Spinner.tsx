@@ -1,12 +1,12 @@
-import { ButtonBackgroundClassNames, } from './constants';
-import type { ButtonStyle } from './types';
+import { ElementStyleBackgroundClassNames, } from './constants';
+import type { ElementStyle } from './types';
 
 const Spinner = ({
   style = 'primary'
 }: {
-  style?: ButtonStyle;
+  style?: ElementStyle;
 }) => {
-  return <div className={`${ButtonBackgroundClassNames[style]} animate-spin w-10 h-10 rounded-full`}>
+  return <div className={`${ElementStyleBackgroundClassNames[style]} animate-spin w-10 h-10 rounded-full`}>
     <div className='sr-only'>Loading...</div>
   </div>
 }

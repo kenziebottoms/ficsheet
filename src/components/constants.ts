@@ -1,6 +1,6 @@
-import type { ButtonStyle } from "./types";
+import type { ElementStyle } from "./types";
 
-export const ButtonTextClassNames: Record<ButtonStyle, string> = {
+export const ElementStyleTextClassNames: Record<ElementStyle, string> = {
   primary: "text-white text-shadow-lg/50 text-shadow-violet-800",
   secondary: "text-white text-shadow-lg/50 text-shadow-pink-950",
   subtle: "text-white text-shadow-lg/30",
@@ -8,7 +8,7 @@ export const ButtonTextClassNames: Record<ButtonStyle, string> = {
   active_transparent: "text-zinc-800",
   cautionary: "text-orange-400",
 };
-export const ButtonBackgroundClassNames: Record<ButtonStyle, string> = {
+export const ElementStyleBackgroundClassNames: Record<ElementStyle, string> = {
   primary:
     "bg-linear-45/shorter from-indigo-600 via-orange-400 to-indigo-500 from-15% via-75% to-90%",
   secondary:
@@ -21,7 +21,7 @@ export const ButtonBackgroundClassNames: Record<ButtonStyle, string> = {
 };
 
 export const IconColors: Record<
-  ButtonStyle,
+  ElementStyle,
   | "primary"
   | "secondary"
   | "inherit"

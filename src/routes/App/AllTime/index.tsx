@@ -5,7 +5,7 @@ import { exportData, selectFandoms, selectRunningTotal, selectShips } from '@/ap
 
 import Badge from '@/components/Badge'
 import Button from '@/components/Button'
-import { ButtonBackgroundClassNames } from '@/components/constants'
+import { ElementStyleBackgroundClassNames } from '@/components/constants'
 
 import { AuthContext } from '@/contexts/Auth/AuthContext'
 
@@ -40,7 +40,7 @@ const AllTime = () => {
 
   if (runningTotals == null || lifetimeRunningTotal.length === 0) return null;
 
-  return <div className={`${ButtonBackgroundClassNames.primary} pt-1`}>
+  return <div className={`${ElementStyleBackgroundClassNames.primary} pt-1`}>
     <div className='p-3 bg-zinc-900 flex flex-col gap-3 items-center'>
       <div className='flex flex-row gap-3'>
         <Badge title='Total Words Written' style="primary">

@@ -1,4 +1,4 @@
-export const ButtonStyles = [
+export const ElementStyles = [
   "primary",
   "secondary",
   "subtle",
@@ -6,4 +6,4 @@ export const ButtonStyles = [
   "active_transparent",
   "cautionary",
 ] as const;
-export type ButtonStyle = (typeof ButtonStyles)[number];
+export type ElementStyle = (typeof ElementStyles)[number];
