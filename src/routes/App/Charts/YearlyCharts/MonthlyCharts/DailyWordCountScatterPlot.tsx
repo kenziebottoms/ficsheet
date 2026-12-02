@@ -6,7 +6,7 @@ import Widget from "@/components/Widget"
 
 import { MonthContext } from "@/contexts/Month/MonthContext"
 
-import { colors } from "../../constants"
+import { colors } from "@/utils/colors"
 
 const DailyWordCountScatterPlot = ({
   className = ''

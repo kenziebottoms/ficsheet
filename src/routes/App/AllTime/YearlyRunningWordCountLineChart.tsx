@@ -10,9 +10,8 @@ import { AuthContext } from '@/contexts/Auth/AuthContext';
 import type { RunningTotal } from '@/types';
 
 import { largeNumberFormatter } from '@/utils';
+import { blendColors, getDynamicColorPalette } from '@/utils/colors';
 import { addTimestamp, getDatesBetween } from '@/utils/dates';
-
-import { blendColors, getDynamicColorPalette } from '../Charts/constants';
 
 type RunningTotalMap = {
   timestamp: number;

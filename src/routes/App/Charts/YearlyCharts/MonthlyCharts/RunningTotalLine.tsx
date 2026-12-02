@@ -12,8 +12,7 @@ import Widget from '@/components/Widget';
 
 import { largeNumberFormatter } from '@/utils';
 import { addTimestamp, filterByYearAndMonth } from '@/utils/dates';
-
-import { colors } from '../../constants';
+import { colors } from "@/utils/colors"
 
 const RunningTotalLine = ({
   className = '',

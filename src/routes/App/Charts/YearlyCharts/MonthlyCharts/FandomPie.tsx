@@ -6,7 +6,7 @@ import { MonthContext } from '@/contexts/Month/MonthContext';
 
 import Widget from '@/components/Widget';
 
-import { getDynamicColorPalette } from '../../constants';
+import { getDynamicColorPalette } from '@/utils/colors';
 
 const FandomPie = ({
   className = ''

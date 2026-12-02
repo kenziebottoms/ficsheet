@@ -11,10 +11,8 @@ import Widget from '@/components/Widget';
 import { MonthNames, type WordCountEntry } from '@/types';
 
 import { largeNumberFormatter } from '@/utils';
+import { getDynamicColorPalette } from '@/utils/colors';
 import { filterByYearAndMonth } from '@/utils/dates';
-
-import { getDynamicColorPalette } from '../../constants';
-
 
 const MonthlyFandomBar = ({
   className = ''

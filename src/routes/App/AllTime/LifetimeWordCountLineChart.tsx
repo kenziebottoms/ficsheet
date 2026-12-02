@@ -7,9 +7,8 @@ import Widget from '@/components/Widget'
 import type { RunningTotal } from '@/types'
 
 import { largeNumberFormatter } from '@/utils';
+import { colors } from '@/utils/colors';
 import { addTimestamp } from '@/utils/dates';
-
-import { colors } from '../Charts/constants';
 
 const LifetimeWordCountLineChart = ({
   lifetimeRunningTotal

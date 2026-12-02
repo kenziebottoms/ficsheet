@@ -1,5 +1,5 @@
-import { getDynamicColorPalette } from '@/routes/App/Charts/constants';
 import type { TimelineData } from '@/types'
+import { getDynamicColorPalette } from '@/utils/colors';
 
 const Timeline = ({
   xAxisLabels,
