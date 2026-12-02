@@ -67,12 +67,6 @@ export type Goal = {
 };
 export type GoalType = "overall" | "fandom" | "fic" | "ship";
 
-export type MonthContextValue = {
-  month: number | null;
-  filteredEntries: WithId<WordCountEntry>[];
-  filteredDailyTotals: DailyTotal[];
-};
-
 export const MonthNames = [
   "January",
   "February",
