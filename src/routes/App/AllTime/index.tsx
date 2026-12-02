@@ -14,7 +14,7 @@ import type { Fandom, RunningTotal, Ship } from '@/types'
 import { copyPrettyJson } from '@/utils'
 
 import AllTimeFandomPieChart from './AllTimeFandomPieChart'
-import FandomLeaderboard from './FandomLeaderboard'
+import FandomSummary from './FandomSummary'
 import ShipLeaderboard from './ShipLeaderboard'
 import LifetimeWordCountLineChart from './LifetimeWordCountLineChart'
 import YearlyRunningWordCountLineChart from './YearlyRunningWordCountLineChart'
@@ -47,12 +47,6 @@ const AllTime = () => {
           {lifetimeRunningTotal[lifetimeRunningTotal.length - 1].running_total.toLocaleString()}
         </Badge>
         <Badge
-          title="Total Fandoms"
-          style="secondary"
-        >
-          {fandoms.length}
-        </Badge>
-        <Badge
           title="Total Ships"
           style="subtle"
         >
@@ -68,7 +62,7 @@ const AllTime = () => {
         </Button>
       </div>
 
-      <FandomLeaderboard fandoms={fandoms} />
+      <FandomSummary fandoms={fandoms} />
       <ShipLeaderboard ships={ships} />
 
       <YearlyRunningWordCountLineChart runningTotals={runningTotals} />
