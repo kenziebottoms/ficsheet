@@ -69,7 +69,6 @@ export type GoalType = "overall" | "fandom" | "fic" | "ship";
 
 export type MonthContextValue = {
   month: number | null;
-  setMonth: (newMonth: number | null) => void;
   filteredEntries: WithId<WordCountEntry>[];
   filteredDailyTotals: DailyTotal[];
 };
