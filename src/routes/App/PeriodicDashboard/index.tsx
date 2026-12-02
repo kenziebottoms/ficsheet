@@ -9,7 +9,7 @@ import Goals from './Goals';
 import FicManager from './FicManager';
 import TabMenuLayout from './TabMenuLayout';
 
-const YearlyCharts = () => {
+const PeriodicDashboard = () => {
   const { month, year } = useParams()
   const navigate = useNavigate()
 
@@ -30,4 +30,4 @@ const YearlyCharts = () => {
   </Routes>
 }
 
-export default YearlyCharts
+export default PeriodicDashboard
