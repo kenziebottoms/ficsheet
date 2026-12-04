@@ -114,3 +114,10 @@ td {
 th, td {
   @apply text-left;
 }
+
+.flip-x {
+  transform: scaleX(-1);
+}
+.flip-y {
+  transform: scaleY(-1);
+}
