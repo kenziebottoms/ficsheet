@@ -14,6 +14,7 @@ import {
   getEntriesByYear,
   getFandomsByYear,
   getFicsByYear,
+  getShippiness,
   select,
   selectUsers,
 } from "../db/queries.ts";
@@ -118,11 +119,13 @@ apiRouter.get("/shipSummary", (req, res) => {
   const ships = getAllShips(user.id);
   const longestRunning = _.maxBy(ships, "yearsWritten");
   const mostFics = _.maxBy(ships, "ficCount");
+  const shippiness = getShippiness(user.id);
   return res
     .json({
       totalCount: ships.length,
       longestRunning,
       mostFics,
+      shippiness,
     } as ShipSummary)
     .status(200);
 });

@@ -11,7 +11,7 @@ import type {
 } from "../../src/types.ts";
 
 import { validateId } from "../routes/entries.ts";
-import type { ApiError, UserWithPassword } from "../types.ts";
+import type { ApiError, ShipIndexStats, UserWithPassword } from "../types.ts";
 
 export const db = new DatabaseSync("ficsheet.sqlite");
 
@@ -280,6 +280,30 @@ export const getAllShips = (userId: number) =>
     AND word_count.userId = ${userId} AND fic.userId = ${userId} \
     GROUP BY ship ORDER BY totalWordsWritten DESC`,
   );
+/**
+ * Get the percentage of words written by a user for a non-null ship
+ * @param userId the authenticated user's ID
+ * @returns number between 0 and 1
+ */
+export const getShippiness = (userId: number): number => {
+  const shipStats = select<ShipIndexStats>(
+    `(ship IS NULL) as shipIsNull, SUM(count) as totalWordsWritten \
+    from fic JOIN word_count on word_count.fic_id = fic.id \
+    AND word_count.userId = ${userId} AND fic.userId = ${userId} \
+    GROUP BY shipIsNull ORDER BY totalWordsWritten DESC`,
+  );
+  const nonShippy = shipStats.find(({ shipIsNull }) => shipIsNull);
+  const shippy = shipStats.find(({ shipIsNull }) => !shipIsNull);
+  if (shippy == null) {
+    return 0;
+  } else if (nonShippy == null) {
+    return 1;
+  }
+  return (
+    shippy.totalWordsWritten /
+    (shippy.totalWordsWritten + nonShippy.totalWordsWritten)
+  );
+};
 export const insertFic = (
   fic: Pick<Fic, "name" | "fandom" | "ship">,
   userId: number,

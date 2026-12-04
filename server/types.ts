@@ -19,6 +19,12 @@ export type PassportCallback = (
   user?: WithId<Pick<User, "username">> | false,
 ) => void;
 
+export type ShipIndexStats = {
+  ficCount: number;
+  shipIsNull: number;
+  totalWordsWritten: number;
+};
+
 export type UserWithPassword = User & {
   salt: string;
   hashedPassword: string;

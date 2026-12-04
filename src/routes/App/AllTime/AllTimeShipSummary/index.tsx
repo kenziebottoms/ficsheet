@@ -23,13 +23,25 @@ const AllTimeFandomSummary = ({
         topShips={topShips}
       />
       {shipSummary != null && <div className='grow flex flex-row flex-wrap lg:flex-col gap-2'>
-        <Badge
-          title="Total Ships"
-          style="primary"
-          className='grow'
-        >
-          {shipSummary.totalCount}
-        </Badge>
+        <div className='grow flex flex-row flex-wrap gap-2'>
+          <Badge
+            title="Total Ships"
+            style="primary"
+            className='grow'
+          >
+            {shipSummary.totalCount}
+          </Badge>
+          <Badge
+            title="Ship Index"
+            style="secondary"
+            className='grow'
+          >
+            {shipSummary.shippiness.toLocaleString(undefined, { style: 'percent', maximumSignificantDigits: 3 })}
+            <div className='text-sm leading-tight'>
+              words written<br />tagged with a ship
+            </div>
+          </Badge>
+        </div>
         <Badge
           title="Longest Running"
           style="subtle"

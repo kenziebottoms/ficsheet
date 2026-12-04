@@ -99,6 +99,7 @@ export type ShipSummary = {
   totalCount: number;
   longestRunning: Ship;
   mostFics: Ship;
+  shippiness: number;
 };
 
 export type TimelineData = {
