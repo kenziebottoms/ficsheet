@@ -5,6 +5,8 @@ import Widget from '@/components/Widget';
 
 import type { Fandom, FandomSummary } from '@/types';
 
+import { reformatDate } from '@/utils/dates';
+
 import FandomLeaderboard from './FandomLeaderboard';
 
 const AllTimeFandomSummary = ({
@@ -35,7 +37,9 @@ const AllTimeFandomSummary = ({
         >
           {fandomSummary.longestRunning.name}
           <div className='text-sm'>
-            {fandomSummary.longestRunning.yearsWritten.toLocaleString('en-US', { maximumSignificantDigits: 3 })} years
+            {reformatDate(fandomSummary.longestRunning.firstWritten, 'yyyy-MM-dd', 'yyyy')}
+            {' - '}
+            {reformatDate(fandomSummary.longestRunning.lastWritten, 'yyyy-MM-dd', 'yyyy')}
           </div>
         </Badge>
       </div>}
