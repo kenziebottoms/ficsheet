@@ -20,6 +20,7 @@ const AllTimeFandomSummary = ({
   return <div className='bg-zinc-800 rounded-md p-3 w-full text-center space-y-2'>
     <div className='flex flex-row flex-wrap gap-2'>
       <FandomLeaderboard
+        className='grow'
         topFandoms={topFandoms}
       />
       {fandomSummary != null && <div className='grow flex flex-row flex-wrap lg:flex-col gap-2'>

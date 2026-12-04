@@ -11,7 +11,7 @@ const FandomLeaderboard = ({
   className?: string;
   topFandoms: Fandom[];
 }) => {
-  return <div className={`space-y-2 grow${className}`}>
+  return <div className={`space-y-2 ${className}`}>
     <h3>Top 10 Fandoms</h3>
     <Table
       className='w-full'
