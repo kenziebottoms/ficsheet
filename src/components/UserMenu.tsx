@@ -1,14 +1,24 @@
-import { use, useState } from "react"
+import { use, useEffect, useState } from "react"
 import { NavLink } from "react-router"
-import { AccountCircle, Logout, Troubleshoot, Visibility } from "@mui/icons-material"
+import { AccountCircle, AssignmentReturn, AssignmentTurnedIn, Logout, Troubleshoot, Visibility } from "@mui/icons-material"
 
-import { logOut } from "@/api"
+import { exportData, logOut } from "@/api"
 import Button from "@/components/Button"
 import { AuthContext } from "@/contexts/Auth/AuthContext"
+import { copyPrettyJson } from "@/utils"
+
+import { IconColors } from "./constants"
 
 const UserMenu = () => {
   const { user, showAuthForm } = use(AuthContext)
   const [showMenu, setShowMenu] = useState(false)
+  const [isDoneCopying, setIsDoneCopying] = useState(false)
+
+  useEffect(() => {
+    if (isDoneCopying) {
+      setTimeout(() => setIsDoneCopying(false), 1000)
+    }
+  }, [isDoneCopying])
 
   if (user == null) {
     return <Button
@@ -45,6 +55,23 @@ const UserMenu = () => {
           Admin
         </Button>
       </NavLink>}
+
+      <Button
+        style="outline"
+        onClick={() => {
+          exportData().then(data => {
+            copyPrettyJson(data)
+            setIsDoneCopying(true)
+            setTimeout(() => setIsDoneCopying(!isDoneCopying), 100)
+          })
+        }}
+        small
+      >
+        {isDoneCopying ? 'Copied!' : 'Export'}
+        {isDoneCopying ?
+          <AssignmentTurnedIn color={IconColors.outline} /> :
+          <AssignmentReturn color={IconColors.outline} className='flip-x' />}
+      </Button>
 
       <Button
         style="cautionary_outline"

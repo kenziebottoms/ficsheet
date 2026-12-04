@@ -1,17 +1,13 @@
 import { use, useEffect, useState } from 'react'
-import { ContentPaste } from '@mui/icons-material'
 
-import { exportData, selectFandoms, selectFandomSummary, selectRunningTotal, selectShips, selectShipSummary } from '@/api'
+import { selectFandoms, selectFandomSummary, selectRunningTotal, selectShips, selectShipSummary } from '@/api'
 
 import Badge from '@/components/Badge'
-import Button from '@/components/Button'
 import { ElementStyleBackgroundClassNames } from '@/components/constants'
 
 import { AuthContext } from '@/contexts/Auth/AuthContext'
 
 import type { FandomSummary, Fandom, RunningTotal, Ship, ShipSummary } from '@/types'
-
-import { copyPrettyJson } from '@/utils'
 
 import AllTimeFandomPieChart from './AllTimeFandomPieChart'
 import AllTimeFandomSummary from './AllTimeFandomSummary'
@@ -34,13 +30,9 @@ const AllTime = () => {
       .then(setRunningTotals)
 
     selectRunningTotal().then(setLifetimeRunningTotal)
-
     selectFandoms().then(setFandoms)
-
     selectFandomSummary().then(setFandomSummary)
-
     selectShips().then(setShips)
-
     selectShipSummary().then(setShipSummary)
   }, [])
 
@@ -52,20 +44,6 @@ const AllTime = () => {
         <Badge title='Total Words Written' style="primary">
           {lifetimeRunningTotal[lifetimeRunningTotal.length - 1].running_total.toLocaleString()}
         </Badge>
-        <Badge
-          title="Total Ships"
-          style="subtle"
-        >
-          {ships.length}
-        </Badge>
-        <Button
-          style="outline"
-          icon={ContentPaste}
-          onClick={() => exportData().then(copyPrettyJson)}
-          className='self-start'
-        >
-          Export
-        </Button>
       </div>
 
       <AllTimeFandomSummary
