@@ -33,13 +33,22 @@ const AllTimeFandomSummary = ({
         </Badge>
         <Badge
           title="Longest Running"
-          style="secondary"
+          style="subtle"
         >
           {fandomSummary.longestRunning.name}
           <div className='text-sm'>
             {reformatDate(fandomSummary.longestRunning.firstWritten, 'yyyy-MM-dd', 'yyyy')}
             {' - '}
             {reformatDate(fandomSummary.longestRunning.lastWritten, 'yyyy-MM-dd', 'yyyy')}
+          </div>
+        </Badge>
+        <Badge
+          title="Most Fics"
+          style="secondary"
+        >
+          {fandomSummary.mostFics.name}
+          <div className='text-sm'>
+            {fandomSummary.mostFics.ficCount} fic{fandomSummary.mostFics.ficCount === 1 ? '' : 's'}
           </div>
         </Badge>
       </div>}

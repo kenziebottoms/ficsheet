@@ -230,7 +230,8 @@ export const getFandomsByYear = (
   const userClause = `word_count.userId = ${userId} AND fic.userId = ${userId}`;
   const whereClause = getYearlyWhereClause(year);
   return select<Fandom>(`fic.fandom as name, min(date) as firstWritten, max(date) as lastWritten,
-    ((JulianDay(max(date))) - JulianDay(min(date)))/365.25 as yearsWritten,
+    ((JulianDay(max(date))) - JulianDay(min(date)))/365.25 as yearsWritten, \
+    count(DISTINCT fic.id) as ficCount, \
     SUM(count) as totalWordsWritten \
     FROM word_count JOIN fic ON word_count.fic_id = fic.id \
     ${whereClause ? `${whereClause} AND ${userClause}` : `WHERE ${userClause}`} \

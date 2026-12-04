@@ -25,11 +25,13 @@ export type Fandom = {
   lastWritten: string;
   totalWordsWritten: number;
   yearsWritten: number;
+  ficCount: number;
 };
 
 export type FandomSummary = {
   totalCount: number;
   longestRunning: WithId<Fandom>;
+  mostFics: WithId<Fandom>;
 };
 
 export type Fic = {

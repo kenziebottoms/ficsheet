@@ -74,10 +74,12 @@ apiRouter.get("/fandomSummary", (req, res) => {
     ({ name }) => name !== "Non-fiction",
   );
   const longestRunning = _.maxBy(fandoms, "yearsWritten");
+  const mostFics = _.maxBy(fandoms, "ficCount");
   return res
     .json({
       totalCount: fandoms.length,
       longestRunning,
+      mostFics,
     } as FandomSummary)
     .status(200);
 });
