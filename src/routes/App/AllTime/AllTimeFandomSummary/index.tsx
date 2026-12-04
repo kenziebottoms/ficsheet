@@ -29,6 +29,15 @@ const AllTimeFandomSummary = ({
         >
           {fandomSummary.totalCount}
         </Badge>
+        <Badge
+          title="Longest Running"
+          style="secondary"
+        >
+          {fandomSummary.longestRunning.name}
+          <div className='text-sm'>
+            {fandomSummary.longestRunning.yearsWritten.toLocaleString('en-US', { maximumSignificantDigits: 3 })} years
+          </div>
+        </Badge>
       </div>}
     </div>
   </Widget>

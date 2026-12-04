@@ -1,4 +1,5 @@
 import express from "express";
+import _ from "lodash";
 
 import type {
   User,
@@ -69,10 +70,14 @@ apiRouter.get("/fandoms", (req, res) => {
 apiRouter.get("/fandomSummary", (req, res) => {
   const user = req.user as WithId<User>;
   console.log("fetching fandoms (all time)");
-  const fandoms = getFandomsByYear(null, user.id);
+  const fandoms = getFandomsByYear(null, user.id).filter(
+    ({ name }) => name !== "Non-fiction",
+  );
+  const longestRunning = _.maxBy(fandoms, "yearsWritten");
   return res
     .json({
       totalCount: fandoms.length,
+      longestRunning,
     } as FandomSummary)
     .status(200);
 });

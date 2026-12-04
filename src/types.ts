@@ -24,10 +24,12 @@ export type Fandom = {
   firstWritten: string;
   lastWritten: string;
   totalWordsWritten: number;
+  yearsWritten: number;
 };
 
 export type FandomSummary = {
   totalCount: number;
+  longestRunning: WithId<Fandom>;
 };
 
 export type Fic = {

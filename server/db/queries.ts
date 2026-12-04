@@ -226,13 +226,16 @@ export const getEntriesByYear = (
 export const getFandomsByYear = (
   year: number | string | null,
   userId: number,
-) =>
-  select<Fandom>(`fic.fandom as name, min(date) as firstWritten, max(date) as lastWritten,
+) => {
+  const userClause = `word_count.userId = ${userId} AND fic.userId = ${userId}`;
+  const whereClause = getYearlyWhereClause(year);
+  return select<Fandom>(`fic.fandom as name, min(date) as firstWritten, max(date) as lastWritten,
+    ((JulianDay(max(date))) - JulianDay(min(date)))/365.25 as yearsWritten,
     SUM(count) as totalWordsWritten \
     FROM word_count JOIN fic ON word_count.fic_id = fic.id \
-    ${getYearlyWhereClause(year)} \
-    AND word_count.userId = ${userId} AND fic.userId = ${userId} \
+    ${whereClause ? `${whereClause} AND ${userClause}` : `WHERE ${userClause}`} \
     GROUP BY fic.fandom ORDER BY fic.fandom ASC`);
+};
 export const getFicsByYear = (year: number | string | null, userId: number) => {
   const initialWhereClause = getYearlyWhereClause(year);
   const userWhereClause = `word_count.userId = ${userId} AND fic.userId = ${userId}`;
