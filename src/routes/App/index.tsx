@@ -9,7 +9,7 @@ import YearMenuLayout from './YearMenuLayout';
 function App() {
   return (
     <Routes>
-      <Route index path="/" element={<Redirect to={`/year/${new Date().getFullYear()}/month/all`} />} />
+      <Route index path="/" element={<Redirect to={`/year/${new Date().getFullYear()}/month/all/charts`} />} />
       <Route path="year" element={<YearMenuLayout />}>
         <Route path="all" element={<AllTime />} />
         <Route path=":year/month?/:month?/*" element={<PeriodicDashboard />} />

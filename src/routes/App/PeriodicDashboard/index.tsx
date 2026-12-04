@@ -15,7 +15,7 @@ const PeriodicDashboard = () => {
 
   useEffect(() => {
     if (year != null && month == null) {
-      navigate(`/year/${year}/month/all`)
+      navigate(`/year/${year}/month/all/charts`)
     }
   }, [year, month])
 
