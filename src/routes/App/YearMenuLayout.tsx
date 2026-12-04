@@ -15,8 +15,6 @@ const YearMenuLayout = () => {
 
       <YearNavMenu />
 
-      <div className='grow' />
-
       <UserMenu />
     </div>
     <Outlet />
