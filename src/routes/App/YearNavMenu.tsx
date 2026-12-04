@@ -1,20 +1,16 @@
-import { use, useEffect, useState } from 'react';
-import { NavLink, useParams } from 'react-router'
+import { use } from 'react';
+import { NavLink } from 'react-router'
 
+import BlurredOverflowContainer from '@/components/BlurredOverflowContainer'
 import Button from '@/components/Button'
+
 import { AuthContext } from '@/contexts/Auth/AuthContext';
 
 const YearNavMenu = () => {
   const { availableYears } = use(AuthContext)
-  const [showYears, setShowYears] = useState(false)
-  const { year } = useParams()
   const thisYear = new Date().getFullYear()
 
-  useEffect(() => {
-    setShowYears(false)
-  }, [year])
-
-  return <>
+  return <BlurredOverflowContainer x className='grow flex flex-row gap-2'>
     <NavLink to="/year/all" className="block">
       {({ isActive }) => (
         <Button
@@ -37,23 +33,20 @@ const YearNavMenu = () => {
       )}
     </NavLink>
 
-    <div className='grow overflow-x-auto flex flex-row gap-2'>
-      {availableYears.slice(1).map(y => <NavLink
-        key={y}
-        to={`/year/${y}`}
-      >
-        {({ isActive }) => (
-          <Button
-            style={isActive ? 'primary' : 'subtle'}
-            className={`${isActive ? 'rounded-b-none py-2' : 'mb-2'} w-full whitespace-nowrap transition-all duration-100`}
-            disabled={!showYears}
-          >
-            {y}
-          </Button>
-        )}
-      </NavLink>)}
-    </div>
-  </>
+    {availableYears.slice(1).map(y => <NavLink
+      key={y}
+      to={`/year/${y}`}
+    >
+      {({ isActive }) => (
+        <Button
+          style={isActive ? 'primary' : 'subtle'}
+          className={`${isActive ? 'rounded-b-none py-2' : 'mb-2'} w-full whitespace-nowrap transition-all duration-100`}
+        >
+          {y}
+        </Button>
+      )}
+    </NavLink>)}
+  </BlurredOverflowContainer>
 }
 
 export default YearNavMenu
