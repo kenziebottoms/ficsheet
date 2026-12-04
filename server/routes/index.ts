@@ -6,6 +6,7 @@ import type {
   WithId,
   RunningTotal,
   FandomSummary,
+  ShipSummary,
 } from "../../src/types.ts";
 
 import {
@@ -106,6 +107,20 @@ apiRouter.get("/ships", (req, res) => {
   console.log("Getting ships (all time)");
   const data = getAllShips(user.id);
   return res.json(data).status(200);
+});
+
+/**
+ * GET /api/shipSummary
+ */
+apiRouter.get("/shipSummary", (req, res) => {
+  const user = req.user as WithId<User>;
+  console.log("fetching fandoms (all time)");
+  const ships = getAllShips(user.id);
+  return res
+    .json({
+      totalCount: ships.length,
+    } as ShipSummary)
+    .status(200);
 });
 
 /**

@@ -1,18 +1,16 @@
-import _ from 'lodash'
-
 import Table from "@/components/Table"
-import Widget from "@/components/Widget"
 
 import type { Ship } from "@/types"
 
 const ShipLeaderboard = ({
-  ships,
+  topShips,
+  className = '',
 }: {
-  ships: Ship[];
+  topShips: Ship[];
+  className?: string;
 }) => {
-  const topShips = _.orderBy(ships, 'totalWordsWritten').reverse().slice(0, 10)
-
-  return <Widget title={`Top ${topShips.length} Ships`} className='space-y-2 w-full'>
+  return <div className={`space-y-2 ${className}`}>
+    <h3>Top 10 Ships</h3>
     <Table
       headers={['Ship', 'Fandom', 'Words Written', 'Years Active']}
       data={topShips.map(ship => ([
@@ -25,7 +23,7 @@ const ShipLeaderboard = ({
         </div>,
       ]))}
     />
-  </Widget>
+  </div>
 }
 
 export default ShipLeaderboard

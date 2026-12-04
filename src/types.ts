@@ -93,6 +93,9 @@ export type Ship = {
   lastWritten: string;
   totalWordsWritten: number;
 };
+export type ShipSummary = {
+  totalCount: number;
+};
 
 export type TimelineData = {
   label: string;

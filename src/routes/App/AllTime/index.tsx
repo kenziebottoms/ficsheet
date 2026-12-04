@@ -1,7 +1,7 @@
 import { use, useEffect, useState } from 'react'
 import { ContentPaste } from '@mui/icons-material'
 
-import { exportData, selectFandoms, selectFandomSummary, selectRunningTotal, selectShips } from '@/api'
+import { exportData, selectFandoms, selectFandomSummary, selectRunningTotal, selectShips, selectShipSummary } from '@/api'
 
 import Badge from '@/components/Badge'
 import Button from '@/components/Button'
@@ -9,13 +9,13 @@ import { ElementStyleBackgroundClassNames } from '@/components/constants'
 
 import { AuthContext } from '@/contexts/Auth/AuthContext'
 
-import type { FandomSummary, Fandom, RunningTotal, Ship } from '@/types'
+import type { FandomSummary, Fandom, RunningTotal, Ship, ShipSummary } from '@/types'
 
 import { copyPrettyJson } from '@/utils'
 
 import AllTimeFandomPieChart from './AllTimeFandomPieChart'
 import AllTimeFandomSummary from './AllTimeFandomSummary'
-import ShipLeaderboard from './ShipLeaderboard'
+import AllTimeShipSummary from './AllTimeShipSummary'
 import LifetimeWordCountLineChart from './LifetimeWordCountLineChart'
 import YearlyRunningWordCountLineChart from './YearlyRunningWordCountLineChart'
 
@@ -26,6 +26,7 @@ const AllTime = () => {
   const [fandoms, setFandoms] = useState<Fandom[]>([])
   const [fandomSummary, setFandomSummary] = useState<FandomSummary | null>(null)
   const [ships, setShips] = useState<Ship[]>([])
+  const [shipSummary, setShipSummary] = useState<ShipSummary | null>(null)
 
   useEffect(() => {
     Promise.all(availableYears.filter(y => y != null)
@@ -39,6 +40,8 @@ const AllTime = () => {
     selectFandomSummary().then(setFandomSummary)
 
     selectShips().then(setShips)
+
+    selectShipSummary().then(setShipSummary)
   }, [])
 
   if (runningTotals == null || lifetimeRunningTotal.length === 0) return null;
@@ -69,7 +72,11 @@ const AllTime = () => {
         fandoms={fandoms}
         fandomSummary={fandomSummary}
       />
-      <ShipLeaderboard ships={ships} />
+
+      <AllTimeShipSummary
+        ships={ships}
+        shipSummary={shipSummary}
+      />
 
       <YearlyRunningWordCountLineChart runningTotals={runningTotals} />
       <AllTimeFandomPieChart fandoms={fandoms} />

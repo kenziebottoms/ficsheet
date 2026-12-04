@@ -11,6 +11,7 @@ import type {
   Goal,
   User,
   FandomSummary,
+  ShipSummary,
 } from "@/types";
 
 import { getDatesBetween } from "@/utils/dates";
@@ -89,6 +90,7 @@ export const selectGoals = (year: number | null, queryParams = "") =>
 export const selectUsers = (queryParams = "") =>
   get<WithId<User>[]>(`users${queryParams}`);
 export const selectShips = () => get<Ship[]>(`ships`);
+export const selectShipSummary = () => get<ShipSummary>(`shipSummary`);
 export const selectFics = (year: number | null, queryParams = "") =>
   get<WithId<Fic>[]>(`${year ? `year/${year}/` : ""}fics${queryParams}`);
 
