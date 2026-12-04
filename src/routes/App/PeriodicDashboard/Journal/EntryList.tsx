@@ -34,6 +34,7 @@ const EntryList = memo(({
   }
 
   return <Table
+    className='min-w-full'
     headers={[
       <button type="button" className='cursor-pointer' aria-label='Sort by date'>
         Date {sortRecentFirst ? <ArrowDropDown /> : <ArrowDropUp />}
