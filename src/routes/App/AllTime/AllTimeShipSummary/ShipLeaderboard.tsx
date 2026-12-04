@@ -1,3 +1,5 @@
+import { ArrowDropDown } from "@mui/icons-material";
+
 import Table from "@/components/Table"
 
 import type { Ship } from "@/types"
@@ -12,7 +14,7 @@ const ShipLeaderboard = ({
   return <div className={`space-y-2 ${className}`}>
     <h3>Top 10 Ships</h3>
     <Table
-      headers={['Ship', 'Fandom', 'Words Written', 'Years Active']}
+      headers={['Ship', 'Fandom', <>Words Written <ArrowDropDown /></>, 'Years Active']}
       data={topShips.map(ship => ([
         <div className='py-1'>{ship.name}</div>,
         <div className='py-1'>{ship.fandom}</div>,

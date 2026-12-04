@@ -271,7 +271,10 @@ export const getAllFics = (
 ) => select<WithId<Fic>>(`* FROM fic WHERE userId = ${userId} ${orderClause};`);
 export const getAllShips = (userId: number) =>
   select<Ship>(
-    `ship as name, fic.fandom, SUM(count) as totalWordsWritten, min(date) as firstWritten, max(date) as lastWritten \
+    `ship as name, fic.fandom, SUM(count) as totalWordsWritten, \
+    min(date) as firstWritten, max(date) as lastWritten, \
+    ((JulianDay(max(date))) - JulianDay(min(date)))/365.25 as yearsWritten, \
+    count(DISTINCT fic.id) as ficCount \
     from fic JOIN word_count on word_count.fic_id = fic.id \
     WHERE ship NOT null \
     AND word_count.userId = ${userId} AND fic.userId = ${userId} \

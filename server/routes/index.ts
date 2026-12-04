@@ -116,9 +116,13 @@ apiRouter.get("/shipSummary", (req, res) => {
   const user = req.user as WithId<User>;
   console.log("fetching fandoms (all time)");
   const ships = getAllShips(user.id);
+  const longestRunning = _.maxBy(ships, "yearsWritten");
+  const mostFics = _.maxBy(ships, "ficCount");
   return res
     .json({
       totalCount: ships.length,
+      longestRunning,
+      mostFics,
     } as ShipSummary)
     .status(200);
 });

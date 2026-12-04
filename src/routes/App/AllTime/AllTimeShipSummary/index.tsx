@@ -4,6 +4,8 @@ import Badge from '@/components/Badge';
 
 import type { Ship, ShipSummary } from '@/types';
 
+import { reformatDate } from '@/utils/dates';
+
 import ShipLeaderboard from './ShipLeaderboard';
 
 const AllTimeFandomSummary = ({
@@ -27,6 +29,28 @@ const AllTimeFandomSummary = ({
           className='grow'
         >
           {shipSummary.totalCount}
+        </Badge>
+        <Badge
+          title="Longest Running"
+          style="subtle"
+          className='grow'
+        >
+          {shipSummary.longestRunning.name}
+          <div className='text-sm'>
+            {reformatDate(shipSummary.longestRunning.firstWritten, 'yyyy-MM-dd', 'yyyy')}
+            {' - '}
+            {reformatDate(shipSummary.longestRunning.lastWritten, 'yyyy-MM-dd', 'yyyy')}
+          </div>
+        </Badge>
+        <Badge
+          title="Most Fics"
+          style="secondary"
+          className='grow'
+        >
+          {shipSummary.mostFics.name}
+          <div className='text-sm'>
+            {shipSummary.mostFics.ficCount} fic{shipSummary.mostFics.ficCount === 1 ? '' : 's'}
+          </div>
         </Badge>
       </div>}
     </div>

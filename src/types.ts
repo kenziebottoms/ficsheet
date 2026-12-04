@@ -92,9 +92,13 @@ export type Ship = {
   firstWritten: string;
   lastWritten: string;
   totalWordsWritten: number;
+  ficCount: number;
+  yearsWritten: number;
 };
 export type ShipSummary = {
   totalCount: number;
+  longestRunning: Ship;
+  mostFics: Ship;
 };
 
 export type TimelineData = {
