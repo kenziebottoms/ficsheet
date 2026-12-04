@@ -3,14 +3,16 @@ import _ from 'lodash';
 import Badge from '@/components/Badge';
 import Widget from '@/components/Widget';
 
-import type { Fandom } from '@/types';
+import type { Fandom, FandomSummary } from '@/types';
 
 import FandomLeaderboard from './FandomLeaderboard';
 
-const FandomSummary = ({
+const AllTimeFandomSummary = ({
   fandoms,
+  fandomSummary,
 }: {
   fandoms: Fandom[];
+  fandomSummary: FandomSummary | null;
 }) => {
   const topFandoms = _.orderBy(fandoms, 'totalWordsWritten').reverse().slice(0, 10)
 
@@ -20,16 +22,16 @@ const FandomSummary = ({
         className='grow'
         topFandoms={topFandoms}
       />
-      <div className='flex flex-col gap-2'>
+      {fandomSummary != null && <div className='flex flex-col gap-2'>
         <Badge
           title="Total Fandoms"
           style="primary"
         >
-          {fandoms.length}
+          {fandomSummary.totalCount}
         </Badge>
-      </div>
+      </div>}
     </div>
   </Widget>
 }
 
-export default FandomSummary 
+export default AllTimeFandomSummary 

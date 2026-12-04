@@ -26,6 +26,10 @@ export type Fandom = {
   totalWordsWritten: number;
 };
 
+export type FandomSummary = {
+  totalCount: number;
+};
+
 export type Fic = {
   id: number | undefined;
   name: string;

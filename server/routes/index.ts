@@ -1,6 +1,11 @@
 import express from "express";
 
-import type { User, WithId, RunningTotal } from "../../src/types.ts";
+import type {
+  User,
+  WithId,
+  RunningTotal,
+  FandomSummary,
+} from "../../src/types.ts";
 
 import {
   getAllShips,
@@ -56,6 +61,20 @@ apiRouter.get("/fandoms", (req, res) => {
   console.log("fetching fandoms (all time)");
   const data = getFandomsByYear(null, user.id);
   return res.json(data).status(200);
+});
+
+/**
+ * GET /api/fandomSummary
+ */
+apiRouter.get("/fandomSummary", (req, res) => {
+  const user = req.user as WithId<User>;
+  console.log("fetching fandoms (all time)");
+  const fandoms = getFandomsByYear(null, user.id);
+  return res
+    .json({
+      totalCount: fandoms.length,
+    } as FandomSummary)
+    .status(200);
 });
 
 apiRouter.use("/goals", goalsRouter);

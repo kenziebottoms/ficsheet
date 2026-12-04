@@ -1,15 +1,16 @@
 import _ from "lodash";
 
-import {
-  type WordCountEntry,
-  type RunningTotal,
-  type DailyTotal,
-  type Fic,
-  type Fandom,
-  type Ship,
-  type WithId,
-  type Goal,
-  type User,
+import type {
+  WordCountEntry,
+  RunningTotal,
+  DailyTotal,
+  Fic,
+  Fandom,
+  Ship,
+  WithId,
+  Goal,
+  User,
+  FandomSummary,
 } from "@/types";
 
 import { getDatesBetween } from "@/utils/dates";
@@ -82,6 +83,7 @@ export const selectDailyTotals = (year: number) =>
   );
 export const selectFandoms = (year?: number) =>
   get<Fandom[]>(`${year ? `year/${year}/` : ""}fandoms`);
+export const selectFandomSummary = () => get<FandomSummary>(`fandomSummary`);
 export const selectGoals = (year: number | null, queryParams = "") =>
   get<WithId<Goal>[]>(`${year ? `year/${year}/` : ""}goals${queryParams}`);
 export const selectUsers = (queryParams = "") =>

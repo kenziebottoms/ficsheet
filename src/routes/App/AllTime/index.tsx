@@ -1,7 +1,7 @@
 import { use, useEffect, useState } from 'react'
 import { ContentPaste } from '@mui/icons-material'
 
-import { exportData, selectFandoms, selectRunningTotal, selectShips } from '@/api'
+import { exportData, selectFandoms, selectFandomSummary, selectRunningTotal, selectShips } from '@/api'
 
 import Badge from '@/components/Badge'
 import Button from '@/components/Button'
@@ -9,12 +9,12 @@ import { ElementStyleBackgroundClassNames } from '@/components/constants'
 
 import { AuthContext } from '@/contexts/Auth/AuthContext'
 
-import type { Fandom, RunningTotal, Ship } from '@/types'
+import type { FandomSummary, Fandom, RunningTotal, Ship } from '@/types'
 
 import { copyPrettyJson } from '@/utils'
 
 import AllTimeFandomPieChart from './AllTimeFandomPieChart'
-import FandomSummary from './FandomSummary'
+import AllTimeFandomSummary from './AllTimeFandomSummary'
 import ShipLeaderboard from './ShipLeaderboard'
 import LifetimeWordCountLineChart from './LifetimeWordCountLineChart'
 import YearlyRunningWordCountLineChart from './YearlyRunningWordCountLineChart'
@@ -24,6 +24,7 @@ const AllTime = () => {
   const [runningTotals, setRunningTotals] = useState<RunningTotal[][]>()
   const [lifetimeRunningTotal, setLifetimeRunningTotal] = useState<RunningTotal[]>([])
   const [fandoms, setFandoms] = useState<Fandom[]>([])
+  const [fandomSummary, setFandomSummary] = useState<FandomSummary | null>(null)
   const [ships, setShips] = useState<Ship[]>([])
 
   useEffect(() => {
@@ -34,6 +35,8 @@ const AllTime = () => {
     selectRunningTotal().then(setLifetimeRunningTotal)
 
     selectFandoms().then(setFandoms)
+
+    selectFandomSummary().then(setFandomSummary)
 
     selectShips().then(setShips)
   }, [])
@@ -62,7 +65,10 @@ const AllTime = () => {
         </Button>
       </div>
 
-      <FandomSummary fandoms={fandoms} />
+      <AllTimeFandomSummary
+        fandoms={fandoms}
+        fandomSummary={fandomSummary}
+      />
       <ShipLeaderboard ships={ships} />
 
       <YearlyRunningWordCountLineChart runningTotals={runningTotals} />
