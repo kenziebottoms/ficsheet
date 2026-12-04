@@ -1,3 +1,5 @@
+import { ArrowDropDown } from "@mui/icons-material";
+
 import Table from "@/components/Table"
 
 import type { Fandom } from "@/types"
@@ -11,7 +13,7 @@ const FandomLeaderboard = ({
 }) => {
   return <Table
     className={className}
-    headers={['Fandom', 'Words Written', 'Years Active']}
+    headers={['Fandom', <>Words Written <ArrowDropDown /></>, 'Years Active']}
     data={topFandoms.map(fandom => ([
       <div className='py-1'>{fandom.name}</div>,
       <div className='py-1'>{fandom.totalWordsWritten.toLocaleString()}</div>,
