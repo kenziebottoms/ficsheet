@@ -17,8 +17,8 @@ const AllTimeFandomSummary = ({
 }) => {
   const topShips = _.orderBy(ships, 'totalWordsWritten').reverse().slice(0, 10)
 
-  return <div className='bg-zinc-800 rounded-md p-3 w-full text-center space-y-2'>
-    <div className='flex flex-row flex-wrap gap-2'>
+  return <div className='bg-zinc-800 rounded-xl p-3 w-full text-center'>
+    <div className='flex flex-row flex-wrap gap-3'>
       <ShipLeaderboard
         topShips={topShips}
       />

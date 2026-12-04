@@ -1,4 +1,5 @@
 import { use, useEffect, useState } from 'react'
+import { Favorite, WindPower } from '@mui/icons-material'
 
 import { selectFandoms, selectFandomSummary, selectRunningTotal, selectShips, selectShipSummary } from '@/api'
 
@@ -39,18 +40,24 @@ const AllTime = () => {
   if (runningTotals == null || lifetimeRunningTotal.length === 0) return null;
 
   return <div className={`${ElementStyleBackgroundClassNames.primary} p-1 rounded-md`}>
-    <div className='p-1 flex flex-col gap-3 items-center'>
-      <div className='flex flex-row gap-3'>
-        <Badge title='Total Words Written' style="primary">
-          {lifetimeRunningTotal[lifetimeRunningTotal.length - 1].running_total.toLocaleString()}
-        </Badge>
-      </div>
+    <div className='p-1 flex flex-col gap-4 items-center'>
+      <Badge title='Total Words Written' style="primary">
+        {lifetimeRunningTotal[lifetimeRunningTotal.length - 1].running_total.toLocaleString()}
+      </Badge>
 
+      <h2 className='text-white font-bold'>
+        <WindPower fontSize='large' />{' '}
+        Fandoms
+      </h2>
       <AllTimeFandomSummary
         fandoms={fandoms}
         fandomSummary={fandomSummary}
       />
 
+      <h2 className='text-white font-bold'>
+        <Favorite fontSize='large' />{' '}
+        Ships
+      </h2>
       <AllTimeShipSummary
         ships={ships}
         shipSummary={shipSummary}
