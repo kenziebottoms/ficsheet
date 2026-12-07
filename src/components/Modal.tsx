@@ -57,7 +57,7 @@ const Modal = ({
 
   const isOpeningOrClosing = !isVisible || !isRendered
 
-  return <div className='fixed z-10 inset-0 overflow-y-auto'>
+  return <div className='fixed z-20 inset-0 overflow-y-auto'>
     <div className={`fixed inset-0 transition-opacity duration-100 ${isOpeningOrClosing ? 'opacity-0' : 'opacity-75'}`} aria-hidden="true">
       <div className="absolute inset-0 bg-zinc-900 flex flex-row justify-end" onClick={closeModal}>
       </div>
