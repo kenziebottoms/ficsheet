@@ -12,16 +12,16 @@ const Table = ({
   onHeaderClick = () => { },
   data,
 }: Props) => {
-  return <table className={`font-mono rounded-xl bg-zinc-950 border-b border-primary/50 ${className}`}>
-    <thead className="font-medium rounded-t-xl">
-      <tr className='rounded-t-xl bg-pink-700/50 from-30% via-80% to-90%'>
+  return <table className={`relative font-mono rounded-xl bg-zinc-950 border-b border-primary/50 ${className}`}>
+    <thead className="sticky top-0 z-10 font-medium rounded-t-xl shadow-md">
+      <tr className='rounded-t-xl bg-pink-900 from-30% via-80% to-90%'>
         {headers.map((header, headerIndex) => <th
           key={headerIndex}
           onClick={() => onHeaderClick(headerIndex)}
           className={[
             "whitespace-nowrap font-mono text-lg",
             headerIndex === 0 ? 'rounded-tl-xl' : '',
-            (headerIndex % 2 === 0) ? "bg-pink-400/25" : "",
+            (headerIndex % 2 === 0) ? "bg-pink-500/50" : "",
             headerIndex === headers.length - 1 ? 'rounded-tr-xl' : '',
           ].join(" ")}
         >

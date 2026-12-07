@@ -97,7 +97,7 @@ const Journal = () => {
           </Button>
         </div>
       </div>
-      <div className="overflow-auto w-full">
+      <div className="overflow-auto w-full max-h-[80vh]">
         <EntryList
           showEmpty={showEmpty}
           setEditedEntry={setEditedEntry}
