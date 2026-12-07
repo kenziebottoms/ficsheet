@@ -20,6 +20,7 @@ const AllTimeFandomSummary = ({
   return <div className='bg-zinc-800 rounded-xl p-3 w-full text-center'>
     <div className='flex flex-row flex-wrap gap-3'>
       <ShipLeaderboard
+        className='grow'
         topShips={topShips}
       />
       {shipSummary != null && <div className='grow flex flex-row flex-wrap lg:flex-col gap-2'>
