@@ -10,7 +10,6 @@ import { AuthContext } from '@/contexts/Auth/AuthContext'
 
 import type { FandomSummary, Fandom, RunningTotal, Ship, ShipSummary } from '@/types'
 
-import AllTimeFandomPieChart from './AllTimeFandomPieChart'
 import AllTimeFandomSummary from './AllTimeFandomSummary'
 import AllTimeShipSummary from './AllTimeShipSummary'
 import LifetimeWordCountLineChart from './LifetimeWordCountLineChart'
@@ -64,7 +63,6 @@ const AllTime = () => {
       />
 
       <YearlyRunningWordCountLineChart runningTotals={runningTotals} />
-      <AllTimeFandomPieChart fandoms={fandoms} />
       <LifetimeWordCountLineChart lifetimeRunningTotal={lifetimeRunningTotal} />
     </div>
   </div>

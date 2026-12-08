@@ -7,6 +7,7 @@ import type { Fandom, FandomSummary } from '@/types';
 import { reformatDate } from '@/utils/dates';
 
 import FandomLeaderboard from './FandomLeaderboard';
+import AllTimeFandomPieChart from './AllTimeFandomPieChart';
 
 const AllTimeFandomSummary = ({
   fandoms,
@@ -54,6 +55,10 @@ const AllTimeFandomSummary = ({
           </div>
         </Badge>
       </div>}
+      <AllTimeFandomPieChart
+        className="grow"
+        fandoms={fandoms}
+      />
     </div>
   </div>
 }

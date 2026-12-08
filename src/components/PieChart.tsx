@@ -25,7 +25,7 @@ const PieChart = ({
   legendFirst?: boolean;
   legendSx?: SxProps;
 }) => {
-  return <div className={`${className} space-y-2`}>
+  return <div className={className}>
     <ErrorBoundary>
       {!!title && <Typography>{title}</Typography>}
       <MuiPieChart
