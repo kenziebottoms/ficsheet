@@ -12,9 +12,6 @@ export const getDynamicColorPalette = (numberOfItems: number) => {
       "#23b9ff",
       "#615fff",
       "#c026d3",
-      "#fff",
-      "#8c8c98",
-      "#000",
     ];
   } else if (numberOfItems > 4) {
     return ["#e11d48", "#f97316", "#facc15", "#22c55e", "#615fff", "#c026d3"];
