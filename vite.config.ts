@@ -10,7 +10,7 @@ export default defineConfig({
   resolve: {
     alias: {
       // Map "@" to the "src" directory
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
 });
