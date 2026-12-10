@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "migrate": "node-pg-migrate",
+    "migrate": "node-pg-migrate --migrations-dir ./db/migrations",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
