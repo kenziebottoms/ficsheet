@@ -2,8 +2,6 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 
-import { createTables } from "./db/setup.ts";
-
 import apiRouter from "./routes/index.ts";
 
 const app = express();
@@ -22,6 +20,5 @@ app.use(express.urlencoded({ extended: false }));
 app.use("/api", apiRouter);
 
 app.listen(PORT, (error) => {
-  createTables();
   console.log(error ?? `Server is running at http://localhost:${PORT}`);
 });
