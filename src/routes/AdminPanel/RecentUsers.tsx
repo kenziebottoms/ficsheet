@@ -15,7 +15,7 @@ const RecentUsers = () => {
   useEffect(() => {
     startTransition(async () => {
       const response = await selectUsers();
-      setData(response.slice(0, 50));
+      setData((response || []).slice(0, 50));
     })
   }, [])
 
