@@ -133,10 +133,15 @@ apiRouter.get("/shipSummary", (req, res) => {
 /**
  * GET /api/users
  */
-apiRouter.get("/users", (_req, res) => {
+apiRouter.get("/users", async (_req, res) => {
   console.log("fetching users");
-  const data = selectUsers();
-  return res.json(data).status(200);
+  try {
+    const users = await selectUsers();
+    return res.json(users).status(200);
+  } catch (err) {
+    console.log(err);
+    return res.sendStatus(500);
+  }
 });
 
 apiRouter.use("/year/:year", yearRouter);

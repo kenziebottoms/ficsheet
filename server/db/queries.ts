@@ -12,6 +12,7 @@ import type {
 
 import { validateId } from "../routes/entries.ts";
 import type { ApiError, ShipIndexStats, UserWithPassword } from "../types.ts";
+import sql from "./index.ts";
 
 export const db = new DatabaseSync("ficsheet.sqlite");
 
@@ -72,12 +73,8 @@ export const selectGoals = (
   );
   return goals;
 };
-export const selectUsers = (whereClause = ""): WithId<User>[] => {
-  const users = select<WithId<User>>(
-    `id, username, email from user ${whereClause};`,
-  );
-  return users;
-};
+export const selectUsers = async () =>
+  sql<WithId<User>[]>`SELECT id, username, email FROM ficsheet_user`;
 export const selectUsersWithPassword = (
   whereClause = "",
 ): WithId<UserWithPassword>[] => {
