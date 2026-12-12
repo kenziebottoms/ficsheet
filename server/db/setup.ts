@@ -72,7 +72,7 @@ export const runMigrations = async (
   console.log("migrations finished");
 };
 
-export const resetDb = async (
+export const rebuildDb = async (
   options: Partial<RunnerOption> & { databaseUrl: string },
 ) => {
   console.log("resetting db");

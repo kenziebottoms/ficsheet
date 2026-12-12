@@ -4,7 +4,7 @@ import {
 } from "@testcontainers/postgresql";
 import type { TestProject } from "vitest/node";
 
-import { resetDb, runMigrations } from "../db/setup";
+import { rebuildDb, runMigrations } from "../db/setup";
 
 let container: StartedPostgreSqlContainer | undefined;
 
@@ -27,7 +27,7 @@ export default async function setup(project: TestProject) {
   await runMigrations({ databaseUrl: adminUrl, direction: "up" });
 
   project.onTestsRerun(async () => {
-    resetDb({ databaseUrl: adminUrl });
+    rebuildDb({ databaseUrl: adminUrl });
   });
 
   return async () => {
