@@ -2,6 +2,7 @@ import { PgType, type MigrationBuilder } from "node-pg-migrate";
 
 export async function up(pgm: MigrationBuilder): Promise<void> {
   pgm.createTable(
+    // Why not "user"? That's a reserved postgres table name.
     "ficsheet_user",
     {
       // primary key, autoincrement
