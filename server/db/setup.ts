@@ -1,3 +1,5 @@
+import { runner, type RunnerOption } from "node-pg-migrate";
+
 import { db, insertEntry } from "./queries.ts";
 import seedEntries from "./seedData.ts";
 
@@ -55,4 +57,25 @@ export const dropTables = () => {
 
 export const seedTables = () => {
   seedEntries.forEach(insertEntry);
+};
+
+export const runMigrations = async (
+  options: Partial<RunnerOption> & { databaseUrl: string },
+) => {
+  console.log(`running migrations... (${options.direction})`);
+  await runner({
+    migrationsTable: "pgmigrations",
+    dir: "db/migrations",
+    direction: "up",
+    ...options,
+  });
+  console.log("migrations finished");
+};
+
+export const rebuildDb = async (
+  options: Partial<RunnerOption> & { databaseUrl: string },
+) => {
+  console.log("resetting db");
+  await runMigrations({ ...options, direction: "down" });
+  await runMigrations({ ...options, direction: "up" });
 };
