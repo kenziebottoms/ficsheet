@@ -62,8 +62,8 @@ authRouter.post("/signup", function (req, res) {
   const formData = req.body as SignUpFormValues;
 
   hashPassword(formData.password)
-    .then(({ salt, hash }) => {
-      const user = insertUser({
+    .then(async ({ salt, hash }) => {
+      const user = await insertUser({
         username: formData.username,
         email: formData.email,
         salt,

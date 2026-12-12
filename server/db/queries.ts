@@ -169,17 +169,21 @@ export const insertGoal = (goal: Goal, userId: number): WithId<Goal> => {
   };
 };
 
-export const insertUser = (user: UserWithPassword): WithId<User> => {
+export const insertUser = async (
+  user: UserWithPassword,
+): Promise<WithId<User>> => {
   const { username, email, hashedPassword, salt } = user;
-  const insert = db.prepare(
-    `INSERT INTO user (username, email, hashed_password, salt) VALUES (?, ?, ?, ?)`,
-  );
-  const result = insert.run(username, email, hashedPassword, salt);
-  return {
-    username: user.username,
-    email: user.email,
-    id: result.lastInsertRowid as number,
-  };
+  const newUser: WithId<User>[] = await sql`
+    INSERT INTO ficsheet_user
+      (username, email, "hashedPassword", salt)
+    VALUES
+      (${username}, ${email}, ${hashedPassword}, ${salt})
+    RETURNING id, username, email
+  `;
+  if (!newUser.length) {
+    throw new Error("There was a problem inserting the user.");
+  }
+  return newUser[0];
 };
 
 export const updateGoal = (
