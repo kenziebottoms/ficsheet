@@ -1,6 +1,6 @@
-import { afterAll, beforeAll, expect, test } from "vitest";
+import { beforeAll, expect, test } from "vitest";
 
-import { insertUser, selectUsers } from "./queries";
+import { insertUser, selectUsers } from "./users";
 import { sql } from "./sql";
 import { afterEach } from "node:test";
 

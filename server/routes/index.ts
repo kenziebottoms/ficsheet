@@ -16,8 +16,8 @@ import {
   getFicsByYear,
   getShippiness,
   select,
-  selectUsers,
 } from "../db/queries.ts";
+import { selectUsers } from "../db/users.ts";
 
 import authRouter from "./auth/index.ts";
 import entriesRouter from "./entries.ts";

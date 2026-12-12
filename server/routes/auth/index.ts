@@ -4,7 +4,8 @@ import jwt from "jsonwebtoken";
 import passport from "./passportStrategy.ts";
 import { hashPassword } from "./utils.ts";
 
-import { insertUser, selectAvailableYears } from "../../db/queries.ts";
+import { selectAvailableYears } from "../../db/queries.ts";
+import { insertUser } from "../../db/users.ts";
 import type { ApiError } from "../../types.ts";
 
 import type { User, WithId } from "../../../src/types.ts";

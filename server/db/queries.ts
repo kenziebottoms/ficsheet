@@ -7,12 +7,10 @@ import type {
   Goal,
   Ship,
   WordCountEntry,
-  User,
 } from "../../src/types.ts";
 
 import { validateId } from "../routes/entries.ts";
 import type { ApiError, ShipIndexStats, UserWithPassword } from "../types.ts";
-import { sql } from "./sql.ts";
 
 export const db = new DatabaseSync("ficsheet.sqlite");
 
@@ -73,8 +71,6 @@ export const selectGoals = (
   );
   return goals;
 };
-export const selectUsers = () =>
-  sql<WithId<User>[]>`SELECT id, username, email FROM ficsheet_user`;
 export const selectUsersWithPassword = (
   whereClause = "",
 ): WithId<UserWithPassword>[] => {
@@ -167,23 +163,6 @@ export const insertGoal = (goal: Goal, userId: number): WithId<Goal> => {
     ...goal,
     id: result.lastInsertRowid as number,
   };
-};
-
-export const insertUser = async (
-  user: UserWithPassword,
-): Promise<WithId<User>> => {
-  const { username, email, hashedPassword, salt } = user;
-  const newUser: WithId<User>[] = await sql`
-    INSERT INTO ficsheet_user
-      (username, email, "hashedPassword", salt)
-    VALUES
-      (${username}, ${email}, ${hashedPassword}, ${salt})
-    RETURNING id, username, email
-  `;
-  if (!newUser.length) {
-    throw new Error("There was a problem inserting the user.");
-  }
-  return newUser[0];
 };
 
 export const updateGoal = (
