@@ -16,8 +16,8 @@ import {
   getFicsByYear,
   getShippiness,
   select,
+  selectUsers,
 } from "../db/queries.ts";
-import { selectUsers } from "../db/users.ts";
 
 import authRouter from "./auth/index.ts";
 import entriesRouter from "./entries.ts";
@@ -133,15 +133,10 @@ apiRouter.get("/shipSummary", (req, res) => {
 /**
  * GET /api/users
  */
-apiRouter.get("/users", async (_req, res) => {
+apiRouter.get("/users", (_req, res) => {
   console.log("fetching users");
-  try {
-    const users = await selectUsers();
-    return res.json(users).status(200);
-  } catch (err) {
-    console.log(err);
-    return res.sendStatus(500);
-  }
+  const data = selectUsers();
+  return res.json(data).status(200);
 });
 
 apiRouter.use("/year/:year", yearRouter);
