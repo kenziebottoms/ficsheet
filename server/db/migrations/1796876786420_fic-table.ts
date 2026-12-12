@@ -10,7 +10,7 @@ export async function up(pgm: MigrationBuilder): Promise<void> {
       userId: {
         type: PgType.INTEGER,
         notNull: true,
-        references: '"ficsheet_user"',
+        references: "ficsheet_user",
         // delete corresponding data in this table if a user is deleted
         onDelete: "CASCADE",
       },
