@@ -73,7 +73,7 @@ export const selectGoals = (
   );
   return goals;
 };
-export const selectUsers = async () =>
+export const selectUsers = () =>
   sql<WithId<User>[]>`SELECT id, username, email FROM ficsheet_user`;
 export const selectUsersWithPassword = (
   whereClause = "",
