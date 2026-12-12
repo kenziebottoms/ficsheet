@@ -7,6 +7,7 @@ import type {
   Goal,
   Ship,
   WordCountEntry,
+  User,
 } from "../../src/types.ts";
 
 import { validateId } from "../routes/entries.ts";
@@ -70,6 +71,12 @@ export const selectGoals = (
     ${orderClause};`,
   );
   return goals;
+};
+export const selectUsers = (whereClause = ""): WithId<User>[] => {
+  const users = select<WithId<User>>(
+    `id, username, email from user ${whereClause};`,
+  );
+  return users;
 };
 export const selectUsersWithPassword = (
   whereClause = "",
@@ -161,6 +168,19 @@ export const insertGoal = (goal: Goal, userId: number): WithId<Goal> => {
   );
   return {
     ...goal,
+    id: result.lastInsertRowid as number,
+  };
+};
+
+export const insertUser = (user: UserWithPassword): WithId<User> => {
+  const { username, email, hashedPassword, salt } = user;
+  const insert = db.prepare(
+    `INSERT INTO user (username, email, hashed_password, salt) VALUES (?, ?, ?, ?)`,
+  );
+  const result = insert.run(username, email, hashedPassword, salt);
+  return {
+    username: user.username,
+    email: user.email,
     id: result.lastInsertRowid as number,
   };
 };
