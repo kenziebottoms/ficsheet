@@ -12,7 +12,7 @@ import type {
 
 import { validateId } from "../routes/entries.ts";
 import type { ApiError, ShipIndexStats, UserWithPassword } from "../types.ts";
-import sql from "./index.ts";
+import { sql } from "./sql.ts";
 
 export const db = new DatabaseSync("ficsheet.sqlite");
 

@@ -8,7 +8,5 @@ if (!DATABASE_URL) {
 }
 
 console.log(`connecting to db...`);
-const sql = postgres(DATABASE_URL, { prepare: false });
+export const sql = postgres(DATABASE_URL, { prepare: false });
 console.log("...guess it worked!");
-
-export default sql;
