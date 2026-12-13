@@ -2,20 +2,22 @@ import { sql } from "./sql.ts";
 
 import type { UserWithPassword } from "../types.ts";
 import type { User, WithId } from "../../src/types";
+import type { UserQueryOptions } from "./types.ts";
 
-const _selectUsers = ({ withPassword = false }) => {
+export const queryUsers = ({
+  withPassword = false,
+  userId,
+}: UserQueryOptions = {}) => {
   const columns = ["id", "username", "email"];
   if (withPassword) {
-    columns.push('"hashedPassword"', "salt");
+    columns.push("hashedPassword", "salt");
   }
   return sql<WithId<User>[]>`
     SELECT ${sql(columns)}
     FROM ficsheet_user
+    ${userId ? sql`where id = ${userId}` : sql``}
   `;
 };
-export const selectUsers = () => _selectUsers({ withPassword: false });
-export const selectUsersWithPassword = () =>
-  _selectUsers({ withPassword: true });
 
 export const insertUser = async (
   user: UserWithPassword,

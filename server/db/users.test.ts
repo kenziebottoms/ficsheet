@@ -1,6 +1,6 @@
-import { beforeAll, afterEach, expect, suite, test } from "vitest";
+import { beforeAll, afterEach, expect, test, suite } from "vitest";
 
-import { insertUser, selectUsers } from "./users";
+import { insertUser, queryUsers } from "./users";
 import { sql } from "./sql";
 
 const cleanUp = async () => {
@@ -16,15 +16,72 @@ afterEach(async () => {
   await cleanUp();
 });
 
-suite("read", () => {
-  test("gets empty user list", async () => {
-    const user = await selectUsers();
+suite("queryUsers", () => {
+  test("empty criteria, empty database", async () => {
+    const user = await queryUsers();
     await expect(user).toMatchObject([]);
+  });
+  test("empty criteria, non-empty database", async () => {
+    await insertUser({
+      username: "username1",
+      email: "e1@mail.com",
+      hashedPassword: "hashedPassword",
+      salt: "salt",
+    });
+    await insertUser({
+      username: "username2",
+      email: "e2@mail.com",
+      hashedPassword: "hashedPassword",
+      salt: "salt",
+    });
+    const user = await queryUsers();
+    await expect(user).toMatchObject([
+      {
+        username: "username1",
+        email: "e1@mail.com",
+      },
+      {
+        username: "username2",
+        email: "e2@mail.com",
+      },
+    ]);
+  });
+  test("with userId", async () => {
+    const firstUser = await insertUser({
+      username: "username1",
+      email: "e1@mail.com",
+      hashedPassword: "hashedPassword",
+      salt: "salt",
+    });
+    await insertUser({
+      username: "username2",
+      email: "e2@mail.com",
+      hashedPassword: "hashedPassword",
+      salt: "salt",
+    });
+    const user = await queryUsers({ userId: firstUser.id });
+    await expect(user).toMatchObject([
+      {
+        username: firstUser.username,
+        email: firstUser.email,
+      },
+    ]);
+  });
+  test("with password", async () => {
+    const payload = {
+      username: "username1",
+      email: "e1@mail.com",
+      hashedPassword: "hashedPassword",
+      salt: "salt",
+    };
+    await insertUser(payload);
+    const users = await queryUsers({ withPassword: true });
+    await expect(users).toMatchObject([payload]);
   });
 });
 
-suite("create", () => {
-  test("inserts user then gets all users", async () => {
+suite("insertUser", () => {
+  test("happy path", async () => {
     const userPayload = {
       username: "test_username",
       email: "test@user.com",
@@ -36,50 +93,46 @@ suite("create", () => {
       username: userPayload.username,
       email: userPayload.email,
     });
-    const allUsers = await selectUsers();
-    await expect(allUsers).toMatchObject([
-      {
-        username: userPayload.username,
-        email: userPayload.email,
-      },
-    ]);
   });
-  test("inserts users with same email", async () => {
-    const email = "same@email.com";
-    await insertUser({
-      username: "username1",
-      email,
-      hashedPassword: "hashedPassword",
-      salt: "salt",
-    });
-    await expect(() =>
-      insertUser({
-        username: "username2",
+
+  suite("sad path", () => {
+    test("foreign key violation: ficsheet_user_email_key", async () => {
+      const email = "same@email.com";
+      await insertUser({
+        username: "username1",
         email,
         hashedPassword: "hashedPassword",
         salt: "salt",
-      }),
-    ).rejects.toThrow(
-      'duplicate key value violates unique constraint "ficsheet_user_email_key"',
-    );
-  });
-  test("inserts users with same username", async () => {
-    const username = "username";
-    await insertUser({
-      username,
-      email: "email1@user.com",
-      hashedPassword: "hashedPassword",
-      salt: "salt",
+      });
+      await expect(() =>
+        insertUser({
+          username: "username2",
+          email,
+          hashedPassword: "hashedPassword",
+          salt: "salt",
+        }),
+      ).rejects.toThrow(
+        'duplicate key value violates unique constraint "ficsheet_user_email_key"',
+      );
     });
-    await expect(() =>
-      insertUser({
+    test("foreign key violation: ficsheet_user_username_key", async () => {
+      const username = "username";
+      await insertUser({
         username,
-        email: "email2@user.com",
+        email: "email1@user.com",
         hashedPassword: "hashedPassword",
         salt: "salt",
-      }),
-    ).rejects.toThrow(
-      'duplicate key value violates unique constraint "ficsheet_user_username_key"',
-    );
+      });
+      await expect(() =>
+        insertUser({
+          username,
+          email: "email2@user.com",
+          hashedPassword: "hashedPassword",
+          salt: "salt",
+        }),
+      ).rejects.toThrow(
+        'duplicate key value violates unique constraint "ficsheet_user_username_key"',
+      );
+    });
   });
 });
