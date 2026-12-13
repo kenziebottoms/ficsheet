@@ -4,8 +4,8 @@ import { insertUser, selectUsers } from "./users";
 import { sql } from "./sql";
 import { afterEach } from "node:test";
 
-const cleanUp = () => {
-  return sql`
+const cleanUp = async () => {
+  await sql`
     DELETE FROM ficsheet_user
   `;
 };
@@ -40,4 +40,42 @@ test("inserts user then gets all users", async () => {
       email: userPayload.email,
     },
   ]);
+});
+test("inserts users with same email", async () => {
+  const email = "same@email.com";
+  await insertUser({
+    username: "username1",
+    email,
+    hashedPassword: "hashedPassword",
+    salt: "salt",
+  });
+  await expect(() =>
+    insertUser({
+      username: "username2",
+      email,
+      hashedPassword: "hashedPassword",
+      salt: "salt",
+    }),
+  ).rejects.toThrow(
+    'duplicate key value violates unique constraint "ficsheet_user_email_key"',
+  );
+});
+test("inserts users with same username", async () => {
+  const username = "username";
+  await insertUser({
+    username,
+    email: "email1@user.com",
+    hashedPassword: "hashedPassword",
+    salt: "salt",
+  });
+  await expect(() =>
+    insertUser({
+      username,
+      email: "email2@user.com",
+      hashedPassword: "hashedPassword",
+      salt: "salt",
+    }),
+  ).rejects.toThrow(
+    'duplicate key value violates unique constraint "ficsheet_user_username_key"',
+  );
 });
