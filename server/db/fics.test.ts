@@ -30,11 +30,7 @@ afterAll(async () => {
 });
 
 suite("queryFics", () => {
-  test("empty criteria, empty database", async () => {
-    const user = await queryFics();
-    await expect(user).toMatchObject([]);
-  });
-  test("empty criteria, non-empty database", async () => {
+  test("empty criteria", async () => {
     await insertFic({
       name: "name",
       fandom: "fandom",

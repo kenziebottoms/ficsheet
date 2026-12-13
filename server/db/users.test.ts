@@ -5,7 +5,7 @@ import { sql } from "./sql";
 
 const cleanUp = async () => {
   await sql`
-    DELETE FROM ficsheet_user
+    DELETE FROM ficsheet_user where username != 'fic_test_user'
   `;
 };
 
@@ -17,11 +17,7 @@ afterEach(async () => {
 });
 
 suite("queryUsers", () => {
-  test("empty criteria, empty database", async () => {
-    const user = await queryUsers();
-    await expect(user).toMatchObject([]);
-  });
-  test("empty criteria, non-empty database", async () => {
+  test("empty criteria", async () => {
     await insertUser({
       username: "username1",
       email: "username1@mail.com",
@@ -34,17 +30,19 @@ suite("queryUsers", () => {
       hashedPassword: "hashedPassword",
       salt: "salt",
     });
-    const user = await queryUsers();
-    await expect(user).toMatchObject([
-      {
-        username: "username1",
-        email: "username1@mail.com",
-      },
-      {
-        username: "username2",
-        email: "username2@mail.com",
-      },
-    ]);
+    const users = await queryUsers();
+    await expect(
+      users.find((user) => user.username === "username1"),
+    ).toMatchObject({
+      username: "username1",
+      email: "username1@mail.com",
+    });
+    await expect(
+      users.find((user) => user.username === "username2"),
+    ).toMatchObject({
+      username: "username2",
+      email: "username2@mail.com",
+    });
   });
   test("with userId", async () => {
     const firstUser = await insertUser({
@@ -74,8 +72,8 @@ suite("queryUsers", () => {
       hashedPassword: "hashedPassword",
       salt: "salt",
     };
-    await insertUser(payload);
-    const users = await queryUsers({ withPassword: true });
+    const { id } = await insertUser(payload);
+    const users = await queryUsers({ withPassword: true, userId: id });
     await expect(users).toMatchObject([payload]);
   });
 });
