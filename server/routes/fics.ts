@@ -68,7 +68,7 @@ ficsRouter.delete("/:id", (req: RequestWithId, res) => {
  */
 ficsRouter.put("/:id", (req: RequestWithId, res) => {
   const user = req.user as WithId<User>;
-  const fic = req.body as Fic;
+  const fic = req.body as WithId<Fic>;
   console.log("putting fic: ", fic);
 
   if (fic == null || fic.id == null) {

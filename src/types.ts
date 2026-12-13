@@ -35,7 +35,6 @@ export type FandomSummary = {
 };
 
 export type Fic = {
-  id: number | undefined;
   name: string;
   fandom: string;
   ship: string | null;

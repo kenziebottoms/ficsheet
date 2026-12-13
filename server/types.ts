@@ -29,3 +29,7 @@ export type UserWithPassword = User & {
   salt: string;
   hashedPassword: string;
 };
+
+export type WithUserId<T> = T & {
+  userId: number;
+};
