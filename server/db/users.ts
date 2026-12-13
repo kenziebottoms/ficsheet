@@ -23,13 +23,9 @@ export const insertUser = async (
   user: UserWithPassword,
 ): Promise<WithId<User>> =>
   new Promise(async (resolve, reject) => {
-    const { username, email, hashedPassword, salt } = user;
     try {
       const newUser: WithId<User>[] = await sql`
-        INSERT INTO ficsheet_user
-          (username, email, "hashedPassword", salt)
-        VALUES
-          (${username}, ${email}, ${hashedPassword}, ${salt})
+        INSERT INTO ficsheet_user ${sql(user)}
         RETURNING id, username, email
       `;
       if (!newUser.length) {
