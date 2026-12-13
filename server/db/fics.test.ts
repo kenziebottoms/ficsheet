@@ -82,12 +82,6 @@ suite("queryFics", () => {
 
 suite("insertFic", () => {
   test("happy path", async () => {
-    console.log("insertingfic", {
-      name: "name",
-      fandom: "fandom",
-      ship: null,
-      userId: userId as number,
-    });
     const fic = await insertFic({
       name: "name",
       fandom: "fandom",
