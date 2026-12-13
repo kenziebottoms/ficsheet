@@ -90,4 +90,17 @@ suite("insertFic", () => {
       ship: null,
     });
   });
+  test("user not found", async () => {
+    await expect(
+      async () =>
+        await insertFic({
+          name: "name",
+          fandom: "fandom",
+          ship: null,
+          userId: (userId as number) + 1,
+        }),
+    ).rejects.toThrow(
+      'insert or update on table "fic" violates foreign key constraint "fic_userId_fkey"',
+    );
+  });
 });
