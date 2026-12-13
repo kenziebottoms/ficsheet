@@ -16,10 +16,6 @@ export async function up(pgm: MigrationBuilder): Promise<void> {
       },
 
       // others, alphabetical
-      wordCount: {
-        type: PgType.INTEGER,
-        notNull: true,
-      },
       date: {
         // in ISO 8601 format: 'YYYY-MM-DD'
         type: PgType.DATE,
@@ -35,6 +31,10 @@ export async function up(pgm: MigrationBuilder): Promise<void> {
         references: "fic",
         // prevent deleting the fic if they have data in this table
         onDelete: "RESTRICT",
+      },
+      wordCount: {
+        type: PgType.INTEGER,
+        notNull: true,
       },
     },
     {
