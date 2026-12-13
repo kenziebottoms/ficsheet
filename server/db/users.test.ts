@@ -24,13 +24,13 @@ suite("queryUsers", () => {
   test("empty criteria, non-empty database", async () => {
     await insertUser({
       username: "username1",
-      email: "e1@mail.com",
+      email: "username1@mail.com",
       hashedPassword: "hashedPassword",
       salt: "salt",
     });
     await insertUser({
       username: "username2",
-      email: "e2@mail.com",
+      email: "username2@mail.com",
       hashedPassword: "hashedPassword",
       salt: "salt",
     });
@@ -38,11 +38,11 @@ suite("queryUsers", () => {
     await expect(user).toMatchObject([
       {
         username: "username1",
-        email: "e1@mail.com",
+        email: "username1@mail.com",
       },
       {
         username: "username2",
-        email: "e2@mail.com",
+        email: "username2@mail.com",
       },
     ]);
   });
