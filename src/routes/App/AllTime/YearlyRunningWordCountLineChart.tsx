@@ -1,5 +1,5 @@
 import { use, useState } from 'react';
-import { LineChart, } from '@mui/x-charts'
+import { LineChart } from '@mui/x-charts'
 import { format, isLeapYear, isPast, isValid, parse } from 'date-fns';
 
 import Toggle from '@/components/Toggle';
@@ -10,7 +10,7 @@ import { AuthContext } from '@/contexts/Auth/AuthContext';
 import type { RunningTotal } from '@/types';
 
 import { largeNumberFormatter } from '@/utils';
-import { blendColors, getDynamicColorPalette } from '@/utils/colors';
+import { getFadingMonochromePalette } from '@/utils/colors';
 import { addTimestamp, getDatesBetween } from '@/utils/dates';
 
 type RunningTotalMap = {
@@ -20,7 +20,7 @@ type RunningTotalMap = {
 };
 
 const YearlyRunningWordCountLineChart = ({
-  runningTotals
+  runningTotals,
 }: {
   runningTotals?: RunningTotal[][];
 }) => {
@@ -52,6 +52,9 @@ const YearlyRunningWordCountLineChart = ({
     })
   })
 
+  const fadingPalette = getFadingMonochromePalette(availableYears.length - 1, "#f6339a", "#18181b")
+  fadingPalette.reverse()
+
   return <Widget title="Yearly Running Totals" className='flex flex-col'>
     <Toggle
       label='YTD'
@@ -70,17 +73,17 @@ const YearlyRunningWordCountLineChart = ({
               return format(new Date(value), 'MMM d')
             }
             return value
-          }
+          },
         },
       ]}
-      series={availableYears.slice().reverse().filter(y => y != null).map((year) => ({
+      series={availableYears.slice().sort().filter(y => y != null).map((year) => ({
         label: `${year}`,
         dataKey: `${year}`,
         showMark: false,
       }))}
       width={800}
       height={600}
-      colors={[...getDynamicColorPalette(availableYears.length - 2).slice(0, availableYears.length - 2).map((color) => blendColors('#27272a', color, .5)), '#fff']}
+      colors={[...fadingPalette, '#fb923c', '#fff']}
       yAxis={[{ valueFormatter: largeNumberFormatter }]}
     />
   </Widget>

@@ -19,6 +19,18 @@ export const getDynamicColorPalette = (numberOfItems: number) => {
   return colors.slice(0, numberOfItems);
 };
 
+export const getFadingMonochromePalette = (
+  numberOfItems: number,
+  startColor: string,
+  endColor: string,
+): string[] => {
+  const colors = [];
+  for (let i = 1; i < numberOfItems; i++) {
+    colors.push(blendColors(startColor, endColor, i / (numberOfItems + 2)));
+  }
+  return colors.slice(0, numberOfItems);
+};
+
 /**
  * Return a color at a specified point in the spectrum between colors 1 and 2
  * @param {string} color1 - The first color in the format `#ffffff`
