@@ -25,16 +25,18 @@ const AllTime = () => {
   const [shipSummary, setShipSummary] = useState<ShipSummary | null>(null)
 
   useEffect(() => {
-    Promise.all(availableYears.filter(y => y != null)
-      .map(selectRunningTotal))
-      .then(setRunningTotals)
-
     selectRunningTotal().then(setLifetimeRunningTotal)
     selectFandoms().then(setFandoms)
     selectFandomSummary().then(setFandomSummary)
     selectShips().then(setShips)
     selectShipSummary().then(setShipSummary)
   }, [])
+
+  useEffect(() => {
+    Promise.all(availableYears.filter(y => y != null)
+      .map(selectRunningTotal))
+      .then(setRunningTotals)
+  }, [availableYears])
 
   if (runningTotals == null || lifetimeRunningTotal.length === 0) return null;
 
