@@ -21,17 +21,17 @@ declare module "vitest" {
 export default async function setup(project: TestProject) {
   console.log("starting temp PostgreSqlContainer");
   container = await new PostgreSqlContainer("postgres:19-alpine").start();
-  const adminUrl = container.getConnectionUri();
-  project.provide("databaseUrl", adminUrl);
+  const databaseUrl = container.getConnectionUri();
+  project.provide("databaseUrl", databaseUrl);
 
-  await runMigrations({ databaseUrl: adminUrl, direction: "up" });
+  await runMigrations({ databaseUrl, direction: "up" });
 
   project.onTestsRerun(async () => {
-    rebuildDb({ databaseUrl: adminUrl });
+    rebuildDb({ databaseUrl });
   });
 
   return async () => {
-    await runMigrations({ databaseUrl: adminUrl, direction: "down" });
+    await runMigrations({ databaseUrl, direction: "down" });
 
     console.log("stopping temp PostgreSqlContainer");
     await container?.stop();
