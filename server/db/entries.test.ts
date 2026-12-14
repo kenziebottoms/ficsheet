@@ -71,7 +71,7 @@ suite("queryEntries", () => {
     });
     const otherFic = await insertFic({
       userId: otherUser.id,
-      fandom: "fandom",
+      fandom: "other fandom",
       ship: "ship",
       name: "other fic name",
     });
@@ -93,6 +93,9 @@ suite("queryEntries", () => {
         count: 150,
         date: "2026-01-01",
         ficId,
+        fic: "fic_name",
+        ship: null,
+        fandom: "fandom_name",
         userId: userId as number,
       },
     ]);

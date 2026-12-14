@@ -6,9 +6,12 @@ import type { EntryQueryOptions } from "./types.ts";
 
 export const queryEntries = ({ userId }: EntryQueryOptions = {}) => {
   return sql<WithId<WordCountEntry>[]>`
-    SELECT id, ${sql("date")}::text, "ficId", "wordCount" as count, "userId"
+    SELECT
+      entry.id, ${sql("date")}::text, "ficId", "wordCount" as count, entry."userId",
+      fic_table.name as fic, fic_table.ship, fic_table.fandom
     FROM entry
-    ${userId ? sql`where "userId" = ${userId}` : sql``}
+    LEFT JOIN fic as fic_table ON fic_table.id = "ficId" 
+    ${userId ? sql`where entry."userId" = ${userId}` : sql``}
   `;
 };
 
