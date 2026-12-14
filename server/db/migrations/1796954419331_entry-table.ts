@@ -21,10 +21,6 @@ export async function up(pgm: MigrationBuilder): Promise<void> {
         type: PgType.DATE,
         notNull: true,
       },
-      fandom: {
-        type: PgType.TEXT,
-        notNull: true,
-      },
       ficId: {
         type: PgType.INTEGER,
         notNull: true,

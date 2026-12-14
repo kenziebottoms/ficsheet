@@ -1,0 +1,37 @@
+import { sql } from "./sql.ts";
+
+import type { WithId, WordCountEntry } from "../../src/types";
+import type { WithUserId } from "../types.ts";
+import type { EntryQueryOptions } from "./types.ts";
+
+export const queryEntries = ({ userId }: EntryQueryOptions = {}) => {
+  return sql<WithId<WordCountEntry>[]>`
+    SELECT id, ${sql("date")}::text, "ficId", "wordCount" as count, "userId"
+    FROM entry
+    ${userId ? sql`where "userId" = ${userId}` : sql``}
+  `;
+};
+
+export const insertEntry = async (
+  _entry: WithUserId<WordCountEntry>,
+): Promise<WithId<WordCountEntry>> =>
+  new Promise(async (resolve, reject) => {
+    const entry = {
+      userId: _entry.userId,
+      wordCount: _entry.count,
+      ficId: _entry.ficId,
+      date: _entry.date,
+    };
+    try {
+      const newEntry: WithId<WordCountEntry>[] = await sql`
+        INSERT INTO entry ${sql(entry)}
+        RETURNING id, date::text as date, "ficId", "wordCount" as count
+      `;
+      if (!newEntry.length) {
+        reject(new Error("There was a problem recording your word count."));
+      }
+      return resolve(newEntry[0]);
+    } catch (err: any) {
+      return reject(err);
+    }
+  });
