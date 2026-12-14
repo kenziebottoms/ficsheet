@@ -3,14 +3,15 @@ import {
   type StartedPostgreSqlContainer,
 } from "@testcontainers/postgresql";
 import type { TestProject } from "vitest/node";
+import postgres from "postgres";
 
-import { rebuildDb, runMigrations } from "../db/setup";
+import { runMigrations } from "../db/setup";
 
 let container: StartedPostgreSqlContainer | undefined;
 
 declare module "vitest" {
   export interface ProvidedContext {
-    databaseUrl: string;
+    templateUrl: string;
   }
 }
 
@@ -20,18 +21,30 @@ declare module "vitest" {
  */
 export default async function setup(project: TestProject) {
   console.log("starting temp PostgreSqlContainer");
-  container = await new PostgreSqlContainer("postgres:19-alpine").start();
-  const databaseUrl = container.getConnectionUri();
-  project.provide("databaseUrl", databaseUrl);
+  container = await new PostgreSqlContainer("postgres:19-alpine")
+    .withDatabase("ficsheet_template")
+    .start();
+  const templateUrl = container.getConnectionUri();
 
-  await runMigrations({ databaseUrl, direction: "up" });
+  project.provide("templateUrl", templateUrl);
 
-  project.onTestsRerun(async () => {
-    rebuildDb({ databaseUrl });
-  });
+  await runMigrations({ databaseUrl: templateUrl, direction: "up" });
+
+  console.log("setting up test tables");
+  const sql = postgres(templateUrl);
+  const testTables = ["fics_test", "users_test"];
+  for (let i = 0; i < testTables.length; i++) {
+    console.log(`creating database ${testTables[i]}`);
+    await sql`CREATE DATABASE ${sql(testTables[i])} TEMPLATE ficsheet_template`;
+  }
 
   return async () => {
-    await runMigrations({ databaseUrl, direction: "down" });
+    await runMigrations({ databaseUrl: templateUrl, direction: "down" });
+
+    for (let i = 0; i < testTables.length; i++) {
+      console.log(`dropping database ${testTables[i]}`);
+      await sql`DROP DATABASE ${sql(testTables[i])}`;
+    }
 
     console.log("stopping temp PostgreSqlContainer");
     await container?.stop();

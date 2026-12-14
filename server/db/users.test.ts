@@ -1,17 +1,20 @@
-import { beforeAll, afterEach, expect, test, suite } from "vitest";
+import { afterEach, expect, test, suite, vi, inject } from "vitest";
 
 import { insertUser, queryUsers } from "./users";
 import { sql } from "./sql";
 
+vi.mock("./config", () => {
+  const [postgresRoot] = inject("templateUrl").split("/ficsheet_template");
+  return {
+    postgresRoot,
+    databaseName: "users_test",
+  };
+});
+
 const cleanUp = async () => {
-  await sql`
-    DELETE FROM ficsheet_user where username != 'fic_test_user'
-  `;
+  await sql`DELETE FROM ficsheet_user`;
 };
 
-beforeAll(async () => {
-  await cleanUp();
-});
 afterEach(async () => {
   await cleanUp();
 });

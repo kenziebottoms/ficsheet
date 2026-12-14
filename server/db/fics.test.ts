@@ -1,8 +1,25 @@
-import { beforeAll, afterEach, expect, test, suite, afterAll } from "vitest";
+import {
+  beforeAll,
+  afterEach,
+  expect,
+  test,
+  suite,
+  afterAll,
+  inject,
+  vi,
+} from "vitest";
 
 import { insertUser } from "./users";
 import { sql } from "./sql";
 import { insertFic, queryFics } from "./fics";
+
+vi.mock("./config", () => {
+  const [postgresRoot] = inject("templateUrl").split("/ficsheet_template");
+  return {
+    postgresRoot,
+    databaseName: "fics_test",
+  };
+});
 
 const cleanUp = async () => {
   await sql`
@@ -26,7 +43,7 @@ afterEach(async () => {
   await cleanUp();
 });
 afterAll(async () => {
-  await sql`DELETE from ficsheet_user WHERE username = 'fic_test_user'`;
+  await sql`DELETE from ficsheet_user`;
 });
 
 suite("queryFics", () => {

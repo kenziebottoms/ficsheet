@@ -1,12 +1,9 @@
 import postgres from "postgres";
-require("dotenv").config();
 
-const { DATABASE_URL } = process.env;
-
-if (!DATABASE_URL) {
-  throw new Error("No env var found 'DATABASE_URL'");
-}
+import { postgresRoot, databaseName } from "./config";
 
 console.log(`connecting to db...`);
-export const sql = postgres(DATABASE_URL, { prepare: false });
+export const sql = postgres(`${postgresRoot}/${databaseName}`, {
+  prepare: false,
+});
 console.log("...guess it worked!");
