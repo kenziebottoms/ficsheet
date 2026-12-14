@@ -10,7 +10,7 @@ import { AuthContext } from '@/contexts/Auth/AuthContext';
 import type { RunningTotal } from '@/types';
 
 import { largeNumberFormatter } from '@/utils';
-import { getFadingMonochromePalette } from '@/utils/colors';
+import { getMonochromePalette } from '@/utils/colors';
 import { addTimestamp, getDatesBetween } from '@/utils/dates';
 
 type RunningTotalMap = {
@@ -52,9 +52,6 @@ const YearlyRunningWordCountLineChart = ({
     })
   })
 
-  const fadingPalette = getFadingMonochromePalette(availableYears.length - 1, "#f6339a", "#18181b")
-  fadingPalette.reverse()
-
   return <Widget title="Yearly Running Totals" className='flex flex-col'>
     <Toggle
       label='YTD'
@@ -83,7 +80,7 @@ const YearlyRunningWordCountLineChart = ({
       }))}
       width={800}
       height={600}
-      colors={[...fadingPalette, '#fb923c', '#fff']}
+      colors={[...getMonochromePalette(availableYears.length - 1, "#2a2627", "#f6339a"), '#fb923c', '#fff']}
       yAxis={[{ valueFormatter: largeNumberFormatter }]}
     />
   </Widget>

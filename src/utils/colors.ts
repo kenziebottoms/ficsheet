@@ -19,7 +19,7 @@ export const getDynamicColorPalette = (numberOfItems: number) => {
   return colors.slice(0, numberOfItems);
 };
 
-export const getFadingMonochromePalette = (
+export const getMonochromePalette = (
   numberOfItems: number,
   startColor: string,
   endColor: string,
