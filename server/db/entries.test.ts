@@ -22,8 +22,8 @@ vi.mock("./config", () => {
   };
 });
 
-let ficId: number | undefined;
-let userId: number | undefined;
+let ficId: number;
+let userId: number;
 
 beforeAll(async () => {
   const user = await insertUser({
@@ -37,7 +37,7 @@ beforeAll(async () => {
     name: "fic_name",
     fandom: "fandom_name",
     ship: null,
-    userId: userId as number,
+    userId,
   });
   ficId = fic.id;
 });
@@ -48,13 +48,13 @@ afterAll(async () => {
   await sql`DELETE FROM ficsheet_user`;
 });
 
-suite("queryEntries", () => {
-  test("empty criteria", async () => {
+suite("insertEntry", () => {
+  test("happy path", async () => {
     const result = await insertEntry({
       count: 150,
       date: "2026-01-01",
       ficId,
-      userId: userId as number,
+      userId,
     });
     expect(result).toMatchObject({
       count: 150,
@@ -62,30 +62,34 @@ suite("queryEntries", () => {
       ficId,
     });
   });
-  test("with user ID", async () => {
-    const otherUser = await insertUser({
-      username: "other_username",
-      email: "other_username@mail.com",
-      hashedPassword: "",
-      salt: "",
-    });
-    const otherFic = await insertFic({
-      userId: otherUser.id,
-      fandom: "other fandom",
-      ship: "ship",
-      name: "other fic name",
-    });
-    await insertEntry({
-      count: 100,
-      date: "2026-01-01",
-      ficId: otherFic.id,
-      userId: otherUser.id,
-    });
+});
+suite("queryEntries", () => {
+  test("empty criteria", async () => {
     await insertEntry({
       count: 150,
       date: "2026-01-01",
       ficId,
-      userId: userId as number,
+      userId,
+    });
+    const allEntries = await queryEntries();
+    expect(allEntries).toMatchObject([
+      {
+        count: 150,
+        date: "2026-01-01",
+        ficId,
+      },
+    ]);
+  });
+  test("with non-matching user ID", async () => {
+    const entries = await queryEntries({ userId });
+    expect(entries).toMatchObject([]);
+  });
+  test("with matching user ID", async () => {
+    await insertEntry({
+      count: 150,
+      date: "2026-01-01",
+      ficId,
+      userId,
     });
     const entries = await queryEntries({ userId });
     expect(entries).toMatchObject([
@@ -96,7 +100,7 @@ suite("queryEntries", () => {
         fic: "fic_name",
         ship: null,
         fandom: "fandom_name",
-        userId: userId as number,
+        userId,
       },
     ]);
   });
