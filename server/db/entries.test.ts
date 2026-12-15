@@ -51,6 +51,69 @@ afterAll(async () => {
   await sql`DELETE FROM ficsheet_user`;
 });
 
+suite("queryEntries", () => {
+  test("with non-matching ID", async () => {
+    const entry = await queryEntries({ id: -1, userId });
+    expect(entry).toMatchObject([]);
+  });
+  test("with matching ID", async () => {
+    const result = await insertEntry({
+      count: 235,
+      ficId,
+      userId,
+      date: "2026-02-05",
+    });
+    await insertEntry({
+      count: 162,
+      ficId,
+      userId,
+      date: "2026-02-15",
+    });
+    const entry = await queryEntries({ id: result.id, userId });
+    expect(entry).toMatchObject([
+      {
+        count: 235,
+        fandom: "fandom_name",
+        fic: "fic_name",
+        ficId,
+        ship: null,
+        userId,
+        date: "2026-02-05",
+      },
+    ]);
+  });
+  test("with non-matching user ID", async () => {
+    await insertEntry({
+      count: 62,
+      ficId,
+      userId,
+      date: "2026-02-15",
+    });
+    const entries = await queryEntries({ userId: userId + 1 });
+    expect(entries).toMatchObject([]);
+  });
+  test("with matching user ID", async () => {
+    await insertEntry({
+      count: 150,
+      date: "2026-01-01",
+      ficId,
+      userId,
+    });
+    const entries = await queryEntries({ userId });
+    expect(entries).toMatchObject([
+      {
+        count: 150,
+        date: "2026-01-01",
+        ficId,
+        fic: "fic_name",
+        ship: null,
+        fandom: "fandom_name",
+        userId,
+      },
+    ]);
+  });
+});
+
 suite("insertEntry", () => {
   test("happy path", async () => {
     const result = await insertEntry({
@@ -130,6 +193,7 @@ suite("insertEntry", () => {
     });
   });
 });
+
 suite("updateEntry", () => {
   let original: WithId<WordCountEntry>;
   beforeEach(async () => {
@@ -210,67 +274,5 @@ suite("updateEntry", () => {
         'insert or update on table "entry" violates foreign key constraint "entry_ficId_fkey"',
       );
     });
-  });
-});
-suite("queryEntries", () => {
-  test("with non-matching ID", async () => {
-    const entry = await queryEntries({ id: -1, userId });
-    expect(entry).toMatchObject([]);
-  });
-  test("with matching ID", async () => {
-    const result = await insertEntry({
-      count: 235,
-      ficId,
-      userId,
-      date: "2026-02-05",
-    });
-    await insertEntry({
-      count: 162,
-      ficId,
-      userId,
-      date: "2026-02-15",
-    });
-    const entry = await queryEntries({ id: result.id, userId });
-    expect(entry).toMatchObject([
-      {
-        count: 235,
-        fandom: "fandom_name",
-        fic: "fic_name",
-        ficId,
-        ship: null,
-        userId,
-        date: "2026-02-05",
-      },
-    ]);
-  });
-  test("with non-matching user ID", async () => {
-    await insertEntry({
-      count: 62,
-      ficId,
-      userId,
-      date: "2026-02-15",
-    });
-    const entries = await queryEntries({ userId: userId + 1 });
-    expect(entries).toMatchObject([]);
-  });
-  test("with matching user ID", async () => {
-    await insertEntry({
-      count: 150,
-      date: "2026-01-01",
-      ficId,
-      userId,
-    });
-    const entries = await queryEntries({ userId });
-    expect(entries).toMatchObject([
-      {
-        count: 150,
-        date: "2026-01-01",
-        ficId,
-        fic: "fic_name",
-        ship: null,
-        fandom: "fandom_name",
-        userId,
-      },
-    ]);
   });
 });
