@@ -12,7 +12,12 @@ import {
 
 import type { WithId, WordCountEntry } from "../../src/types";
 
-import { insertEntry, queryEntries, updateEntry } from "./entries";
+import {
+  getAvailableYears,
+  insertEntry,
+  queryEntries,
+  updateEntry,
+} from "./entries";
 import { insertFic } from "./fics";
 import { insertUser } from "./users";
 import { sql } from "./sql";
@@ -111,6 +116,33 @@ suite("queryEntries", () => {
         userId,
       },
     ]);
+  });
+});
+
+suite("getAvailableYears", () => {
+  test("with no matching entries", async () => {
+    await insertEntry({
+      date: "2025-03-31",
+      count: 101,
+      ficId,
+      userId,
+    });
+    expect(await getAvailableYears(userId + 1)).toEqual([]);
+  });
+  test("with matching entries", async () => {
+    await insertEntry({
+      date: "2025-03-31",
+      count: 101,
+      ficId,
+      userId,
+    });
+    await insertEntry({
+      date: "2026-10-31",
+      count: 31,
+      ficId,
+      userId,
+    });
+    expect(await getAvailableYears(userId)).toEqual([2026, 2025]);
   });
 });
 

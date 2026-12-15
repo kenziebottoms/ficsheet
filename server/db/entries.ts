@@ -16,6 +16,13 @@ export const queryEntries = ({ id, userId }: EntryQueryOptions) => {
       entry."userId" = ${userId} AND fic_table."userId" = ${userId}
   `;
 };
+export const getAvailableYears = async (userId: number) => {
+  const data = await sql<{ year: string }[]>`
+    SELECT DISTINCT DATE_PART('year', date) as year
+    FROM entry WHERE entry."userId" = ${userId} ORDER BY year DESC
+  `;
+  return data.map(({ year }) => parseInt(year, 10));
+};
 
 export const insertEntry = async (
   _entry: WithUserId<WordCountEntry>,
