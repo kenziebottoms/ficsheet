@@ -136,7 +136,13 @@ suite("queryEntries", () => {
     ]);
   });
   test("with non-matching user ID", async () => {
-    const entries = await queryEntries({ userId });
+    await insertEntry({
+      count: 62,
+      ficId,
+      userId,
+      date: "2026-02-15",
+    });
+    const entries = await queryEntries({ userId: userId + 1 });
     expect(entries).toMatchObject([]);
   });
   test("with matching user ID", async () => {
