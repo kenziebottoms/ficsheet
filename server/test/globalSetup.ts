@@ -32,7 +32,7 @@ export default async function setup(project: TestProject) {
 
   console.log("setting up test tables");
   const sql = postgres(templateUrl);
-  const testTables = ["entries_test", "fics_test", "users_test"];
+  const testTables = ["entries_test", "fics_test", "goals_test", "users_test"];
   for (let i = 0; i < testTables.length; i++) {
     console.log(`creating database ${testTables[i]}`);
     await sql`CREATE DATABASE ${sql(testTables[i])} TEMPLATE ficsheet_template`;

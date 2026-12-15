@@ -1,0 +1,33 @@
+import type { Goal, WithId } from "../../src/types";
+import type { WithUserId } from "../types";
+
+import { sql } from "./sql.ts";
+
+export const insertGoal = async (
+  _goal: Omit<WithUserId<Goal>, "totalWordsWritten">,
+): Promise<Omit<WithId<Goal>, "totalWordsWritten">> =>
+  new Promise(async (resolve, reject) => {
+    const goal: Omit<WithUserId<Goal>, "totalWordsWritten"> = {
+      name: _goal.name,
+      fandom: _goal.fandom || null,
+      ficId: _goal.ficId || null,
+      ship: _goal.ship || null,
+      startDate: _goal.startDate,
+      endDate: _goal.endDate || null,
+      targetWordCount: _goal.targetWordCount,
+      color: _goal.color,
+      userId: _goal.userId,
+    };
+    try {
+      const newGoal = await sql<WithId<Goal>[]>`
+        INSERT INTO goal ${sql(goal, "name", "fandom", "ficId", "ship", "startDate", "endDate", "targetWordCount", "color", "userId")}
+        RETURNING id, name, fandom, "ficId", ship, "startDate"::text, "endDate"::text, "targetWordCount", color
+      `;
+      if (!newGoal.length) {
+        throw new Error("There was a problem inserting your goal.");
+      }
+      return resolve(newGoal[0]);
+    } catch (err: any) {
+      return reject(err);
+    }
+  });
