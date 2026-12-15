@@ -27,7 +27,6 @@ export async function up(pgm: MigrationBuilder): Promise<void> {
       fandom: PgType.TEXT,
       ficId: {
         type: PgType.INTEGER,
-        notNull: true,
         references: "fic",
         // prevent deleting the fic if they have data in this table
         onDelete: "RESTRICT",
