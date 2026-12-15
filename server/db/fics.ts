@@ -4,11 +4,11 @@ import type { Fic, WithId } from "../../src/types";
 import type { WithUserId } from "../types.ts";
 import type { FicQueryOptions } from "./types.ts";
 
-export const queryFics = ({ userId }: FicQueryOptions = {}) => {
+export const queryFics = ({ userId }: FicQueryOptions) => {
   return sql<WithId<Fic>[]>`
     SELECT ${sql(["id", "userId", "fandom", "name", "ship"])}
     FROM fic
-    ${userId ? sql`where "userId" = ${userId}` : sql``}
+    where "userId" = ${userId}
   `;
 };
 

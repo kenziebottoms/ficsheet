@@ -27,7 +27,7 @@ const cleanUp = async () => {
   `;
 };
 
-let userId: number | undefined;
+let userId: number;
 
 beforeAll(async () => {
   await cleanUp();
@@ -47,29 +47,12 @@ afterAll(async () => {
 });
 
 suite("queryFics", () => {
-  test("empty criteria", async () => {
-    await insertFic({
-      name: "name",
-      fandom: "fandom",
-      ship: null,
-      userId: userId as number,
-    });
-    const fics = await queryFics();
-    await expect(fics).toMatchObject([
-      {
-        name: "name",
-        fandom: "fandom",
-        ship: null,
-        userId,
-      },
-    ]);
-  });
   test("with matching user ID", async () => {
     await insertFic({
       name: "name",
       fandom: "fandom",
       ship: null,
-      userId: userId as number,
+      userId,
     });
     const fics = await queryFics({ userId });
     await expect(fics).toMatchObject([
@@ -86,9 +69,9 @@ suite("queryFics", () => {
       name: "name",
       fandom: "fandom",
       ship: null,
-      userId: userId as number,
+      userId,
     });
-    const fics = await queryFics({ userId: (userId as number) + 1 });
+    const fics = await queryFics({ userId: userId + 1 });
     await expect(fics).toMatchObject([]);
   });
 });
@@ -99,7 +82,7 @@ suite("insertFic", () => {
       name: "name",
       fandom: "fandom",
       ship: null,
-      userId: userId as number,
+      userId,
     });
     await expect(fic).toMatchObject({
       name: "name",
@@ -114,7 +97,7 @@ suite("insertFic", () => {
           name: "name",
           fandom: "fandom",
           ship: null,
-          userId: (userId as number) + 1,
+          userId: userId + 1,
         }),
     ).rejects.toThrow(
       'insert or update on table "fic" violates foreign key constraint "fic_userId_fkey"',

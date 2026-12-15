@@ -3,7 +3,7 @@ export type EntryQueryOptions = {
 };
 
 export type FicQueryOptions = {
-  userId?: number;
+  userId: number;
 };
 
 export type UserQueryOptions = {
