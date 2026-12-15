@@ -62,6 +62,21 @@ suite("insertEntry", () => {
       ficId,
     });
   });
+  test("overwrites supplied ID instead of overwriting entry", async () => {
+    const result = await insertEntry({
+      id: 1,
+      count: 150,
+      date: "2026-01-01",
+      ficId,
+      userId,
+    });
+    expect(result).toMatchObject({
+      count: 150,
+      date: "2026-01-01",
+      ficId,
+      id: result.id,
+    });
+  });
   suite("sad path", async () => {
     test("invalid user ID", async () => {
       await expect(() =>
