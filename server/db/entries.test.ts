@@ -7,9 +7,12 @@ import {
   afterAll,
   inject,
   vi,
+  beforeEach,
 } from "vitest";
 
-import { insertEntry, queryEntries } from "./entries";
+import type { WithId, WordCountEntry } from "../../src/types";
+
+import { insertEntry, queryEntries, updateEntry } from "./entries";
 import { insertFic } from "./fics";
 import { insertUser } from "./users";
 import { sql } from "./sql";
@@ -62,7 +65,7 @@ suite("insertEntry", () => {
       ficId,
     });
   });
-  test("overwrites supplied ID instead of overwriting entry", async () => {
+  test("when provided an entry with an ID, ignore ID and create new entry", async () => {
     const result = await insertEntry({
       id: 1,
       count: 150,
@@ -96,6 +99,111 @@ suite("insertEntry", () => {
           count: 150,
           date: "2026-01-01",
           ficId: ficId + 1,
+          userId,
+        }),
+      ).rejects.toThrow(
+        'insert or update on table "entry" violates foreign key constraint "entry_ficId_fkey"',
+      );
+    });
+    // TODO: how to restrict this in the insert?
+    test.fails("with someone else's fic", async () => {
+      const otherUser = await insertUser({
+        username: "otherUser",
+        email: "otherUser@mail.com",
+        hashedPassword: "",
+        salt: "",
+      });
+      const otherFic = await insertFic({
+        userId: otherUser.id,
+        name: "other fic",
+        fandom: "other fandom",
+        ship: "other ship",
+      });
+      await expect(() =>
+        insertEntry({
+          date: "2026-01-07",
+          count: 80,
+          ficId: otherFic.id,
+          userId,
+        }),
+      ).rejects.toThrow();
+    });
+  });
+});
+suite("updateEntry", () => {
+  let original: WithId<WordCountEntry>;
+  beforeEach(async () => {
+    original = await insertEntry({
+      count: 100,
+      ficId,
+      userId,
+      date: "2026-01-06",
+    });
+  });
+  test("happy path", async () => {
+    expect(original).toEqual({
+      id: original.id,
+      count: 100,
+      ficId,
+      date: "2026-01-06",
+    });
+
+    const newFic = await insertFic({
+      userId,
+      name: "new fic",
+      fandom: "new fandom",
+      ship: "new ship",
+    });
+
+    const updated = await updateEntry({
+      id: original.id,
+      date: "2026-01-07",
+      count: 80,
+      ficId: newFic.id,
+      userId,
+    });
+    expect(updated).toEqual({
+      id: original.id,
+      date: "2026-01-07",
+      count: 80,
+      ficId: newFic.id,
+    });
+  });
+  test("silently refuse to change the userId", async () => {
+    const otherUser = await insertUser({
+      username: "some_guy",
+      email: "some_guy@mail.com",
+      hashedPassword: "",
+      salt: "",
+    });
+    await updateEntry({
+      ...original,
+      userId: otherUser.id,
+    });
+    const entriesByOtherUser = await queryEntries({ userId: otherUser.id });
+    const entriesByUser = await queryEntries({ userId });
+    expect(entriesByOtherUser).toEqual([]);
+    expect(entriesByUser).toEqual([
+      {
+        id: original.id,
+        date: "2026-01-06",
+        count: 100,
+        ficId,
+        fic: "fic_name",
+        fandom: "fandom_name",
+        ship: null,
+        userId,
+      },
+    ]);
+  });
+  suite("sad path", async () => {
+    test("invalid fic ID", async () => {
+      await expect(() =>
+        updateEntry({
+          id: original.id,
+          date: "2026-01-07",
+          count: 80,
+          ficId: -1,
           userId,
         }),
       ).rejects.toThrow(

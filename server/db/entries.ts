@@ -40,3 +40,29 @@ export const insertEntry = async (
       return reject(err);
     }
   });
+
+export const updateEntry = (
+  _entry: WithId<WithUserId<WordCountEntry>>,
+): Promise<WithId<WordCountEntry>> =>
+  new Promise(async (resolve, reject) => {
+    const entry = {
+      id: _entry.id,
+      userId: _entry.userId,
+      wordCount: _entry.count,
+      ficId: _entry.ficId,
+      date: _entry.date,
+    };
+    try {
+      const updatedEntry: WithId<WordCountEntry>[] = await sql`
+        UPDATE entry SET ${sql(entry, "date", "ficId", "wordCount")}
+        WHERE entry.id = ${entry.id} 
+        RETURNING id, date::text, "ficId", "wordCount" as count
+      `;
+      if (!updatedEntry.length) {
+        reject(new Error("There was a problem recording your word count."));
+      }
+      return resolve(updatedEntry[0]);
+    } catch (err: any) {
+      return reject(err);
+    }
+  });
