@@ -4,7 +4,7 @@ import type { WithId, WordCountEntry } from "../../src/types";
 import type { WithUserId } from "../types.ts";
 import type { EntryQueryOptions } from "./types.ts";
 
-export const queryEntries = ({ userId }: EntryQueryOptions = {}) => {
+export const queryEntries = ({ userId }: EntryQueryOptions) => {
   return sql<WithId<WordCountEntry>[]>`
     SELECT
       entry.id, ${sql("date")}::text, "ficId", "wordCount" as count, entry."userId",

@@ -1,5 +1,5 @@
 export type EntryQueryOptions = {
-  userId?: number;
+  userId: number;
 };
 
 export type FicQueryOptions = {

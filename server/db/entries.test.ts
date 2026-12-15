@@ -105,22 +105,6 @@ suite("insertEntry", () => {
   });
 });
 suite("queryEntries", () => {
-  test("empty criteria", async () => {
-    await insertEntry({
-      count: 150,
-      date: "2026-01-01",
-      ficId,
-      userId,
-    });
-    const allEntries = await queryEntries();
-    expect(allEntries).toMatchObject([
-      {
-        count: 150,
-        date: "2026-01-01",
-        ficId,
-      },
-    ]);
-  });
   test("with non-matching user ID", async () => {
     const entries = await queryEntries({ userId });
     expect(entries).toMatchObject([]);
