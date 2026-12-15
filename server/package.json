@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "coverage": "vitest run --coverage",
     "migrate": "node-pg-migrate --migrations-dir ./db/migrations",
     "test": "vitest"
   },
@@ -38,6 +39,7 @@
     "@types/passport": "^1.0.17",
     "@types/passport-local": "^1.0.38",
     "@types/pg": "^8.23.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "testcontainers": "^12.2.2",
     "vitest": "^5.1.2"
   }
