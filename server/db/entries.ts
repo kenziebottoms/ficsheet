@@ -4,14 +4,16 @@ import type { WithId, WordCountEntry } from "../../src/types";
 import type { WithUserId } from "../types.ts";
 import type { EntryQueryOptions } from "./types.ts";
 
-export const queryEntries = ({ userId }: EntryQueryOptions) => {
+export const queryEntries = ({ id, userId }: EntryQueryOptions) => {
   return sql<WithId<WordCountEntry>[]>`
     SELECT
       entry.id, ${sql("date")}::text, "ficId", "wordCount" as count, entry."userId",
       fic_table.name as fic, fic_table.ship, fic_table.fandom
     FROM entry
     LEFT JOIN fic as fic_table ON fic_table.id = "ficId" 
-    WHERE entry."userId" = ${userId} AND fic_table."userId" = ${userId}
+    WHERE
+      ${id ? sql`entry.id = ${id} AND` : sql``}
+      entry."userId" = ${userId} AND fic_table."userId" = ${userId}
   `;
 };
 

@@ -1,4 +1,5 @@
 export type EntryQueryOptions = {
+  id?: number;
   userId: number;
 };
 
