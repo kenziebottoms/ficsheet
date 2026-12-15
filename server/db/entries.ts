@@ -11,7 +11,7 @@ export const queryEntries = ({ userId }: EntryQueryOptions) => {
       fic_table.name as fic, fic_table.ship, fic_table.fandom
     FROM entry
     LEFT JOIN fic as fic_table ON fic_table.id = "ficId" 
-    ${userId ? sql`where entry."userId" = ${userId}` : sql``}
+    WHERE entry."userId" = ${userId} AND fic_table."userId" = ${userId}
   `;
 };
 
