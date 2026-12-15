@@ -8,5 +8,5 @@ export type FicQueryOptions = {
 
 export type UserQueryOptions = {
   withPassword?: boolean;
-  userId?: number;
+  id?: number;
 };

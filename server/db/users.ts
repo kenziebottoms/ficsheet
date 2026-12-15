@@ -6,7 +6,7 @@ import type { UserQueryOptions } from "./types.ts";
 
 export const queryUsers = ({
   withPassword = false,
-  userId,
+  id,
 }: UserQueryOptions = {}) => {
   const columns = ["id", "username", "email"];
   if (withPassword) {
@@ -15,7 +15,7 @@ export const queryUsers = ({
   return sql<WithId<User>[]>`
     SELECT ${sql(columns)}
     FROM ficsheet_user
-    ${userId ? sql`where id = ${userId}` : sql``}
+    ${id ? sql`where id = ${id}` : sql``}
   `;
 };
 

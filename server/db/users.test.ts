@@ -11,12 +11,8 @@ vi.mock("./config", () => {
   };
 });
 
-const cleanUp = async () => {
-  await sql`DELETE FROM ficsheet_user`;
-};
-
 afterEach(async () => {
-  await cleanUp();
+  await sql`DELETE FROM ficsheet_user`;
 });
 
 suite("queryUsers", () => {
@@ -60,7 +56,7 @@ suite("queryUsers", () => {
       hashedPassword: "hashedPassword",
       salt: "salt",
     });
-    const user = await queryUsers({ userId: firstUser.id });
+    const user = await queryUsers({ id: firstUser.id });
     await expect(user).toMatchObject([
       {
         username: firstUser.username,
@@ -76,7 +72,7 @@ suite("queryUsers", () => {
       salt: "salt",
     };
     const { id } = await insertUser(payload);
-    const users = await queryUsers({ withPassword: true, userId: id });
+    const users = await queryUsers({ withPassword: true, id });
     await expect(users).toMatchObject([payload]);
   });
 });
