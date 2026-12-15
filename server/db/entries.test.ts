@@ -62,6 +62,32 @@ suite("insertEntry", () => {
       ficId,
     });
   });
+  suite("sad path", async () => {
+    test("invalid user ID", async () => {
+      await expect(() =>
+        insertEntry({
+          count: 150,
+          date: "2026-01-01",
+          ficId,
+          userId: userId + 1,
+        }),
+      ).rejects.toThrow(
+        'insert or update on table "entry" violates foreign key constraint "entry_userId_fkey"',
+      );
+    });
+    test("invalid fic ID", async () => {
+      await expect(() =>
+        insertEntry({
+          count: 150,
+          date: "2026-01-01",
+          ficId: ficId + 1,
+          userId,
+        }),
+      ).rejects.toThrow(
+        'insert or update on table "entry" violates foreign key constraint "entry_ficId_fkey"',
+      );
+    });
+  });
 });
 suite("queryEntries", () => {
   test("empty criteria", async () => {
