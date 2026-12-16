@@ -2,16 +2,21 @@ import {
   afterAll,
   afterEach,
   beforeAll,
+  beforeEach,
   expect,
   inject,
   suite,
   test,
   vi,
 } from "vitest";
-import { insertGoal } from "./goals";
+
+import type { Goal, WithId } from "../../src/types";
+
+import { insertGoal, updateGoal } from "./goals";
 import { insertUser } from "./users";
-import { sql } from "./sql";
 import { insertFic } from "./fics";
+import { sql } from "./sql";
+import _ from "lodash";
 
 vi.mock("./config", () => {
   const [postgresRoot] = inject("templateUrl").split("/ficsheet_template");
@@ -164,6 +169,83 @@ suite("insertGoal", () => {
       ).rejects.toThrow(
         'insert or update on table "goal" violates foreign key constraint "goal_ficId_fkey"',
       );
+    });
+  });
+});
+
+suite("updateGoal", () => {
+  let original: Omit<WithId<Goal>, "totalWordsWritten">;
+  beforeEach(async () => {
+    original = await insertGoal({
+      targetWordCount: 100,
+      userId,
+      name: "name",
+      color: "pink",
+      startDate: "2026-01-01",
+    });
+  });
+  suite("happy path", async () => {
+    test("update fic ID", async () => {
+      expect(_.omit(original, "id")).toEqual({
+        targetWordCount: 100,
+        name: "name",
+        endDate: null,
+        fandom: null,
+        ficId: null,
+        ship: null,
+        color: "pink",
+        startDate: "2026-01-01",
+      });
+
+      const newFic = await insertFic({
+        userId,
+        name: "new fic",
+        fandom: "new fandom",
+        ship: "new ship",
+      });
+
+      const updated = await updateGoal({
+        ...original,
+        userId,
+        ficId: newFic.id,
+      });
+      expect(updated).toEqual({
+        ..._.omit(original, "userId"),
+        ficId: newFic.id,
+      });
+    });
+    test("update non-referential fields", async () => {
+      expect(_.omit(original, "id")).toEqual({
+        color: "pink",
+        endDate: null,
+        fandom: null,
+        ficId: null,
+        name: "name",
+        ship: null,
+        startDate: "2026-01-01",
+        targetWordCount: 100,
+      });
+      const updated = await updateGoal({
+        ...original,
+        color: "gray",
+        endDate: "2026-02-01",
+        fandom: "fandom",
+        name: "updated name",
+        ship: "ship",
+        startDate: "2026-01-15",
+        targetWordCount: 150,
+        userId,
+      });
+      expect(updated).toEqual({
+        ..._.omit(original, "userId"),
+        color: "gray",
+        endDate: "2026-02-01",
+        fandom: "fandom",
+        name: "updated name",
+        ship: "ship",
+        startDate: "2026-01-15",
+        targetWordCount: 150,
+      });
     });
   });
 });

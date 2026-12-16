@@ -31,3 +31,22 @@ export const insertGoal = async (
       return reject(err);
     }
   });
+
+export const updateGoal = (
+  goal: WithId<WithUserId<Omit<Goal, "totalWordsWritten">>>,
+): Promise<WithId<Goal>> =>
+  new Promise(async (resolve, reject) => {
+    try {
+      const updatedGoal = await sql<WithId<Goal>[]>`
+          UPDATE goal SET ${sql(goal, "color", "endDate", "fandom", "ficId", "name", "ship", "startDate", "targetWordCount")}
+          WHERE goal.id = ${goal.id} 
+          RETURNING id, color, "endDate"::text, fandom, "ficId", name, ship, "startDate"::text, "targetWordCount"
+        `;
+      if (!updatedGoal.length) {
+        reject(new Error("There was a problem updating your goal."));
+      }
+      return resolve(updatedGoal[0]);
+    } catch (err: any) {
+      return reject(err);
+    }
+  });
