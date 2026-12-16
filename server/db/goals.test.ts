@@ -11,6 +11,7 @@ import {
 import { insertGoal } from "./goals";
 import { insertUser } from "./users";
 import { sql } from "./sql";
+import { insertFic } from "./fics";
 
 vi.mock("./config", () => {
   const [postgresRoot] = inject("templateUrl").split("/ficsheet_template");
@@ -39,26 +40,99 @@ afterAll(async () => {
 });
 
 suite("insertGoal", () => {
-  test("happy path", async () => {
-    const result = await insertGoal({
-      targetWordCount: 150,
-      startDate: "2026-01-01",
-      endDate: "2026-01-31",
-      ficId: null,
-      userId,
-      name: "name",
-      color: "pink",
+  suite("happy path", () => {
+    test("overall goal", async () => {
+      const result = await insertGoal({
+        targetWordCount: 150,
+        startDate: "2026-01-01",
+        endDate: "2026-01-31",
+        userId,
+        name: "name",
+        color: "pink",
+      });
+      expect(result).toEqual({
+        id: result.id,
+        targetWordCount: 150,
+        startDate: "2026-01-01",
+        endDate: "2026-01-31",
+        ficId: null,
+        fandom: null,
+        ship: null,
+        name: "name",
+        color: "pink",
+      });
     });
-    expect(result).toEqual({
-      id: result.id,
-      targetWordCount: 150,
-      startDate: "2026-01-01",
-      endDate: "2026-01-31",
-      ficId: null,
-      fandom: null,
-      ship: null,
-      name: "name",
-      color: "pink",
+    test("fic-specific goal", async () => {
+      const fic = await insertFic({
+        name: "fic name",
+        fandom: "fandom",
+        ship: null,
+        userId,
+      });
+      const result = await insertGoal({
+        targetWordCount: 150,
+        startDate: "2026-01-01",
+        endDate: "2026-01-31",
+        userId,
+        ficId: fic.id,
+        name: "name",
+        color: "emerald",
+      });
+      expect(result).toEqual({
+        id: result.id,
+        targetWordCount: 150,
+        startDate: "2026-01-01",
+        endDate: "2026-01-31",
+        ficId: fic.id,
+        fandom: null,
+        ship: null,
+        name: "name",
+        color: "emerald",
+      });
+    });
+    test("ship-specific goal", async () => {
+      const result = await insertGoal({
+        targetWordCount: 150,
+        startDate: "2026-01-01",
+        endDate: "2026-01-31",
+        userId,
+        ship: "ship",
+        name: "name",
+        color: "emerald",
+      });
+      expect(result).toEqual({
+        id: result.id,
+        targetWordCount: 150,
+        startDate: "2026-01-01",
+        endDate: "2026-01-31",
+        ficId: null,
+        fandom: null,
+        ship: "ship",
+        name: "name",
+        color: "emerald",
+      });
+    });
+    test("fandom-specific goal", async () => {
+      const result = await insertGoal({
+        targetWordCount: 150,
+        startDate: "2026-01-01",
+        endDate: "2026-01-31",
+        userId,
+        fandom: "fandom",
+        name: "name",
+        color: "lime",
+      });
+      expect(result).toEqual({
+        id: result.id,
+        targetWordCount: 150,
+        startDate: "2026-01-01",
+        endDate: "2026-01-31",
+        ficId: null,
+        fandom: "fandom",
+        ship: null,
+        name: "name",
+        color: "lime",
+      });
     });
   });
 });
