@@ -135,4 +135,35 @@ suite("insertGoal", () => {
       });
     });
   });
+  suite("sad path", () => {
+    test("user not found", async () => {
+      await expect(
+        async () =>
+          await insertGoal({
+            name: "name",
+            targetWordCount: 100,
+            startDate: "2020-02-03",
+            color: "orange",
+            userId: -1,
+          }),
+      ).rejects.toThrow(
+        'insert or update on table "goal" violates foreign key constraint "goal_userId_fkey"',
+      );
+    });
+    test("fic not found", async () => {
+      await expect(
+        async () =>
+          await insertGoal({
+            name: "name",
+            targetWordCount: 100,
+            startDate: "2020-02-03",
+            color: "orange",
+            ficId: -1,
+            userId,
+          }),
+      ).rejects.toThrow(
+        'insert or update on table "goal" violates foreign key constraint "goal_ficId_fkey"',
+      );
+    });
+  });
 });
