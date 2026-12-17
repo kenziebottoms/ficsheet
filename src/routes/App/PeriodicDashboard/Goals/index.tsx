@@ -26,7 +26,7 @@ const Goals = () => {
   const [entryFormValues, setEntryFormValues] = useState<Partial<WithId<WordCountEntry>> | null>(null)
   const [showGoalForm, setShowGoalForm] = useState(false)
   const [showEntryForm, setShowEntryForm] = useState(false)
-  const [hideCompleted, setHideCompleted] = useState(true)
+  const [hideCompleted, setHideCompleted] = useState(false)
   const [hidePast, setHidePast] = useState(year === new Date().getFullYear())
   const [sortBy, setSortBy] = useState<GoalSort>('name')
 
@@ -35,6 +35,11 @@ const Goals = () => {
       setShowGoalForm(true)
     }
   }, [goalFormValues])
+  useEffect(() => {
+    if (!showGoalForm && goalFormValues != null) {
+      setGoalFormValues(null)
+    }
+  }, [showGoalForm])
   useEffect(() => {
     if (entryFormValues != null) {
       setShowEntryForm(true)
