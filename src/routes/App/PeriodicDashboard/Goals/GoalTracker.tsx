@@ -66,6 +66,11 @@ const GoalTracker = memo(({
   const goalHasBeenMet = goal.totalWordsWritten >= goal.targetWordCount
   const goalIsPast = parsedEndDate == null ? false : isPast(parsedEndDate)
 
+  let dateGaugeColor = goalHasBeenMet ? '#84cc1688' : '#fff8';
+  if (goalIsPast && !goalHasBeenMet) {
+    dateGaugeColor = '#f472b688'
+  }
+
   return <div className={`rounded-xl flex flex-row flex-wrap lg:flex-nowrap items-center justify-center md:justify-between gap-x-2 gap-y-1 p-1 ${bgClassNames[goal.color]}`}>
     <div className="flex flex-row gap-1 items-center grow lg:grow-0 w-3/4 lg:w-auto">
       <div className="pr-1">{goalHasBeenMet ? <Flag /> : <OutlinedFlag />}</div>
@@ -108,7 +113,7 @@ const GoalTracker = memo(({
           className='text-sm -ml-10 mr-2'
           sx={{
             [`& .${gaugeClasses.valueArc}`]: {
-              fill: "#fff8",
+              fill: dateGaugeColor,
             },
           }}
           text=""

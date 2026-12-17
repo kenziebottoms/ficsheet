@@ -51,10 +51,11 @@ const Goals = () => {
         inlineLabel
         compact
         options={GoalSortOptions}
-        defaultValue={GoalSortOptions[0].value}
+        defaultValue={sortBy}
         name="sortBy"
         label="Sort by"
         onChange={setSortBy}
+        hidePlaceholder
       />
       <div className='flex flex-row gap-4'>
         <Toggle

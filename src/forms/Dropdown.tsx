@@ -10,6 +10,7 @@ type Props<T extends string | number> = {
   className?: string;
   compact?: boolean;
   placeholder?: string;
+  hidePlaceholder?: boolean;
   options: (T | DropdownOption<T>)[];
   defaultValue?: T | null;
   onChange?: (newValue: T) => void;
@@ -21,6 +22,7 @@ const Dropdown = <T extends string | number>({
   className = '',
   compact = false,
   placeholder,
+  hidePlaceholder = false,
   options: _options,
   defaultValue,
   onChange,
@@ -54,7 +56,7 @@ const Dropdown = <T extends string | number>({
         }}
         className={`w-full rounded-md ${compact ? 'h-auto p-1.5' : 'p-2'} border-2 border-primary/50 focus-within:border-primary outline-0`}
       >
-        <option value="">{placeholder}</option>
+        {!hidePlaceholder && <option value="">{placeholder}</option>}
         {options.map((o, i) => <option key={i} value={o.value}>
           {o.label}
         </option>)}
