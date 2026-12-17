@@ -20,7 +20,7 @@ const bgClassNames: Record<GoalColor, string> = {
   'emerald': 'bg-linear-45/oklab from-emerald-700 via-emerald-400 to-emerald-700 from-40% via-80% to-85%',
   'cyan': 'bg-linear-45/oklab from-cyan-600 via-cyan-400 to-cyan-600 from-40% via-80% to-85%',
   'indigo': 'bg-linear-45/oklab from-indigo-700 via-indigo-400 to-indigo-700 from-40% via-80% to-85%',
-  'gray': 'bg-linear-45/shorter from-zinc-600 via-zinc-400 to-zinc-600 from-40% via-80% to-85%'
+  'gray': 'bg-linear-45/shorter from-zinc-600 via-zinc-400 to-zinc-600 from-40% via-80% to-85%',
 }
 const dialColors: Record<GoalColor, string> = {
   'pink': '#f472b6',
@@ -30,7 +30,7 @@ const dialColors: Record<GoalColor, string> = {
   cyan: "#23b9ff",
   indigo: "#7c86ff",
   rainbow: "#f472b6",
-  gray: "#999"
+  gray: "#999",
 }
 const titleClassNames: Record<GoalColor, string> = {
   'pink': 'text-pink-300',
@@ -40,7 +40,7 @@ const titleClassNames: Record<GoalColor, string> = {
   cyan: "text-cyan-200",
   indigo: "text-indigo-300",
   rainbow: "text-purple-300",
-  gray: "text-zinc-300"
+  gray: "text-zinc-300",
 }
 
 const GoalTracker = memo(({
@@ -63,9 +63,12 @@ const GoalTracker = memo(({
 
   if (goalEndsBeforeFirstOfMonth || goalStartsAfterLastOfMonth) return null;
 
+  const goalHasBeenMet = goal.totalWordsWritten >= goal.targetWordCount
+  const goalIsPast = parsedEndDate == null ? false : isPast(parsedEndDate)
+
   return <div className={`rounded-xl flex flex-row flex-wrap lg:flex-nowrap items-center justify-center md:justify-between gap-x-2 gap-y-1 p-1 ${bgClassNames[goal.color]}`}>
     <div className="flex flex-row gap-1 items-center grow lg:grow-0 w-3/4 lg:w-auto">
-      <div className="pr-1">{goal.totalWordsWritten >= goal.targetWordCount ? <Flag /> : <OutlinedFlag />}</div>
+      <div className="pr-1">{goalHasBeenMet ? <Flag /> : <OutlinedFlag />}</div>
 
       <div className={`group px-5 py-1 flex flex-row items-center gap-2 grow lg:grow-0 text-lg bg-zinc-800 inset-shadow-black/50 inset-shadow-sm rounded-full font-sans ${titleClassNames[goal.color]}`}>
         {goal.name}
@@ -116,7 +119,7 @@ const GoalTracker = memo(({
     <div className="flex grow text-sm flex-row flex-wrap items-center justify-around gap-1">
       <div className='whitespace-nowrap px-2 py-1 bg-zinc-900/50 rounded-md flex flex-row gap-2 items-center inset-shadow-background/25 inset-shadow-sm'>
         <div>{reformatDate(goal.startDate, 'yyyy-MM-dd', 'MMM d, \'\'yy')}</div>
-        {(parsedEndDate == null ? (goal.totalWordsWritten >= goal.targetWordCount) : isPast(parsedEndDate)) ?
+        {goalIsPast ?
           <EventAvailable htmlColor={dialColors[goal.color]} /> :
           <CalendarToday htmlColor={dialColors[goal.color]} />}
         {goal.endDate != null && <div>{reformatDate(goal.endDate, 'yyyy-MM-dd', 'MMM d, \'\'yy')}</div>}
@@ -125,7 +128,7 @@ const GoalTracker = memo(({
       {([
         [WindPower, goal.fandom],
         [Favorite, goal.ship],
-        [TextSnippet, goal.fic]
+        [TextSnippet, goal.fic],
       ] as [SvgIconComponent, string][])
         .filter(([, text]) => text != null)
         .map(([Icon, text]) => <div key={text} className="bg-zinc-900/50 rounded-md py-1 px-2 flex flex-row items-center gap-2 inset-shadow-background/25 inset-shadow-sm">
@@ -136,7 +139,7 @@ const GoalTracker = memo(({
 
     <div className="whitespace-nowrap bg-white/50 rounded-full py-1 px-3 font-sans text-zinc-900">{goal.totalWordsWritten.toLocaleString()} / {goal.targetWordCount.toLocaleString()}</div>
 
-    {goal.totalWordsWritten < goal.targetWordCount && goal.ficId != null && (goal.endDate != null && !isPast(goal.endDate)) && <>
+    {!goalHasBeenMet && goal.ficId != null && !goalIsPast && <>
       <Button
         onClick={() => setEntryFormValues({ ficId: goal.ficId })}
         icon={EditCalendar}
