@@ -90,8 +90,10 @@ h6 {
   font-size: 0.8rem;
 }
 
-input, select {
+input:not(.h-auto), select:not(.h-auto) {
   height: 2.75rem;
+}
+input, select {
   box-sizing: border-box;
 }
 input, select, textarea {

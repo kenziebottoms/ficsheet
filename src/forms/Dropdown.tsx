@@ -6,18 +6,24 @@ import type { DropdownOption } from "./types";
 type Props<T extends string | number> = {
   name: string;
   label: string;
+  inlineLabel?: boolean;
   className?: string;
+  compact?: boolean;
   placeholder?: string;
   options: (T | DropdownOption<T>)[];
   defaultValue?: T | null;
+  onChange?: (newValue: T) => void;
 }
 const Dropdown = <T extends string | number>({
   name,
   label,
+  inlineLabel = false,
   className = '',
+  compact = false,
   placeholder,
   options: _options,
   defaultValue,
+  onChange,
 }: Props<T>) => {
   const [value, setValue] = useState<T | null>(defaultValue ?? null);
 
@@ -35,13 +41,18 @@ const Dropdown = <T extends string | number>({
   })
 
   return <div className={`flex flex-col ${className}`}>
-    <label>
-      <div>{label}</div>
+    <label className={inlineLabel ? "flex flex-row items-center gap-1" : ""}>
+      <div className="whitespace-nowrap">{label}</div>
       <select
         name={name}
         value={value ?? ''}
-        onChange={e => setValue(e.target.value as T)}
-        className='w-full rounded-md p-2 border-2 border-primary/50 focus-within:border-primary outline-0'
+        onChange={e => {
+          if (onChange) {
+            onChange(e.target.value as T)
+          }
+          setValue(e.target.value as T)
+        }}
+        className={`w-full rounded-md ${compact ? 'h-auto p-1.5' : 'p-2'} border-2 border-primary/50 focus-within:border-primary outline-0`}
       >
         <option value="">{placeholder}</option>
         {options.map((o, i) => <option key={i} value={o.value}>

@@ -1,6 +1,7 @@
 import { use, useEffect, useState } from 'react'
 import { EditCalendar, OutlinedFlag } from '@mui/icons-material'
 import { isPast, parse } from 'date-fns'
+import _ from 'lodash'
 
 import { DataCacheContext } from '@/contexts/DataCache/DataCacheContext'
 
@@ -10,12 +11,14 @@ import Toggle from '@/components/Toggle'
 
 import GoalForm from '@/forms/GoalForm'
 import EntryForm from '@/forms/EntryForm'
+import Dropdown from '@/forms/Dropdown'
 
 import type { Goal, WithId, WordCountEntry } from '@/types'
 
 import { sleep } from '@/utils'
 
 import GoalTracker from './GoalTracker'
+import { GoalSortOptions, type GoalSort } from './constants'
 
 const Goals = () => {
   const { goals, refreshData, year } = use(DataCacheContext)
@@ -25,6 +28,7 @@ const Goals = () => {
   const [showEntryForm, setShowEntryForm] = useState(false)
   const [hideCompleted, setHideCompleted] = useState(true)
   const [hidePast, setHidePast] = useState(year === new Date().getFullYear())
+  const [sortBy, setSortBy] = useState<GoalSort>('name')
 
   useEffect(() => {
     if (goalFormValues != null) {
@@ -37,13 +41,21 @@ const Goals = () => {
     }
   }, [entryFormValues])
 
-  const filteredGoals = (goals || [])
+  const filteredGoals = _.orderBy(goals || [], sortBy.replace("-", ""), sortBy.startsWith("-") ? "desc" : "asc")
     .filter(goal => !hideCompleted || goal.targetWordCount > goal.totalWordsWritten)
     .filter(goal => !hidePast || goal.endDate == null || !isPast(parse(goal.endDate, 'yyyy-MM-dd', new Date())))
 
   return <div className='space-y-2'>
-    <div className='bg-zinc-900 p-2 rounded-md flex flex-row justify-between gap-4'>
-      <div />
+    <div className='bg-zinc-900 p-2 rounded-md flex flex-row items-center flex-wrap justify-between gap-4'>
+      <Dropdown
+        inlineLabel
+        compact
+        options={GoalSortOptions}
+        defaultValue={GoalSortOptions[0].value}
+        name="sortBy"
+        label="Sort by"
+        onChange={setSortBy}
+      />
       <div className='flex flex-row gap-4'>
         <Toggle
           label="Hide completed"
@@ -61,7 +73,7 @@ const Goals = () => {
 
       <div className='flex flex-row gap-2'>
         <Button
-          style="outline"
+          style="secondary"
           icon={OutlinedFlag}
           onClick={() => setGoalFormValues({})}
           small
@@ -73,7 +85,6 @@ const Goals = () => {
           icon={EditCalendar}
           onClick={() => setEntryFormValues({})}
           small
-          className='px-4'
         >
           Log Word Count
         </Button>
