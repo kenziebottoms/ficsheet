@@ -4,7 +4,12 @@ import type { WithId, WordCountEntry } from "../../src/types";
 import type { WithUserId } from "../types.ts";
 import type { EntryQueryOptions } from "./types.ts";
 
-export const queryEntries = ({ id, userId }: EntryQueryOptions) => {
+export const queryEntries = ({
+  endDate,
+  id,
+  startDate,
+  userId,
+}: EntryQueryOptions): Promise<WithId<WordCountEntry>[]> => {
   return sql<WithId<WordCountEntry>[]>`
     SELECT
       entry.id, ${sql("date")}::text, "ficId", "wordCount" as count, entry."userId",
@@ -13,6 +18,8 @@ export const queryEntries = ({ id, userId }: EntryQueryOptions) => {
     LEFT JOIN fic as fic_table ON fic_table.id = "ficId" 
     WHERE
       ${id ? sql`entry.id = ${id} AND` : sql``}
+      ${startDate ? sql`entry.date::date >= ${startDate} AND` : sql``}
+      ${endDate ? sql`entry.date::date <= ${endDate} AND` : sql``}
       entry."userId" = ${userId} AND fic_table."userId" = ${userId}
   `;
 };

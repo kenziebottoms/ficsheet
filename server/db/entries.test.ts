@@ -117,6 +117,88 @@ suite("queryEntries", () => {
       },
     ]);
   });
+  test("with start date", async () => {
+    await insertEntry({
+      count: 126,
+      date: "2026-10-01",
+      ficId,
+      userId,
+    });
+    await insertEntry({
+      count: 150,
+      date: "2026-10-02",
+      ficId,
+      userId,
+    });
+    await insertEntry({
+      count: 162,
+      date: "2026-10-03",
+      ficId,
+      userId,
+    });
+    const entries = await queryEntries({ userId, startDate: "2026-10-02" });
+    expect(entries).toMatchObject([
+      {
+        count: 150,
+        date: "2026-10-02",
+        fandom: "fandom_name",
+        fic: "fic_name",
+        ficId,
+        ship: null,
+        userId,
+      },
+      {
+        count: 162,
+        date: "2026-10-03",
+        fandom: "fandom_name",
+        fic: "fic_name",
+        ficId,
+        ship: null,
+        userId,
+      },
+    ]);
+  });
+  test("with end date", async () => {
+    await insertEntry({
+      count: 126,
+      date: "2026-10-01",
+      ficId,
+      userId,
+    });
+    await insertEntry({
+      count: 150,
+      date: "2026-10-02",
+      ficId,
+      userId,
+    });
+    await insertEntry({
+      count: 162,
+      date: "2026-10-03",
+      ficId,
+      userId,
+    });
+    const entries = await queryEntries({ userId, endDate: "2026-10-02" });
+    expect(entries).toMatchObject([
+      {
+        count: 126,
+        date: "2026-10-01",
+        fandom: "fandom_name",
+        fic: "fic_name",
+        ficId,
+        ship: null,
+        userId,
+      },
+      {
+        count: 150,
+        date: "2026-10-02",
+        fandom: "fandom_name",
+        fic: "fic_name",
+        ficId,
+        ship: null,
+        userId,
+      },
+    ]);
+  });
 });
 
 suite("getAvailableYears", () => {
