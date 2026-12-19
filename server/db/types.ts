@@ -7,6 +7,10 @@ export type EntryQueryOptions = {
   userId: number;
 };
 
+export type FandomQueryOptions = {
+  userId: number;
+};
+
 export type FicQueryOptions = {
   userId: number;
 };
