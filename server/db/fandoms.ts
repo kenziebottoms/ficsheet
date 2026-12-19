@@ -7,8 +7,9 @@ export const queryFandoms = ({ userId }: FandomQueryOptions) => {
   return sql<WithId<Fandom>[]>`
     SELECT
       fic.fandom as name,
-      min(date)::text as firstWritten,
-      max(date)::text as lastWritten
+      min(date)::text as "firstWritten",
+      max(date)::text as "lastWritten",
+      ROUND((max(date) - min(date)) / 365.25, 2) AS "yearsWritten"
     FROM entry
     JOIN fic ON entry."ficId" = fic.id
     WHERE entry."userId" = ${userId} AND fic."userId" = ${userId}

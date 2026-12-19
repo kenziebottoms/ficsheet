@@ -50,7 +50,13 @@ suite("query fandoms", () => {
       userId,
     });
     await insertEntry({
-      date: "2026-01-01",
+      date: "2025-03-01",
+      count: 100,
+      ficId: fic.id,
+      userId,
+    });
+    await insertEntry({
+      date: "2026-07-01",
       count: 100,
       ficId: fic.id,
       userId,
@@ -59,8 +65,9 @@ suite("query fandoms", () => {
     expect(result).toEqual([
       {
         name: "fandom",
-        firstwritten: "2026-01-01",
-        lastwritten: "2026-01-01",
+        firstWritten: "2025-03-01",
+        lastWritten: "2026-07-01",
+        yearsWritten: "1.33",
       },
     ]);
   });
