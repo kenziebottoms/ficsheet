@@ -40,14 +40,13 @@ entriesRouter.post("/form", async (req, res) => {
     if (formData.ficId == null) {
       return res.status(400).send("Please supply a valid ficId.");
     }
-    const entry: WithUserId<WithId<WordCountEntry>> = {
+    const entry = await updateEntry({
       id: formData.id,
       count: formData.count,
       ficId: formData.ficId,
       date: formData.date,
       userId: user.id,
-    };
-    updateEntry(entry);
+    });
     return res.json(entry).status(200);
   }
 
