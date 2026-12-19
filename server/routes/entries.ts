@@ -2,10 +2,10 @@ import express, { type Request } from "express";
 
 import type { EntryFormValues } from "../../src/forms/types.ts";
 import type { User, WithId, WordCountEntry } from "../../src/types.ts";
+import type { WithUserId, ApiError, RequestWithId } from "../types.ts";
 
 import { insertEntry, queryEntries, updateEntry } from "../db/entries.ts";
 import { insertFic } from "../db/fics.ts";
-import { WithUserId, type ApiError, type RequestWithId } from "../types.ts";
 import { validateId } from "../utils.ts";
 
 /** Root URL: /api/entries/:id */
