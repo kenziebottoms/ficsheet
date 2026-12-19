@@ -87,4 +87,74 @@ suite("query fandoms", () => {
     const result = await queryFandoms({ userId: -1 });
     expect(result).toEqual([]);
   });
+  test("with start date", async () => {
+    const fic = await insertFic({
+      name: "fic",
+      fandom: "fandom",
+      ship: null,
+      userId,
+    });
+    await insertEntry({
+      date: "2026-03-01",
+      count: 100,
+      ficId: fic.id,
+      userId,
+    });
+    await insertEntry({
+      date: "2026-03-02",
+      count: 120,
+      ficId: fic.id,
+      userId,
+    });
+    await insertEntry({
+      date: "2026-03-03",
+      count: 130,
+      ficId: fic.id,
+      userId,
+    });
+    const result = await queryFandoms({ startDate: "2026-03-02", userId });
+    expect(result).toEqual([
+      {
+        name: "fandom",
+        firstWritten: "2026-03-02",
+        lastWritten: "2026-03-03",
+        yearsWritten: "0.00",
+      },
+    ]);
+  });
+  test("with end date", async () => {
+    const fic = await insertFic({
+      name: "fic",
+      fandom: "fandom",
+      ship: null,
+      userId,
+    });
+    await insertEntry({
+      date: "2026-03-01",
+      count: 100,
+      ficId: fic.id,
+      userId,
+    });
+    await insertEntry({
+      date: "2026-03-02",
+      count: 120,
+      ficId: fic.id,
+      userId,
+    });
+    await insertEntry({
+      date: "2026-03-03",
+      count: 130,
+      ficId: fic.id,
+      userId,
+    });
+    const result = await queryFandoms({ endDate: "2026-03-02", userId });
+    expect(result).toEqual([
+      {
+        name: "fandom",
+        firstWritten: "2026-03-01",
+        lastWritten: "2026-03-02",
+        yearsWritten: "0.00",
+      },
+    ]);
+  });
 });

@@ -8,6 +8,10 @@ export type EntryQueryOptions = {
 };
 
 export type FandomQueryOptions = {
+  /** Inclusive end date formatted 'YYYY-MM-DD' */
+  endDate?: string;
+  /** Inclusive start date formatted 'YYYY-MM-DD' */
+  startDate?: string;
   userId: number;
 };
 
