@@ -18,6 +18,10 @@ export type FicQueryOptions = {
   userId: number;
 } & StartAndEndDates;
 
+export type GoalQueryOptions = {
+  userId: number;
+};
+
 export type UserQueryOptions = {
   withPassword?: boolean;
   id?: number;

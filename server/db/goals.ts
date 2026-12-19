@@ -1,5 +1,6 @@
 import type { Goal, WithId } from "../../src/types";
 import type { WithUserId } from "../types";
+import type { GoalQueryOptions } from "./types.ts";
 
 import { sql } from "./sql.ts";
 
@@ -31,6 +32,18 @@ export const insertGoal = async (
       return reject(err);
     }
   });
+
+export const queryGoals = ({ userId }: GoalQueryOptions) => {
+  return sql<WithId<Goal>[]>`
+    SELECT
+      goal.id, goal."userId", goal.name, goal.color, "endDate"::text, "startDate"::text,
+      goal."ficId", goal.fandom, goal.ship, "targetWordCount"
+    FROM goal
+    LEFT JOIN fic ON goal."ficId" = fic.id
+    WHERE
+      goal."userId" = ${userId}
+  `;
+};
 
 export const updateGoal = (
   goal: WithId<WithUserId<Omit<Goal, "totalWordsWritten">>>,

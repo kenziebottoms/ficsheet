@@ -12,7 +12,7 @@ import {
 
 import type { Goal, WithId } from "../../src/types";
 
-import { insertGoal, updateGoal } from "./goals";
+import { insertGoal, queryGoals, updateGoal } from "./goals";
 import { insertUser } from "./users";
 import { insertFic } from "./fics";
 import { sql } from "./sql";
@@ -42,6 +42,51 @@ afterEach(async () => {
 });
 afterAll(async () => {
   await sql`DELETE FROM ficsheet_user`;
+});
+
+suite("queryGoals", () => {
+  test("with matching user ID", async () => {
+    await insertGoal({
+      targetWordCount: 150,
+      startDate: "2026-01-01",
+      endDate: "2026-01-31",
+      userId,
+      name: "name",
+      color: "pink",
+      ficId: null,
+      ship: null,
+      fandom: null,
+    });
+    const goals = await queryGoals({ userId });
+    expect(goals).toMatchObject([
+      {
+        targetWordCount: 150,
+        startDate: "2026-01-01",
+        endDate: "2026-01-31",
+        userId,
+        name: "name",
+        color: "pink",
+        ficId: null,
+        ship: null,
+        fandom: null,
+      },
+    ]);
+  });
+  test("with non-matching user ID", async () => {
+    await insertGoal({
+      targetWordCount: 150,
+      startDate: "2026-01-01",
+      endDate: "2026-01-31",
+      userId,
+      name: "name",
+      color: "pink",
+      ficId: null,
+      ship: null,
+      fandom: null,
+    });
+    const goals = await queryGoals({ userId: -1 });
+    expect(goals).toMatchObject([]);
+  });
 });
 
 suite("insertGoal", () => {
