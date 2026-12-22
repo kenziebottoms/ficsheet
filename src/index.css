@@ -132,3 +132,7 @@ th, td {
     transparent
   );
 }
+
+.hide-second-series li[data-series=auto-generated-id-1] {
+  display: none;
+}

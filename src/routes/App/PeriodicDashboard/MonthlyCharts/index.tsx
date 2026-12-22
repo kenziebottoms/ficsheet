@@ -9,10 +9,9 @@ import { getLongestStreak } from "@/utils";
 
 import DailyWordCountStats from "./DailyWordCountStats";
 import DayOfWeekRadar from "./DayOfWeekRadar";
-import FandomPie from './FandomPie';
+import FandomAndShipPie from './FandomAndShipPie';
 import MonthlyFandomBar from "./MonthlyFandomBar";
 import RunningTotalLine from "./RunningTotalLine";
-import ShipPie from "./ShipPie";
 import FandomTimelineBarChart from "./FandomTimelineBarChart";
 import FicTimelineBarChart from "./FicTimelineBarChart";
 
@@ -22,17 +21,17 @@ const MonthlyCharts = () => {
   const entriesByFic = _.groupBy(filteredEntries, 'fic')
   const ficTotals = _.map(entriesByFic, (entries, fic) => ({
     fic,
-    count: _.sumBy(entries, 'count')
+    count: _.sumBy(entries, 'count'),
   }))
   const entriesByFandom = _.groupBy(filteredEntries, 'fandom')
   const fandomTotals = _.map(entriesByFandom, (entries, fandom) => ({
     fandom,
-    count: _.sumBy(entries, 'count')
+    count: _.sumBy(entries, 'count'),
   }))
   const entriesByShip = _.omit(_.groupBy(filteredEntries, 'ship'), 'null')
   const shipTotals = _.map(entriesByShip, (entries, ship) => ({
     ship,
-    count: _.sumBy(entries, 'count')
+    count: _.sumBy(entries, 'count'),
   }))
 
   return <>
@@ -86,8 +85,7 @@ const MonthlyCharts = () => {
       <DailyWordCountStats className="grow" />
       {month == null && <MonthlyFandomBar className="grow" />}
       <DayOfWeekRadar className="grow" />
-      <FandomPie className="grow" />
-      <ShipPie className="grow" />
+      <FandomAndShipPie className="grow" />
     </div>
 
     {month == null && <>
