@@ -13,6 +13,7 @@ import {
 import type { WithId, WordCountEntry } from "../../src/types";
 
 import {
+  deleteEntry,
   getAvailableYears,
   insertEntry,
   queryEntries,
@@ -54,6 +55,92 @@ afterEach(async () => {
 });
 afterAll(async () => {
   await sql`DELETE FROM ficsheet_user`;
+});
+
+suite("deleteEntry", () => {
+  test("happy path", async () => {
+    const entry = await insertEntry({
+      date: "2025-03-03",
+      count: 622,
+      ficId,
+      userId,
+    });
+
+    const allEntries = await queryEntries({ userId });
+    expect(allEntries).toEqual([
+      {
+        id: entry.id,
+        date: "2025-03-03",
+        count: 622,
+        ficId,
+        fandom: "fandom_name",
+        fic: "fic_name",
+        ship: null,
+        userId,
+      },
+    ]);
+
+    const itemsDeleted = await deleteEntry({
+      id: entry.id,
+      userId,
+    });
+    expect(itemsDeleted).toEqual(1);
+
+    const allEntriesAgain = await queryEntries({ userId });
+    expect(allEntriesAgain).toEqual([]);
+  });
+  test("user ID mismatch", async () => {
+    const entry = await insertEntry({
+      date: "2025-03-09",
+      count: 602,
+      ficId,
+      userId,
+    });
+    const itemsDeleted = await deleteEntry({
+      id: entry.id,
+      userId: -1,
+    });
+    expect(itemsDeleted).toEqual(0);
+    const allEntries = await queryEntries({ userId });
+    expect(allEntries).toEqual([
+      {
+        id: entry.id,
+        date: "2025-03-09",
+        count: 602,
+        ficId,
+        fandom: "fandom_name",
+        fic: "fic_name",
+        ship: null,
+        userId,
+      },
+    ]);
+  });
+  test("ID mismatch", async () => {
+    const entry = await insertEntry({
+      date: "2025-01-15",
+      count: 72,
+      ficId,
+      userId,
+    });
+    const itemsDeleted = await deleteEntry({
+      id: -1,
+      userId,
+    });
+    expect(itemsDeleted).toEqual(0);
+    const allEntries = await queryEntries({ userId });
+    expect(allEntries).toEqual([
+      {
+        id: entry.id,
+        date: "2025-01-15",
+        count: 72,
+        ficId,
+        fandom: "fandom_name",
+        fic: "fic_name",
+        ship: null,
+        userId,
+      },
+    ]);
+  });
 });
 
 suite("queryEntries", () => {

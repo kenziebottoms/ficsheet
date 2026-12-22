@@ -4,6 +4,26 @@ import type { WithId, WordCountEntry } from "../../src/types";
 import type { WithUserId } from "../types.ts";
 import type { EntryQueryOptions } from "./types.ts";
 
+/**
+ * Delete the entry with the matching ID and user ID.
+ * @param options.id number
+ * @param options.userId number
+ * @returns The number of items deleted
+ */
+export const deleteEntry = async ({
+  id,
+  userId,
+}: {
+  id: number;
+  userId: number;
+}): Promise<number> => {
+  const response = await sql<WithId<WordCountEntry>[]>`
+    DELETE FROM entry
+    WHERE entry.id = ${id} AND entry."userId" = ${userId}
+  `;
+  return response.count;
+};
+
 export const queryEntries = ({
   endDate,
   id,
