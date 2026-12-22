@@ -8,6 +8,8 @@ export const queryEntries = ({
   endDate,
   id,
   startDate,
+  orderBy,
+  sortDirection,
   userId,
 }: EntryQueryOptions): Promise<WithId<WordCountEntry>[]> => {
   return sql<WithId<WordCountEntry>[]>`
@@ -21,6 +23,7 @@ export const queryEntries = ({
       ${startDate ? sql`entry.date::date >= ${startDate} AND` : sql``}
       ${endDate ? sql`entry.date::date <= ${endDate} AND` : sql``}
       entry."userId" = ${userId} AND fic_table."userId" = ${userId}
+    ${orderBy ? sql`ORDER BY ${sql(orderBy)} ${sortDirection === "DESC" ? sql`DESC` : sql`ASC`}` : sql``}
   `;
 };
 export const getAvailableYears = async (userId: number) => {

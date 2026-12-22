@@ -7,6 +7,8 @@ type StartAndEndDates = {
 
 export type EntryQueryOptions = {
   id?: number;
+  orderBy?: string;
+  sortDirection?: "ASC" | "DESC";
   userId: number;
 } & StartAndEndDates;
 

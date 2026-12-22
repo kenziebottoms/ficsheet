@@ -199,6 +199,102 @@ suite("queryEntries", () => {
       },
     ]);
   });
+  suite("ordering", () => {
+    beforeEach(async () => {
+      await insertEntry({
+        date: "2026-01-01",
+        userId,
+        ficId,
+        count: 100,
+      });
+      await insertEntry({
+        date: "2026-03-01",
+        userId,
+        ficId,
+        count: 11,
+      });
+      await insertEntry({
+        date: "2026-02-06",
+        userId,
+        ficId,
+        count: 631,
+      });
+    });
+    test("date ascending", async () => {
+      const entries = await queryEntries({
+        userId,
+        orderBy: "entry.date",
+        sortDirection: "ASC",
+      });
+      const expected = [
+        {
+          count: 100,
+          date: "2026-01-01",
+          fandom: "fandom_name",
+          fic: "fic_name",
+          ship: null,
+          userId,
+          ficId,
+        },
+        {
+          count: 631,
+          date: "2026-02-06",
+          fandom: "fandom_name",
+          fic: "fic_name",
+          ship: null,
+          userId,
+          ficId,
+        },
+        {
+          count: 11,
+          date: "2026-03-01",
+          fandom: "fandom_name",
+          fic: "fic_name",
+          ship: null,
+          userId,
+          ficId,
+        },
+      ];
+      expect(entries).toMatchObject(expected);
+    });
+    test("id descending", async () => {
+      const entries = await queryEntries({
+        userId,
+        orderBy: "entry.id",
+        sortDirection: "DESC",
+      });
+      const expected = [
+        {
+          count: 631,
+          date: "2026-02-06",
+          fandom: "fandom_name",
+          fic: "fic_name",
+          ship: null,
+          userId,
+          ficId,
+        },
+        {
+          count: 11,
+          date: "2026-03-01",
+          fandom: "fandom_name",
+          fic: "fic_name",
+          ship: null,
+          userId,
+          ficId,
+        },
+        {
+          count: 100,
+          date: "2026-01-01",
+          fandom: "fandom_name",
+          fic: "fic_name",
+          ship: null,
+          userId,
+          ficId,
+        },
+      ];
+      expect(entries).toMatchObject(expected);
+    });
+  });
 });
 
 suite("getAvailableYears", () => {
