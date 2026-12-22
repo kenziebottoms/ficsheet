@@ -1,12 +1,7 @@
 import express, { type Request } from "express";
 import _ from "lodash";
 
-import type {
-  WithId,
-  WordCountEntry,
-  RunningTotal,
-  User,
-} from "../../src/types.ts";
+import type { WithId, RunningTotal, User } from "../../src/types.ts";
 
 import {
   deleteEntriesByYear,
@@ -15,11 +10,10 @@ import {
   getFicsByYear,
   getGoalsByYear,
   getYearlyWhereClause,
-  importFicForEntry,
   select,
   validateYear,
 } from "../db/queries.ts";
-import { type ApiError, type YearRequest } from "../types.ts";
+import { type YearRequest } from "../types.ts";
 
 const yearRouter = express.Router({
   // pass nested route params to children
@@ -75,31 +69,6 @@ yearRouter.get("/goals", (req: YearRequest, res) => {
   console.log(`fetching goals (${req.params.year})`);
   const data = getGoalsByYear(req.params.year, undefined, user.id);
   return res.json(data).status(200);
-});
-
-/**
- * POST /api/year/:year/entries/importFics
- */
-yearRouter.post("/entries/importFics", (req: YearRequest, res) => {
-  const user = req.user as WithId<User>;
-  console.log(`importing fics (${req.params.year})`);
-  const entries = getEntriesByYear(req.params.year, undefined, user.id);
-  const results = entries.map(importFicForEntry);
-  // LTTB: pattern matching
-  const errors = results.filter(
-    (result) =>
-      _.get(result, "status") != null && _.get(result, "status") !== 304,
-  ) as ApiError[];
-  const newEntries = results.filter(
-    (result) => _.get(result, "id") != null,
-  ) as WithId<WordCountEntry>[];
-
-  return res
-    .json({
-      errors,
-      newEntries,
-    })
-    .sendStatus(errors.length > 0 ? 300 : 201);
 });
 
 /**

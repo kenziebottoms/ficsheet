@@ -9,7 +9,6 @@ import {
   getEntry,
   insertEntry,
   insertFic,
-  importFicForEntry,
   updateEntry,
 } from "../db/queries.ts";
 import { seedTables } from "../db/setup.ts";
@@ -200,31 +199,6 @@ entriesRouter.put("/:id", (req: RequestWithId, res) => {
 
   updateEntry(entry as WithId<WordCountEntry>, user.id);
   return res.json(entry).status(204);
-});
-
-/**
- * POST /api/entries/:id/importFic
- */
-entriesRouter.post("/:id/importFic", (req: RequestWithId, res) => {
-  const id = validateId(req.params.id);
-  const user = req.user as WithId<User>;
-  if (!id) return res.status(400);
-
-  const entry = getEntry(id, user.id);
-  console.log("importing fic for fic #", id);
-
-  if (entry == null) return res.status(404);
-
-  const response = importFicForEntry(entry, user.id);
-
-  if ("status" in response) {
-    const error: ApiError = response as ApiError;
-    return error.message
-      ? res.status(error.status).send(error.message)
-      : res.sendStatus(error.status);
-  } else {
-    return res.json(response as WithId<WordCountEntry>).status(204);
-  }
 });
 
 export default entriesRouter;

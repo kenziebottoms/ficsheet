@@ -1,12 +1,7 @@
-import { use } from 'react';
-import { Edit, Refresh } from '@mui/icons-material';
-
-import { importFic } from '@/api';
+import { Edit } from '@mui/icons-material';
 
 import Button from '@/components/Button';
 import Pill from '@/components/Pill';
-
-import { DataCacheContext } from '@/contexts/DataCache/DataCacheContext';
 
 import type { WithId, WordCountEntry } from '@/types';
 
@@ -17,18 +12,10 @@ const EntryButton = ({
   entry: WithId<WordCountEntry>;
   onClick: (entry: WithId<WordCountEntry>) => void;
 }) => {
-  const { refreshData, year } = use(DataCacheContext)
-
   return <div className="flex flex-row items-stretch">
     <Pill style="primary" className="rounded-r-none">
       {entry.fic}
     </Pill>
-    {entry.ficId == null && <Button
-      icon={Refresh}
-      style="cautionary_outline"
-      className='rounded-none'
-      onClick={() => importFic(entry.id).then(() => refreshData(year))}
-    />}
     <Button
       style="outline"
       small
