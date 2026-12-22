@@ -9,7 +9,12 @@ import type {
 } from "../../src/types.ts";
 import type { ApiError, RequestWithId } from "../types.ts";
 
-import { insertEntry, queryEntries, updateEntry } from "../db/entries.ts";
+import {
+  deleteEntry,
+  insertEntry,
+  queryEntries,
+  updateEntry,
+} from "../db/entries.ts";
 import { insertFic } from "../db/fics.ts";
 import { validateId } from "../utils.ts";
 
@@ -157,11 +162,16 @@ entriesRouter.get("/:id", (req: RequestWithId, res) => {
 /**
  * DELETE /api/entries/:id
  */
-entriesRouter.delete("/:id", (req: RequestWithId, res) => {
+entriesRouter.delete("/:id", async (req: RequestWithId, res) => {
   const user = req.user as WithId<User>;
   console.log("deleting word counts entry: ", req.params.id);
-  deleteEntry(req.params.id, user.id);
-  return res.json(req.params.id).status(204);
+  const itemsDeleted = await deleteEntry({
+    id: validateId(req.params.id) as number,
+    userId: user.id,
+  });
+  return res
+    .json(validateId(req.params.id))
+    .status(itemsDeleted === 1 ? 204 : 404);
 });
 /**
  * PUT /api/entries/:id
