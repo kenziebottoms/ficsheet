@@ -1,4 +1,4 @@
-import { SortDirection } from "../../src/types";
+import type { SortDirection } from "../../src/types";
 
 type StartAndEndDates = {
   /** Inclusive end date formatted 'YYYY-MM-DD' */
