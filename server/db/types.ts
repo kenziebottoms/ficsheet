@@ -1,3 +1,5 @@
+import { SortDirection } from "../../src/types";
+
 type StartAndEndDates = {
   /** Inclusive end date formatted 'YYYY-MM-DD' */
   endDate?: string;
@@ -8,7 +10,7 @@ type StartAndEndDates = {
 export type EntryQueryOptions = {
   id?: number;
   orderBy?: string;
-  sortDirection?: "ASC" | "DESC";
+  sortDirection?: SortDirection;
   userId: number;
 } & StartAndEndDates;
 
