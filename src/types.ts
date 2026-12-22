@@ -101,6 +101,8 @@ export type ShipSummary = {
   shippiness: number;
 };
 
+export type SortDirection = "ASC" | "DESC";
+
 export type TimelineData = {
   label: string;
   range: [number, number][];
