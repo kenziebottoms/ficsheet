@@ -1,8 +1,13 @@
 import express, { type Request } from "express";
 
 import type { EntryFormValues } from "../../src/forms/types.ts";
-import type { User, WithId, WordCountEntry } from "../../src/types.ts";
-import type { WithUserId, ApiError, RequestWithId } from "../types.ts";
+import type {
+  SortDirection,
+  User,
+  WithId,
+  WordCountEntry,
+} from "../../src/types.ts";
+import type { ApiError, RequestWithId } from "../types.ts";
 
 import { insertEntry, queryEntries, updateEntry } from "../db/entries.ts";
 import { insertFic } from "../db/fics.ts";
@@ -113,7 +118,12 @@ entriesRouter.get("/", (req, res) => {
         "Please supply a valid order property (word_count.id|date|fic|fandom|ship|ficId|count).",
       );
   }
-  const data = queryEntries({ orderBy: `${orderBy} ${dir}`, userId: user.id });
+
+  const data = queryEntries({
+    orderBy,
+    sortDirection: (dir as SortDirection) || "ASC",
+    userId: user.id,
+  });
   return res.json(data).status(200);
 });
 
