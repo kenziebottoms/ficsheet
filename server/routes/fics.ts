@@ -9,7 +9,7 @@ import { validateId } from "../utils.ts";
 /** Root URL: /api/fics */
 const ficsRouter = express.Router();
 
-ficsRouter.get("/", (req, res) => {
+ficsRouter.get("/", async (req, res) => {
   const user = req.user as WithId<User>;
   console.log("Getting fics (all time)");
   const { orderBy = "fic.id", dir = "ASC" } = req.query as Record<
@@ -26,7 +26,7 @@ ficsRouter.get("/", (req, res) => {
       .status(400)
       .send("Please supply a valid order property (fic.id|fandom|ship|name).");
   }
-  const data = queryFics({
+  const data = await queryFics({
     userId: user.id,
     orderBy,
     sortDirection: (dir as SortDirection) || "ASC",
@@ -38,17 +38,19 @@ ficsRouter.get("/", (req, res) => {
  * POST /api/fics
  * BODY: Fic[]
  */
-ficsRouter.post("/", (req, res) => {
+ficsRouter.post("/", async (req, res) => {
   const user = req.user as WithId<User>;
   const fics = req.body as Fic[];
   console.log("posting fics: ", fics);
-  fics.map((fic) =>
-    insertFic({
-      ...fic,
-      userId: user.id,
-    }),
+  const results = await Promise.all(
+    fics.map((fic) =>
+      insertFic({
+        ...fic,
+        userId: user.id,
+      }),
+    ),
   );
-  return res.json(fics).status(200);
+  return res.json(results).status(201);
 });
 
 /**
