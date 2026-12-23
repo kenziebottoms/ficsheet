@@ -2,7 +2,7 @@ import express, { type Request } from "express";
 
 import type { WithId, Fic, User } from "../../src/types.ts";
 
-import { insertFic, queryFics } from "../db/fics.ts";
+import { deleteFic, insertFic, queryFics } from "../db/fics.ts";
 import { type RequestWithId } from "../types.ts";
 import { validateId } from "../utils.ts";
 
@@ -61,11 +61,14 @@ ficsRouter.use("/:id", (req: Request<{ id?: string }>, res, next) => {
 /**
  * DELETE /api/fics/:id
  */
-ficsRouter.delete("/:id", (req: RequestWithId, res) => {
+ficsRouter.delete("/:id", async (req: RequestWithId, res) => {
   const user = req.user as WithId<User>;
   console.log("deleting fic: ", req.params.id);
-  deleteFic(req.params.id, user.id);
-  return res.json(req.params.id).status(204);
+  const itemsDeleted = await deleteFic({
+    id: validateId(req.params.id) as number,
+    userId: user.id,
+  });
+  return res.json(itemsDeleted).status(itemsDeleted === 1 ? 204 : 404);
 });
 
 /**
