@@ -11,7 +11,7 @@ import {
 
 import { insertUser } from "./users";
 import { sql } from "./sql";
-import { insertFic, queryFics } from "./fics";
+import { deleteFic, insertFic, queryFics } from "./fics";
 
 vi.mock("./config", () => {
   const [postgresRoot] = inject("templateUrl").split("/ficsheet_template");
@@ -73,6 +73,83 @@ suite("queryFics", () => {
     });
     const fics = await queryFics({ userId: userId + 1 });
     await expect(fics).toMatchObject([]);
+  });
+});
+
+suite("deleteFic", () => {
+  test("happy path", async () => {
+    const entry = await insertFic({
+      name: "fic",
+      fandom: "fandom",
+      ship: "ship",
+      userId,
+    });
+
+    const allFics = await queryFics({ userId });
+    expect(allFics).toEqual([
+      {
+        id: entry.id,
+        name: "fic",
+        userId,
+        fandom: "fandom",
+        ship: "ship",
+      },
+    ]);
+
+    const itemsDeleted = await deleteFic({
+      id: entry.id,
+      userId,
+    });
+    expect(itemsDeleted).toEqual(1);
+
+    const allFicsAgain = await queryFics({ userId });
+    expect(allFicsAgain).toEqual([]);
+  });
+  test("user ID mismatch", async () => {
+    const fic = await insertFic({
+      fandom: "fandom",
+      ship: null,
+      name: "name",
+      userId,
+    });
+    const itemsDeleted = await deleteFic({
+      id: fic.id,
+      userId: -1,
+    });
+    expect(itemsDeleted).toEqual(0);
+    const allEntries = await queryFics({ userId });
+    expect(allEntries).toEqual([
+      {
+        id: fic.id,
+        fandom: "fandom",
+        name: "name",
+        ship: null,
+        userId,
+      },
+    ]);
+  });
+  test("ID mismatch", async () => {
+    const fic = await insertFic({
+      name: "fic",
+      ship: "ship",
+      fandom: "fandom",
+      userId,
+    });
+    const itemsDeleted = await deleteFic({
+      id: -1,
+      userId,
+    });
+    expect(itemsDeleted).toEqual(0);
+    const allFics = await queryFics({ userId });
+    expect(allFics).toEqual([
+      {
+        id: fic.id,
+        fandom: "fandom",
+        name: "fic",
+        ship: "ship",
+        userId,
+      },
+    ]);
   });
 });
 

@@ -12,6 +12,19 @@ export const queryFics = ({ userId }: FicQueryOptions) => {
   `;
 };
 
+/**
+ * @param options.id number
+ * @param options.userId number
+ * @returns The number of items deleted
+ */
+export const deleteFic = async ({ id, userId }: WithId<WithUserId<{}>>) => {
+  const { count } = await sql`
+    DELETE FROM fic
+    WHERE id = ${id} AND "userId" = ${userId}
+  `;
+  return count;
+};
+
 export const insertFic = async (fic: WithUserId<Fic>): Promise<WithId<Fic>> =>
   new Promise(async (resolve, reject) => {
     try {
