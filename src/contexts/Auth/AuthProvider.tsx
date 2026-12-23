@@ -1,4 +1,4 @@
-import { useEffect, useState, type PropsWithChildren } from "react";
+import { useEffect, useState, useTransition, type PropsWithChildren } from "react";
 
 import { whoAmI } from "@/api";
 
@@ -10,6 +10,8 @@ import WelcomeModal from "./WelcomeModal";
 
 export const AuthProvider = ({ children }: PropsWithChildren) => {
   const [user, setUser] = useState<WithId<User> | null>(null)
+  const [userIsLoading, startTransition] = useTransition()
+
   const [availableYears, setAvailableYears] = useState<number[]>([])
   const [showWelcomeModal, setShowWelcomeModal] = useState(true)
   const [activeFormType, setActiveFormType] = useState<AuthFormVariant | null>(null);
@@ -20,10 +22,10 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
   }
 
   useEffect(() => {
-    whoAmI().then((response) => {
+    startTransition(async () => whoAmI().then((response) => {
       setUser(response.user)
       setAvailableYears(response.availableYears)
-    })
+    }))
   }, [])
 
   return (
@@ -34,12 +36,12 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
       user,
       setUser,
     }}>
-      {user == null && <WelcomeModal
+      {(user == null && !userIsLoading) && <WelcomeModal
         open={showWelcomeModal}
         setOpen={setShowWelcomeModal}
         activeFormType={activeFormType}
       />}
-      <div className={(user == null && showWelcomeModal) ? "blur-md" : ""}>
+      <div className={(user == null && !userIsLoading && showWelcomeModal) ? "blur-md" : ""}>
         {children}
       </div>
     </AuthContext.Provider>
