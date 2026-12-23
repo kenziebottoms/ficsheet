@@ -45,13 +45,13 @@ const FandomAndShipPie = ({
       series={[
         {
           innerRadius: '0%',
-          outerRadius: '60%',
+          outerRadius: '65%',
           data: fandomData,
           arcLabel: 'label',
           arcLabelMinAngle: 35,
         },
         {
-          innerRadius: '70%',
+          innerRadius: '75%',
           outerRadius: '100%',
           data: shipData,
           arcLabel: 'label',
@@ -62,6 +62,9 @@ const FandomAndShipPie = ({
         legend: {
           className: 'hide-second-series',
         },
+      }}
+      sx={{
+        fontSize: '10pt',
       }}
       width={500}
       height={500}
