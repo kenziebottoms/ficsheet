@@ -19,6 +19,8 @@ export type FandomQueryOptions = {
 } & StartAndEndDates;
 
 export type FicQueryOptions = {
+  orderBy?: string;
+  sortDirection?: SortDirection;
   userId: number;
 } & StartAndEndDates;
 

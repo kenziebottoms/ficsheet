@@ -4,11 +4,16 @@ import type { Fic, WithId } from "../../src/types";
 import type { WithUserId } from "../types.ts";
 import type { FicQueryOptions } from "./types.ts";
 
-export const queryFics = ({ userId }: FicQueryOptions) => {
+export const queryFics = ({
+  orderBy,
+  sortDirection,
+  userId,
+}: FicQueryOptions) => {
   return sql<WithId<Fic>[]>`
     SELECT ${sql(["id", "userId", "fandom", "name", "ship"])}
     FROM fic
     where "userId" = ${userId}
+    ${orderBy ? sql`ORDER BY ${sql(orderBy)} ${sortDirection === "DESC" ? sql`DESC` : sql`ASC`}` : sql``}
   `;
 };
 

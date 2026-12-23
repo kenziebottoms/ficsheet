@@ -7,6 +7,7 @@ import {
   afterAll,
   inject,
   vi,
+  beforeEach,
 } from "vitest";
 
 import { insertUser } from "./users";
@@ -73,6 +74,52 @@ suite("queryFics", () => {
     });
     const fics = await queryFics({ userId: userId + 1 });
     await expect(fics).toMatchObject([]);
+  });
+  suite("ordering", () => {
+    beforeEach(async () => {
+      await insertFic({
+        name: "alpha",
+        fandom: "fandom 1",
+        ship: "ship 1",
+        userId,
+      });
+      await insertFic({
+        name: "charlie",
+        fandom: "fandom 2",
+        ship: "ship 1",
+        userId,
+      });
+      await insertFic({
+        name: "bravo",
+        fandom: "fandom 2",
+        ship: "ship 1",
+        userId,
+      });
+    });
+    test("name asc", async () => {
+      const fics = await queryFics({
+        userId,
+        orderBy: "name",
+        sortDirection: "ASC",
+      });
+      expect(fics).toMatchObject([
+        { name: "alpha" },
+        { name: "bravo" },
+        { name: "charlie" },
+      ]);
+    });
+    test("id desc", async () => {
+      const fics = await queryFics({
+        userId,
+        orderBy: "id",
+        sortDirection: "DESC",
+      });
+      expect(fics).toMatchObject([
+        { name: "bravo" },
+        { name: "charlie" },
+        { name: "alpha" },
+      ]);
+    });
   });
 });
 
