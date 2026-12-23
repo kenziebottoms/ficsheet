@@ -1,6 +1,6 @@
 import express, { type Request } from "express";
 
-import type { WithId, Fic, User } from "../../src/types.ts";
+import type { WithId, Fic, User, SortDirection } from "../../src/types.ts";
 
 import { deleteFic, insertFic, queryFics } from "../db/fics.ts";
 import { type RequestWithId } from "../types.ts";
@@ -26,7 +26,11 @@ ficsRouter.get("/", (req, res) => {
       .status(400)
       .send("Please supply a valid order property (fic.id|fandom|ship|name).");
   }
-  const data = queryFics({ userId: user.id, orderBy: `${orderBy} ${dir}` });
+  const data = queryFics({
+    userId: user.id,
+    orderBy,
+    sortDirection: (dir as SortDirection) || "ASC",
+  });
   return res.json(data).status(200);
 });
 
