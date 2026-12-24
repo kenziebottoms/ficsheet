@@ -5,16 +5,17 @@ import type { WithId, RunningTotal, User } from "../../src/types.ts";
 
 import {
   deleteEntriesByYear,
-  getEntriesByYear,
-  getFandomsByYear,
-  getFicsByYear,
-  getGoalsByYear,
   getYearlyWhereClause,
   select,
 } from "../db/queries.ts";
 
 import { type YearRequest } from "../types.ts";
 import { validateYear } from "../utils.ts";
+import { queryEntries } from "../db/entries.ts";
+import { queryGoals } from "../db/goals.ts";
+import { validateId } from "./entries.ts";
+import { queryFics } from "../db/fics.ts";
+import { queryFandoms } from "../db/fandoms.ts";
 
 const yearRouter = express.Router({
   // pass nested route params to children
@@ -55,20 +56,28 @@ yearRouter.get("/dailyTotals", (req: YearRequest, res) => {
 /**
  * GET /api/year/:year/entries
  */
-yearRouter.get("/entries", (req: YearRequest, res) => {
+yearRouter.get("/entries", async (req: YearRequest, res) => {
   const user = req.user as WithId<User>;
   console.log(`fetching word counts (${req.params.year})`);
-  const data = getEntriesByYear(req.params.year, undefined, user.id);
+  const data = await queryEntries({
+    startDate: `${validateId(req.params.year) as number}-01-01`,
+    endDate: `${validateId(req.params.year) as number}-12-31`,
+    userId: user.id,
+  });
   return res.json(data).status(200);
 });
 
 /**
  * GET /api/year/:year/goals
  */
-yearRouter.get("/goals", (req: YearRequest, res) => {
+yearRouter.get("/goals", async (req: YearRequest, res) => {
   const user = req.user as WithId<User>;
   console.log(`fetching goals (${req.params.year})`);
-  const data = getGoalsByYear(req.params.year, undefined, user.id);
+  const data = await queryGoals({
+    startDate: `${validateId(req.params.year) as number}-01-01`,
+    endDate: `${validateId(req.params.year) as number}-12-31`,
+    userId: user.id,
+  });
   return res.json(data).status(200);
 });
 
@@ -85,32 +94,45 @@ yearRouter.delete("/entries", (req: YearRequest, res) => {
 /**
  * GET /api/year/:year/export
  */
-yearRouter.get("/export", (req: YearRequest, res) => {
+yearRouter.get("/export", async (req: YearRequest, res) => {
   const user = req.user as WithId<User>;
   console.log(`fetching fics (${req.params.year})`);
-  const entries = getEntriesByYear(req.params.year, undefined, user.id);
-  const fics = getFicsByYear(req.params.year, user.id);
-  const goals = getGoalsByYear(req.params.year, undefined, user.id);
+  const queryOptions = {
+    startDate: `${validateId(req.params.year) as number}-01-01`,
+    endDate: `${validateId(req.params.year) as number}-12-31`,
+    userId: user.id,
+  };
+  const entries = await queryEntries(queryOptions);
+  const fics = await queryFics(queryOptions);
+  const goals = await queryGoals(queryOptions);
   return res.json({ entries, fics, goals }).status(200);
 });
 
 /**
  * GET /api/year/:year/fandoms
  */
-yearRouter.get("/fandoms", (req: YearRequest, res) => {
+yearRouter.get("/fandoms", async (req: YearRequest, res) => {
   const user = req.user as WithId<User>;
   console.log(`fetching fandoms (${req.params.year}`);
-  const data = getFandomsByYear(req.params.year, user.id);
+  const data = await queryFandoms({
+    startDate: `${validateId(req.params.year) as number}-01-01`,
+    endDate: `${validateId(req.params.year) as number}-12-31`,
+    userId: user.id,
+  });
   return res.json(data).status(200);
 });
 
 /**
  * GET /api/year/:year/fics
  */
-yearRouter.get("/fics", (req: YearRequest, res) => {
+yearRouter.get("/fics", async (req: YearRequest, res) => {
   const user = req.user as WithId<User>;
   console.log(`fetching fics (${req.params.year})`);
-  const data = getFicsByYear(req.params.year, user.id);
+  const data = await queryFics({
+    startDate: `${validateId(req.params.year) as number}-01-01`,
+    endDate: `${validateId(req.params.year) as number}-12-31`,
+    userId: user.id,
+  });
   return res.json(data).status(200);
 });
 
