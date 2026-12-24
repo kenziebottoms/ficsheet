@@ -12,7 +12,7 @@ import {
 
 import type { Goal, WithId } from "../../src/types";
 
-import { insertGoal, queryGoals, updateGoal } from "./goals";
+import { deleteGoal, insertGoal, queryGoals, updateGoal } from "./goals";
 import { insertUser } from "./users";
 import { insertFic } from "./fics";
 import { sql } from "./sql";
@@ -42,6 +42,125 @@ afterEach(async () => {
 });
 afterAll(async () => {
   await sql`DELETE FROM ficsheet_user`;
+});
+
+suite("deleteFic", () => {
+  test("happy path", async () => {
+    const entry = await insertGoal({
+      name: "goal",
+      fandom: "fandom",
+      targetWordCount: 100,
+      color: "emerald",
+      userId,
+      startDate: "2026-02-06",
+    });
+    expect(entry).toEqual({
+      id: entry.id,
+      ficId: null,
+      color: "emerald",
+      endDate: null,
+      fandom: "fandom",
+      name: "goal",
+      ship: null,
+      startDate: "2026-02-06",
+      targetWordCount: 100,
+    });
+
+    const itemsDeleted = await deleteGoal({
+      id: entry.id,
+      userId,
+    });
+    expect(itemsDeleted).toEqual(1);
+
+    const allGoals = await queryGoals({ userId });
+    expect(allGoals).toEqual([]);
+  });
+  test("mitmatched user ID", async () => {
+    const entry = await insertGoal({
+      name: "goal",
+      fandom: "fandom",
+      targetWordCount: 100,
+      color: "emerald",
+      userId,
+      startDate: "2026-02-06",
+    });
+    expect(entry).toEqual({
+      id: entry.id,
+      ficId: null,
+      color: "emerald",
+      endDate: null,
+      fandom: "fandom",
+      name: "goal",
+      ship: null,
+      startDate: "2026-02-06",
+      targetWordCount: 100,
+    });
+
+    const itemsDeleted = await deleteGoal({
+      id: entry.id,
+      userId: -1,
+    });
+    expect(itemsDeleted).toEqual(0);
+
+    const allGoals = await queryGoals({ userId });
+    expect(allGoals).toEqual([
+      {
+        id: entry.id,
+        userId,
+        ficId: null,
+        color: "emerald",
+        endDate: null,
+        fandom: "fandom",
+        name: "goal",
+        ship: null,
+        startDate: "2026-02-06",
+        targetWordCount: 100,
+      },
+    ]);
+  });
+  test("mitmatched ID", async () => {
+    const entry = await insertGoal({
+      name: "goal",
+      fandom: "fandom",
+      targetWordCount: 100,
+      color: "emerald",
+      userId,
+      startDate: "2026-02-06",
+    });
+    expect(entry).toEqual({
+      id: entry.id,
+      ficId: null,
+      color: "emerald",
+      endDate: null,
+      fandom: "fandom",
+      name: "goal",
+      ship: null,
+      startDate: "2026-02-06",
+      targetWordCount: 100,
+    });
+
+    const itemsDeleted = await deleteGoal({
+      id: -1,
+      userId,
+    });
+    expect(itemsDeleted).toEqual(0);
+
+    const allGoals = await queryGoals({ userId });
+    expect(allGoals).toEqual([
+      {
+        id: entry.id,
+        userId,
+        ficId: null,
+        color: "emerald",
+        endDate: null,
+        fandom: "fandom",
+        name: "goal",
+        ship: null,
+        startDate: "2026-02-06",
+        targetWordCount: 100,
+      },
+    ]);
+  });
 });
 
 suite("queryGoals", () => {

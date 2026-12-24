@@ -4,6 +4,19 @@ import type { GoalQueryOptions } from "./types.ts";
 
 import { sql } from "./sql.ts";
 
+/**
+ * @param options.id number
+ * @param options.userId number
+ * @returns The number of items deleted
+ */
+export const deleteGoal = async ({ id, userId }: WithId<WithUserId<{}>>) => {
+  const { count } = await sql`
+    DELETE FROM goal
+    WHERE id = ${id} AND "userId" = ${userId}
+  `;
+  return count;
+};
+
 export const insertGoal = async (
   _goal: Omit<WithUserId<Goal>, "totalWordsWritten">,
 ): Promise<Omit<WithId<Goal>, "totalWordsWritten">> =>
