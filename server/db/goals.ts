@@ -46,7 +46,11 @@ export const insertGoal = async (
     }
   });
 
-export const queryGoals = ({ startDate, userId }: GoalQueryOptions) => {
+export const queryGoals = ({
+  endDate,
+  startDate,
+  userId,
+}: GoalQueryOptions) => {
   return sql<WithId<Goal>[]>`
     SELECT
       goal.id, goal."userId", goal.name, goal.color, "endDate"::text, "startDate"::text,
@@ -55,6 +59,7 @@ export const queryGoals = ({ startDate, userId }: GoalQueryOptions) => {
     LEFT JOIN fic ON goal."ficId" = fic.id
     WHERE
       ${startDate ? sql`(goal."startDate"::date >= ${startDate} OR goal."endDate"::date >= ${startDate}) AND` : sql``}
+      ${endDate ? sql`(goal."endDate"::date <= ${endDate} OR goal."endDate"::date <= ${endDate}) AND` : sql``}
       goal."userId" = ${userId}
   `;
 };
