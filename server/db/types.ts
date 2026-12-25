@@ -22,11 +22,11 @@ export type FicQueryOptions = {
   orderBy?: string;
   sortDirection?: SortDirection;
   userId: number;
-} & StartAndEndDates;
+};
 
 export type GoalQueryOptions = {
   userId: number;
-};
+} & StartAndEndDates;
 
 export type UserQueryOptions = {
   withPassword?: boolean;

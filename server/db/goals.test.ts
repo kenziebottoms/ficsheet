@@ -9,6 +9,7 @@ import {
   test,
   vi,
 } from "vitest";
+import _ from "lodash";
 
 import type { Goal, WithId } from "../../src/types";
 
@@ -16,7 +17,6 @@ import { deleteGoal, insertGoal, queryGoals, updateGoal } from "./goals";
 import { insertUser } from "./users";
 import { insertFic } from "./fics";
 import { sql } from "./sql";
-import _ from "lodash";
 
 vi.mock("./config", () => {
   const [postgresRoot] = inject("templateUrl").split("/ficsheet_template");
@@ -205,6 +205,39 @@ suite("queryGoals", () => {
     });
     const goals = await queryGoals({ userId: -1 });
     expect(goals).toMatchObject([]);
+  });
+  suite("with dates", () => {
+    test("with start date", async () => {
+      await insertGoal({
+        name: "goal 3",
+        targetWordCount: 620,
+        startDate: "2026-06-03",
+        endDate: "2026-08-01",
+        color: "emerald",
+        userId,
+      });
+      await insertGoal({
+        name: "goal 1",
+        targetWordCount: 620,
+        startDate: "2026-05-01",
+        endDate: "2026-06-01",
+        color: "emerald",
+        userId,
+      });
+      await insertGoal({
+        name: "goal 2",
+        targetWordCount: 620,
+        startDate: "2026-06-02",
+        endDate: "2026-08-30",
+        color: "emerald",
+        userId,
+      });
+      const goals = await queryGoals({
+        startDate: "2026-06-02",
+        userId,
+      });
+      expect(goals).toMatchObject([{ name: "goal 3" }, { name: "goal 2" }]);
+    });
   });
 });
 
