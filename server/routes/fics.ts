@@ -78,7 +78,7 @@ ficsRouter.delete("/:id", async (req: RequestWithId, res) => {
 });
 
 /**
- * PUT /api/fics/:idasync
+ * PUT /api/fics/:id
  */
 ficsRouter.put("/:id", async (req: RequestWithId, res) => {
   const user = req.user as WithId<User>;
