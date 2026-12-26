@@ -12,12 +12,12 @@ import type {
 import {
   getAllShips,
   getEntriesByYear,
-  getFandomsByYear,
   getFicsByYear,
   getShippiness,
   select,
   selectUsers,
 } from "../db/queries.ts";
+import { queryFandoms } from "../db/fandoms.ts";
 
 import authRouter from "./auth/index.ts";
 import entriesRouter from "./entries.ts";
@@ -59,20 +59,20 @@ apiRouter.use("/fics", ficsRouter);
 /**
  * GET /api/fandoms
  */
-apiRouter.get("/fandoms", (req, res) => {
+apiRouter.get("/fandoms", async (req, res) => {
   const user = req.user as WithId<User>;
   console.log("fetching fandoms (all time)");
-  const data = getFandomsByYear(null, user.id);
+  const data = await queryFandoms({ userId: user.id });
   return res.json(data).status(200);
 });
 
 /**
  * GET /api/fandomSummary
  */
-apiRouter.get("/fandomSummary", (req, res) => {
+apiRouter.get("/fandomSummary", async (req, res) => {
   const user = req.user as WithId<User>;
   console.log("fetching fandoms (all time)");
-  const fandoms = getFandomsByYear(null, user.id).filter(
+  const fandoms = (await queryFandoms({ userId: user.id })).filter(
     ({ name }) => name !== "Non-fiction",
   );
   const longestRunning = _.maxBy(fandoms, "yearsWritten");
