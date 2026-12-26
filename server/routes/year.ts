@@ -8,14 +8,13 @@ import {
   getYearlyWhereClause,
   select,
 } from "../db/queries.ts";
+import { queryEntries } from "../db/entries.ts";
+import { queryFandoms } from "../db/fandoms.ts";
+import { queryFics } from "../db/fics.ts";
+import { queryGoals } from "../db/goals.ts";
 
 import { type YearRequest } from "../types.ts";
 import { validateYear } from "../utils.ts";
-import { queryEntries } from "../db/entries.ts";
-import { queryGoals } from "../db/goals.ts";
-import { validateId } from "./entries.ts";
-import { queryFics } from "../db/fics.ts";
-import { queryFandoms } from "../db/fandoms.ts";
 
 const yearRouter = express.Router({
   // pass nested route params to children
