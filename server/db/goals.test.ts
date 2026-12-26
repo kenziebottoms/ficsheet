@@ -207,118 +207,82 @@ suite("queryGoals", () => {
     expect(goals).toMatchObject([]);
   });
   suite("with dates", () => {
-    test("with start date", async () => {
+    beforeEach(async () => {
       await insertGoal({
-        name: "goal 3",
-        targetWordCount: 620,
-        startDate: "2026-06-03",
-        endDate: "2026-08-01",
-        color: "emerald",
+        name: "start 25 to end 25",
+        targetWordCount: 693,
+        startDate: "2025-01-01",
+        endDate: "2025-12-31",
+        color: "pink",
         userId,
       });
       await insertGoal({
-        name: "goal 1",
+        name: "mid 25 to mid 26",
         targetWordCount: 620,
-        startDate: "2026-05-01",
+        startDate: "2025-06-01",
         endDate: "2026-06-01",
         color: "emerald",
         userId,
       });
       await insertGoal({
-        name: "goal 2",
+        name: "start 26 to end 26",
         targetWordCount: 620,
-        startDate: "2026-06-02",
-        endDate: "2026-08-30",
+        startDate: "2026-01-01",
+        endDate: "2026-12-31",
         color: "emerald",
         userId,
       });
-      const goals = await queryGoals({
-        startDate: "2026-06-02",
+      await insertGoal({
+        name: "mid 26 to mid 27",
+        targetWordCount: 620,
+        startDate: "2026-06-01",
+        endDate: "2027-08-01",
+        color: "emerald",
         userId,
       });
-      expect(goals).toMatchObject([{ name: "goal 3" }, { name: "goal 2" }]);
+      await insertGoal({
+        name: "start 27 to end 27",
+        targetWordCount: 620,
+        startDate: "2027-01-01",
+        endDate: "2027-12-31",
+        color: "lime",
+        userId,
+      });
+    });
+    test("with start date", async () => {
+      const goals = await queryGoals({
+        startDate: "2026-01-01",
+        userId,
+      });
+      expect(goals).toMatchObject([
+        { name: "mid 25 to mid 26" },
+        { name: "start 26 to end 26" },
+        { name: "mid 26 to mid 27" },
+        { name: "start 27 to end 27" },
+      ]);
     });
     test("with end date", async () => {
-      await insertGoal({
-        name: "goal 3",
-        targetWordCount: 620,
-        startDate: "2026-06-03",
-        endDate: "2026-08-01",
-        color: "emerald",
-        userId,
-      });
-      await insertGoal({
-        name: "goal 1",
-        targetWordCount: 620,
-        startDate: "2026-05-01",
-        endDate: "2026-05-31",
-        color: "emerald",
-        userId,
-      });
-      await insertGoal({
-        name: "goal 2",
-        targetWordCount: 620,
-        startDate: "2026-06-02",
-        endDate: "2026-08-30",
-        color: "emerald",
-        userId,
-      });
       const goals = await queryGoals({
-        endDate: "2026-06-01",
+        endDate: "2026-12-31",
         userId,
       });
-      expect(goals).toMatchObject([{ name: "goal 1" }]);
+      expect(goals).toMatchObject([
+        { name: "start 25 to end 25" },
+        { name: "mid 25 to mid 26" },
+        { name: "start 26 to end 26" },
+        { name: "mid 26 to mid 27" },
+      ]);
     });
     test("start and end dates", async () => {
-      await insertGoal({
-        name: "goal 5",
-        targetWordCount: 620,
-        startDate: "2025-06-03",
-        endDate: "2025-08-01",
-        color: "emerald",
-        userId,
-      });
-      await insertGoal({
-        name: "goal 3",
-        targetWordCount: 620,
-        startDate: "2025-06-03",
-        endDate: "2026-08-01",
-        color: "emerald",
-        userId,
-      });
-      await insertGoal({
-        name: "goal 1",
-        targetWordCount: 620,
-        startDate: "2026-05-01",
-        endDate: "2026-05-31",
-        color: "emerald",
-        userId,
-      });
-      await insertGoal({
-        name: "goal 2",
-        targetWordCount: 620,
-        startDate: "2027-01-02",
-        endDate: "2027-02-15",
-        color: "emerald",
-        userId,
-      });
-      await insertGoal({
-        name: "goal 4",
-        targetWordCount: 652,
-        startDate: "2026-11-02",
-        endDate: "2027-02-15",
-        color: "emerald",
-        userId,
-      });
       const goals = await queryGoals({
         startDate: "2026-01-01",
         endDate: "2026-12-31",
         userId,
       });
       expect(goals).toMatchObject([
-        { name: "goal 3" },
-        { name: "goal 1" },
-        { name: "goal 4" },
+        { name: "mid 25 to mid 26" },
+        { name: "start 26 to end 26" },
+        { name: "mid 26 to mid 27" },
       ]);
     });
   });
