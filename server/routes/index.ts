@@ -9,15 +9,11 @@ import type {
   ShipSummary,
 } from "../../src/types.ts";
 
-import {
-  getAllShips,
-  getShippiness,
-  select,
-  selectUsers,
-} from "../db/queries.ts";
+import { getAllShips, getShippiness, select } from "../db/queries.ts";
 import { queryEntries } from "../db/entries.ts";
 import { queryFandoms } from "../db/fandoms.ts";
 import { queryFics } from "../db/fics.ts";
+import { queryUsers } from "../db/users.ts";
 
 import authRouter from "./auth/index.ts";
 import entriesRouter from "./entries.ts";
@@ -133,9 +129,9 @@ apiRouter.get("/shipSummary", (req, res) => {
 /**
  * GET /api/users
  */
-apiRouter.get("/users", (_req, res) => {
+apiRouter.get("/users", async (_req, res) => {
   console.log("fetching users");
-  const data = selectUsers();
+  const data = await queryUsers();
   return res.json(data).status(200);
 });
 
