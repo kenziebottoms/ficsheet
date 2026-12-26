@@ -1,5 +1,7 @@
 import { sql } from "./sql.ts";
 
+import { getOrderByFragment } from "./utils.ts";
+
 import type { WithId, WordCountEntry } from "../../src/types";
 import type { WithUserId } from "../types.ts";
 import type { EntryQueryOptions } from "./types.ts";
@@ -43,7 +45,7 @@ export const queryEntries = ({
       ${startDate ? sql`entry.date::date >= ${startDate} AND` : sql``}
       ${endDate ? sql`entry.date::date <= ${endDate} AND` : sql``}
       entry."userId" = ${userId} AND fic_table."userId" = ${userId}
-    ${orderBy ? sql`ORDER BY ${sql(orderBy)} ${sortDirection === "DESC" ? sql`DESC` : sql`ASC`}` : sql``}
+    ${getOrderByFragment(orderBy, sortDirection)}
   `;
 };
 export const getAvailableYears = async (userId: number) => {

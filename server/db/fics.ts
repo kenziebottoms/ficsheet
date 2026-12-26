@@ -1,5 +1,7 @@
 import { sql } from "./sql.ts";
 
+import { getOrderByFragment } from "./utils.ts";
+
 import type { Fic, WithId } from "../../src/types";
 import type { WithUserId } from "../types.ts";
 import type { FicQueryOptions } from "./types.ts";
@@ -13,7 +15,7 @@ export const queryFics = ({
     SELECT ${sql(["id", "userId", "fandom", "name", "ship"])}
     FROM fic
     where "userId" = ${userId}
-    ${orderBy ? sql`ORDER BY ${sql(orderBy)} ${sortDirection === "DESC" ? sql`DESC` : sql`ASC`}` : sql``}
+    ${getOrderByFragment(orderBy, sortDirection)}
   `;
 };
 

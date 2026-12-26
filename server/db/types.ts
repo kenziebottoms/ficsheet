@@ -7,26 +7,29 @@ type StartAndEndDates = {
   startDate?: string;
 };
 
-export type EntryQueryOptions = {
-  id?: number;
+type SortOptions = {
   orderBy?: string;
   sortDirection?: SortDirection;
+};
+
+export type EntryQueryOptions = {
+  id?: number;
   userId: number;
-} & StartAndEndDates;
+} & SortOptions &
+  StartAndEndDates;
 
 export type FandomQueryOptions = {
   userId: number;
 } & StartAndEndDates;
 
 export type FicQueryOptions = {
-  orderBy?: string;
-  sortDirection?: SortDirection;
   userId: number;
-};
+} & SortOptions;
 
 export type GoalQueryOptions = {
   userId: number;
-} & StartAndEndDates;
+} & SortOptions &
+  StartAndEndDates;
 
 export type UserQueryOptions = {
   withPassword?: boolean;
