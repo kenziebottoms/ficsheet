@@ -10,9 +10,11 @@ import {
   beforeEach,
 } from "vitest";
 
+import type { Fic, WithId } from "../../src/types";
+
 import { insertUser } from "./users";
 import { sql } from "./sql";
-import { deleteFic, insertFic, queryFics } from "./fics";
+import { deleteFic, insertFic, queryFics, updateFic } from "./fics";
 
 vi.mock("./config", () => {
   const [postgresRoot] = inject("templateUrl").split("/ficsheet_template");
@@ -225,5 +227,63 @@ suite("insertFic", () => {
     ).rejects.toThrow(
       'insert or update on table "fic" violates foreign key constraint "fic_userId_fkey"',
     );
+  });
+});
+
+suite("updateFic", () => {
+  let original: WithId<Fic>;
+  beforeEach(async () => {
+    original = await insertFic({
+      fandom: "fandom",
+      name: "name",
+      ship: null,
+      userId,
+    });
+  });
+  test("happy path", async () => {
+    expect(original).toEqual({
+      id: original.id,
+      fandom: "fandom",
+      name: "name",
+      ship: null,
+    });
+
+    const updated = await updateFic({
+      id: original.id,
+      userId,
+      fandom: "fandom2",
+      ship: "ship",
+      name: "new name",
+    });
+    expect(updated).toEqual({
+      id: original.id,
+      fandom: "fandom2",
+      ship: "ship",
+      name: "new name",
+    });
+  });
+  test("silently refuse to change the userId", async () => {
+    const otherUser = await insertUser({
+      username: "some_guy",
+      email: "some_guy@mail.com",
+      hashedPassword: "",
+      salt: "",
+    });
+    await updateFic({
+      ...original,
+      userId: otherUser.id,
+    });
+    const ficsByOtherUser = await queryFics({ userId: otherUser.id });
+    const ficsByUser = await queryFics({ userId });
+    expect(ficsByOtherUser).toEqual([]);
+    expect(ficsByUser).toEqual([
+      {
+        id: original.id,
+        fandom: "fandom",
+        name: "name",
+        ship: null,
+        userId,
+      },
+    ]);
   });
 });

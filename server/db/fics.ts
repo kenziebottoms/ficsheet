@@ -47,3 +47,29 @@ export const insertFic = async (fic: WithUserId<Fic>): Promise<WithId<Fic>> =>
       return reject(err);
     }
   });
+
+export const updateFic = (
+  _fic: WithId<WithUserId<Fic>>,
+): Promise<WithId<Fic>> =>
+  new Promise(async (resolve, reject) => {
+    const fic: WithId<WithUserId<Fic>> = {
+      id: _fic.id,
+      userId: _fic.userId,
+      name: _fic.name,
+      fandom: _fic.fandom,
+      ship: _fic.ship,
+    };
+    try {
+      const updatedFic: WithId<Fic>[] = await sql`
+          UPDATE fic SET ${sql(fic, "fandom", "name", "ship")}
+          WHERE fic.id = ${fic.id} 
+          RETURNING id, fandom, name, ship
+        `;
+      if (!updatedFic.length) {
+        reject(new Error("There was a problem updating your fic."));
+      }
+      return resolve(updatedFic[0]);
+    } catch (err: any) {
+      return reject(err);
+    }
+  });
