@@ -9,15 +9,11 @@ import type {
   ShipSummary,
 } from "../../src/types.ts";
 
-import {
-  getAllShips,
-  getEntriesByYear,
-  getFandomsByYear,
-  getFicsByYear,
-  getShippiness,
-  select,
-  selectUsers,
-} from "../db/queries.ts";
+import { getAllShips, getShippiness, select } from "../db/queries.ts";
+import { queryEntries } from "../db/entries.ts";
+import { queryFandoms } from "../db/fandoms.ts";
+import { queryFics } from "../db/fics.ts";
+import { queryUsers } from "../db/users.ts";
 
 import authRouter from "./auth/index.ts";
 import entriesRouter from "./entries.ts";
@@ -46,11 +42,11 @@ apiRouter.use("/entries", entriesRouter);
 /**
  * GET /api/export
  */
-apiRouter.get("/export", (req, res) => {
+apiRouter.get("/export", async (req, res) => {
   const user = req.user as WithId<User>;
   console.log(`fetching fics (all time)`);
-  const entries = getEntriesByYear(null, undefined, user.id);
-  const fics = getFicsByYear(null, user.id);
+  const entries = await queryEntries({ userId: user.id });
+  const fics = await queryFics({ userId: user.id });
   return res.json({ entries, fics }).status(200);
 });
 
@@ -59,20 +55,20 @@ apiRouter.use("/fics", ficsRouter);
 /**
  * GET /api/fandoms
  */
-apiRouter.get("/fandoms", (req, res) => {
+apiRouter.get("/fandoms", async (req, res) => {
   const user = req.user as WithId<User>;
   console.log("fetching fandoms (all time)");
-  const data = getFandomsByYear(null, user.id);
+  const data = await queryFandoms({ userId: user.id });
   return res.json(data).status(200);
 });
 
 /**
  * GET /api/fandomSummary
  */
-apiRouter.get("/fandomSummary", (req, res) => {
+apiRouter.get("/fandomSummary", async (req, res) => {
   const user = req.user as WithId<User>;
   console.log("fetching fandoms (all time)");
-  const fandoms = getFandomsByYear(null, user.id).filter(
+  const fandoms = (await queryFandoms({ userId: user.id })).filter(
     ({ name }) => name !== "Non-fiction",
   );
   const longestRunning = _.maxBy(fandoms, "yearsWritten");
@@ -133,9 +129,9 @@ apiRouter.get("/shipSummary", (req, res) => {
 /**
  * GET /api/users
  */
-apiRouter.get("/users", (_req, res) => {
+apiRouter.get("/users", async (_req, res) => {
   console.log("fetching users");
-  const data = selectUsers();
+  const data = await queryUsers();
   return res.json(data).status(200);
 });
 

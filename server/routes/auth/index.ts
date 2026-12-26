@@ -4,7 +4,8 @@ import jwt from "jsonwebtoken";
 import passport from "./passportStrategy.ts";
 import { hashPassword } from "./utils.ts";
 
-import { insertUser, selectAvailableYears } from "../../db/queries.ts";
+import { getAvailableYears } from "../../db/entries.ts";
+import { insertUser } from "../../db/users.ts";
 import type { ApiError } from "../../types.ts";
 
 import type { User, WithId } from "../../../src/types.ts";
@@ -32,13 +33,13 @@ authRouter.post("/login", (req, res) => {
     jwt.sign(
       { user },
       "JWT_SECRET",
-      (err: Error | null, token: string | undefined) => {
+      async (err: Error | null, token: string | undefined) => {
         if (err) {
           return res.json(err);
         }
 
         console.log("setting cookie");
-        const availableYears = selectAvailableYears(user.id);
+        const availableYears = await getAvailableYears(user.id);
         return res
           .cookie("jwt", token, { signed: true })
           .status(200)
@@ -62,8 +63,8 @@ authRouter.post("/signup", function (req, res) {
   const formData = req.body as SignUpFormValues;
 
   hashPassword(formData.password)
-    .then(({ salt, hash }) => {
-      const user = insertUser({
+    .then(async ({ salt, hash }) => {
+      const response = await insertUser({
         username: formData.username,
         email: formData.email,
         salt,
@@ -71,9 +72,9 @@ authRouter.post("/signup", function (req, res) {
       });
       return res.status(201).json({
         user: {
-          id: user.id,
-          email: user.email,
-          username: user.username,
+          id: response.id,
+          email: response.email,
+          username: response.username,
         },
         availableYears: [],
       } as UserIdentity);
@@ -90,9 +91,9 @@ authRouter.use(
 /**
  * GET /api/auth/me
  */
-authRouter.get("/me", (req, res) => {
+authRouter.get("/me", async (req, res) => {
   const user = req.user as WithId<User>;
-  const availableYears = selectAvailableYears(user.id);
+  const availableYears = await getAvailableYears(user.id);
   return res.status(200).json({
     user: req.user,
     availableYears,

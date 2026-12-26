@@ -1,15 +1,15 @@
 import express, { type Request } from "express";
 
-import type { WithId, Fic, User } from "../../src/types.ts";
+import type { WithId, Fic, User, SortDirection } from "../../src/types.ts";
 
-import { deleteFic, getAllFics, insertFic, updateFic } from "../db/queries.ts";
+import { deleteFic, insertFic, queryFics, updateFic } from "../db/fics.ts";
 import { type RequestWithId } from "../types.ts";
 import { validateId } from "../utils.ts";
 
 /** Root URL: /api/fics */
 const ficsRouter = express.Router();
 
-ficsRouter.get("/", (req, res) => {
+ficsRouter.get("/", async (req, res) => {
   const user = req.user as WithId<User>;
   console.log("Getting fics (all time)");
   const { orderBy = "fic.id", dir = "ASC" } = req.query as Record<
@@ -26,7 +26,11 @@ ficsRouter.get("/", (req, res) => {
       .status(400)
       .send("Please supply a valid order property (fic.id|fandom|ship|name).");
   }
-  const data = getAllFics(`ORDER BY ${orderBy} ${dir}`, user.id);
+  const data = await queryFics({
+    userId: user.id,
+    orderBy,
+    sortDirection: (dir as SortDirection) || "ASC",
+  });
   return res.json(data).status(200);
 });
 
@@ -34,11 +38,19 @@ ficsRouter.get("/", (req, res) => {
  * POST /api/fics
  * BODY: Fic[]
  */
-ficsRouter.post("/", (req, res) => {
+ficsRouter.post("/", async (req, res) => {
+  const user = req.user as WithId<User>;
   const fics = req.body as Fic[];
   console.log("posting fics: ", fics);
-  fics.map(insertFic);
-  return res.json(fics).status(200);
+  const results = await Promise.all(
+    fics.map((fic) =>
+      insertFic({
+        ...fic,
+        userId: user.id,
+      }),
+    ),
+  );
+  return res.json(results).status(201);
 });
 
 /**
@@ -55,17 +67,20 @@ ficsRouter.use("/:id", (req: Request<{ id?: string }>, res, next) => {
 /**
  * DELETE /api/fics/:id
  */
-ficsRouter.delete("/:id", (req: RequestWithId, res) => {
+ficsRouter.delete("/:id", async (req: RequestWithId, res) => {
   const user = req.user as WithId<User>;
   console.log("deleting fic: ", req.params.id);
-  deleteFic(req.params.id, user.id);
-  return res.json(req.params.id).status(204);
+  const itemsDeleted = await deleteFic({
+    id: validateId(req.params.id) as number,
+    userId: user.id,
+  });
+  return res.json(itemsDeleted).status(itemsDeleted === 1 ? 204 : 404);
 });
 
 /**
  * PUT /api/fics/:id
  */
-ficsRouter.put("/:id", (req: RequestWithId, res) => {
+ficsRouter.put("/:id", async (req: RequestWithId, res) => {
   const user = req.user as WithId<User>;
   const fic = req.body as WithId<Fic>;
   console.log("putting fic: ", fic);
@@ -83,8 +98,11 @@ ficsRouter.put("/:id", (req: RequestWithId, res) => {
         `The ID in the body (${fic.id}) does not match the route-provided ID (${req.params.id}).`,
       );
   }
-  updateFic(fic as WithId<Fic>, user.id);
-  return res.json(fic).status(204);
+  const result = await updateFic({
+    ...fic,
+    userId: user.id,
+  });
+  return res.json(result).status(204);
 });
 
 export default ficsRouter;
