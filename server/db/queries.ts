@@ -30,13 +30,6 @@ export const selectUserByUsername = (
   return null;
 };
 
-export const selectAvailableYears = (userId: number): number[] => {
-  const data = select<{ year: string }>(
-    `DISTINCT strftime('%Y', date) as year FROM word_count WHERE word_count.userId = ${userId} ORDER BY year DESC`,
-  );
-  return data.map(({ year }) => parseInt(year, 10));
-};
-
 export const insertUser = (user: UserWithPassword): WithId<User> => {
   const { username, email, hashedPassword, salt } = user;
   const insert = db.prepare(
