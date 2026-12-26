@@ -4,7 +4,8 @@ import jwt from "jsonwebtoken";
 import passport from "./passportStrategy.ts";
 import { hashPassword } from "./utils.ts";
 
-import { insertUser, selectAvailableYears } from "../../db/queries.ts";
+import { selectAvailableYears } from "../../db/queries.ts";
+import { insertUser } from "../../db/users.ts";
 import type { ApiError } from "../../types.ts";
 
 import type { User, WithId } from "../../../src/types.ts";
@@ -62,8 +63,8 @@ authRouter.post("/signup", function (req, res) {
   const formData = req.body as SignUpFormValues;
 
   hashPassword(formData.password)
-    .then(({ salt, hash }) => {
-      const user = insertUser({
+    .then(async ({ salt, hash }) => {
+      const response = await insertUser({
         username: formData.username,
         email: formData.email,
         salt,
@@ -71,9 +72,9 @@ authRouter.post("/signup", function (req, res) {
       });
       return res.status(201).json({
         user: {
-          id: user.id,
-          email: user.email,
-          username: user.username,
+          id: response.id,
+          email: response.email,
+          username: response.username,
         },
         availableYears: [],
       } as UserIdentity);
