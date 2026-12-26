@@ -8,12 +8,6 @@ import { validateYear } from "../utils.ts";
 
 export const db = new DatabaseSync("ficsheet.sqlite");
 
-export const selectUsers = (whereClause = ""): WithId<User>[] => {
-  const users = select<WithId<User>>(
-    `id, username, email from user ${whereClause};`,
-  );
-  return users;
-};
 export const selectUsersWithPassword = (
   whereClause = "",
 ): WithId<UserWithPassword>[] => {
@@ -28,19 +22,6 @@ export const selectUserByUsername = (
   const userLookup = selectUsersWithPassword(`WHERE username = '${username}'`);
   if (userLookup && userLookup.length > 0) return userLookup[0];
   return null;
-};
-
-export const insertUser = (user: UserWithPassword): WithId<User> => {
-  const { username, email, hashedPassword, salt } = user;
-  const insert = db.prepare(
-    `INSERT INTO user (username, email, hashed_password, salt) VALUES (?, ?, ?, ?)`,
-  );
-  const result = insert.run(username, email, hashedPassword, salt);
-  return {
-    username: user.username,
-    email: user.email,
-    id: result.lastInsertRowid as number,
-  };
 };
 
 export const getAllShips = (userId: number) =>
