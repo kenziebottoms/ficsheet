@@ -56,7 +56,6 @@ export const queryGoals = ({
       goal.id, goal."userId", goal.name, goal.color, "endDate"::text, "startDate"::text,
       goal."ficId", goal.fandom, goal.ship, "targetWordCount"
     FROM goal
-    LEFT JOIN fic ON goal."ficId" = fic.id
     WHERE
       ${startDate ? sql`(goal."startDate"::date >= ${startDate} OR goal."endDate"::date >= ${startDate}) AND` : sql``}
       ${endDate ? sql`(goal."startDate"::date <= ${endDate} OR goal."endDate"::date <= ${endDate}) AND` : sql``}
