@@ -10,8 +10,9 @@ import type {
   User,
 } from "../../src/types.ts";
 
-import { validateId } from "../routes/entries.ts";
-import type { ApiError, ShipIndexStats, UserWithPassword } from "../types.ts";
+import type { ShipIndexStats, UserWithPassword } from "../types.ts";
+
+import { validateYear } from "../utils.ts";
 
 export const db = new DatabaseSync("ficsheet.sqlite");
 
@@ -359,18 +360,6 @@ export function select<TRow>(query: string): TRow[] {
   const q = db.prepare(`SELECT ${query}`);
   return q.all() as TRow[];
 }
-
-/** Return a parsed valid positive integer or false given a string? number. */
-export const validateYear = (year?: string | number | null): number | false => {
-  if (!year) return false;
-  const parsedYear = parseInt(`${year}`, 10);
-  // falsy check covers null, undefined, NaN, 0, negative values
-  if (!parsedYear || parsedYear > 2100 || parsedYear < 1900) {
-    console.log(`invalid year ${year}`);
-    return false;
-  }
-  return parsedYear;
-};
 
 export const getYearlyWhereClause = (
   year: string | number | null | undefined,

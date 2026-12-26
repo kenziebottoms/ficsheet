@@ -11,9 +11,10 @@ import {
   getGoalsByYear,
   getYearlyWhereClause,
   select,
-  validateYear,
 } from "../db/queries.ts";
+
 import { type YearRequest } from "../types.ts";
+import { validateYear } from "../utils.ts";
 
 const yearRouter = express.Router({
   // pass nested route params to children
