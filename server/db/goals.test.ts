@@ -286,6 +286,70 @@ suite("queryGoals", () => {
       ]);
     });
   });
+  suite("ordering", () => {
+    beforeEach(async () => {
+      await insertGoal({
+        name: "alpha",
+        targetWordCount: 693,
+        startDate: "2026-01-01",
+        endDate: "2026-03-31",
+        color: "pink",
+        userId,
+      });
+      await insertGoal({
+        name: "beta",
+        targetWordCount: 10000,
+        startDate: "2026-06-01",
+        endDate: "2026-07-31",
+        color: "orange",
+        userId,
+      });
+      await insertGoal({
+        name: "charlie",
+        targetWordCount: 800,
+        startDate: "2025-01-01",
+        endDate: "2025-12-31",
+        color: "lime",
+        userId,
+      });
+    });
+    test("name asc", async () => {
+      const goals = await queryGoals({
+        userId,
+        orderBy: "name",
+        sortDirection: "DESC",
+      });
+      expect(goals).toMatchObject([
+        { name: "charlie" },
+        { name: "beta" },
+        { name: "alpha" },
+      ]);
+    });
+    test("start date desc", async () => {
+      const goals = await queryGoals({
+        userId,
+        orderBy: "startDate",
+        sortDirection: "DESC",
+      });
+      expect(goals).toMatchObject([
+        { name: "beta" },
+        { name: "alpha" },
+        { name: "charlie" },
+      ]);
+    });
+    test("target word count desc", async () => {
+      const goals = await queryGoals({
+        userId,
+        orderBy: "targetWordCount",
+        sortDirection: "DESC",
+      });
+      expect(goals).toMatchObject([
+        { name: "beta" },
+        { name: "charlie" },
+        { name: "alpha" },
+      ]);
+    });
+  });
 });
 
 suite("insertGoal", () => {

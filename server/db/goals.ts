@@ -3,6 +3,7 @@ import type { WithUserId } from "../types";
 import type { GoalQueryOptions } from "./types.ts";
 
 import { sql } from "./sql.ts";
+import { getOrderByFragment } from "./utils.ts";
 
 /**
  * @param options.id number
@@ -48,6 +49,8 @@ export const insertGoal = async (
 
 export const queryGoals = ({
   endDate,
+  orderBy,
+  sortDirection,
   startDate,
   userId,
 }: GoalQueryOptions) => {
@@ -60,6 +63,7 @@ export const queryGoals = ({
       ${startDate ? sql`(goal."startDate"::date >= ${startDate} OR goal."endDate"::date >= ${startDate}) AND` : sql``}
       ${endDate ? sql`(goal."startDate"::date <= ${endDate} OR goal."endDate"::date <= ${endDate}) AND` : sql``}
       goal."userId" = ${userId}
+    ${getOrderByFragment(orderBy, sortDirection)}
   `;
 };
 
