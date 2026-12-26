@@ -11,13 +11,13 @@ import type {
 
 import {
   getAllShips,
-  getEntriesByYear,
-  getFicsByYear,
   getShippiness,
   select,
   selectUsers,
 } from "../db/queries.ts";
+import { queryEntries } from "../db/entries.ts";
 import { queryFandoms } from "../db/fandoms.ts";
+import { queryFics } from "../db/fics.ts";
 
 import authRouter from "./auth/index.ts";
 import entriesRouter from "./entries.ts";
@@ -46,11 +46,11 @@ apiRouter.use("/entries", entriesRouter);
 /**
  * GET /api/export
  */
-apiRouter.get("/export", (req, res) => {
+apiRouter.get("/export", async (req, res) => {
   const user = req.user as WithId<User>;
   console.log(`fetching fics (all time)`);
-  const entries = getEntriesByYear(null, undefined, user.id);
-  const fics = getFicsByYear(null, user.id);
+  const entries = await queryEntries({ userId: user.id });
+  const fics = await queryFics({ userId: user.id });
   return res.json({ entries, fics }).status(200);
 });
 
