@@ -4,8 +4,7 @@ import type { WithId, Fic, User } from "../../src/types.ts";
 
 import { deleteFic, getAllFics, insertFic, updateFic } from "../db/queries.ts";
 import { type RequestWithId } from "../types.ts";
-
-import { validateId } from "./entries.ts";
+import { validateId } from "../utils.ts";
 
 /** Root URL: /api/fics */
 const ficsRouter = express.Router();

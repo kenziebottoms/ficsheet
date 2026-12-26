@@ -1,3 +1,13 @@
+/** Return a valid positive integer or false given a string? id. */
+export const validateId = (id?: string) => {
+  console.log(`validating entry ID ${id}`);
+  if (!id) {
+    return false;
+  }
+  const parsedId = parseInt(id, 10);
+  return parsedId ? parsedId : false;
+};
+
 /** Return a parsed valid positive integer or false given a string? number. */
 export const validateYear = (year?: string | number | null): number | false => {
   if (!year) return false;

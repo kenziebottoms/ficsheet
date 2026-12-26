@@ -9,8 +9,7 @@ import {
   updateGoal,
 } from "../db/queries.ts";
 import type { RequestWithId } from "../types.ts";
-
-import { validateId } from "./entries.ts";
+import { validateId } from "../utils.ts";
 
 /** Root URL: /api/goals */
 const goalsRouter = express.Router();

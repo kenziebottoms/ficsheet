@@ -12,7 +12,9 @@ import {
   updateEntry,
 } from "../db/queries.ts";
 import { seedTables } from "../db/setup.ts";
-import { type ApiError, type RequestWithId } from "../types.ts";
+
+import type { RequestWithId } from "../types.ts";
+import { validateId } from "../utils.ts";
 
 /** Root URL: /api/entries/:id */
 const entriesRouter = express.Router();
@@ -129,16 +131,6 @@ entriesRouter.post("/seed", (_req, res) => {
   seedTables();
   return res.status(201);
 });
-
-/** Return a valid positive integer or false given a string? id. */
-export const validateId = (id?: string) => {
-  console.log(`validating entry ID ${id}`);
-  if (!id) {
-    return false;
-  }
-  const parsedId = parseInt(id, 10);
-  return parsedId ? parsedId : false;
-};
 
 /**
  * Validate `id` param
