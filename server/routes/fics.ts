@@ -2,7 +2,7 @@ import express, { type Request } from "express";
 
 import type { WithId, Fic, User, SortDirection } from "../../src/types.ts";
 
-import { deleteFic, insertFic, queryFics } from "../db/fics.ts";
+import { deleteFic, insertFic, queryFics, updateFic } from "../db/fics.ts";
 import { type RequestWithId } from "../types.ts";
 import { validateId } from "../utils.ts";
 
