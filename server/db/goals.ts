@@ -59,7 +59,7 @@ export const queryGoals = ({
     LEFT JOIN fic ON goal."ficId" = fic.id
     WHERE
       ${startDate ? sql`(goal."startDate"::date >= ${startDate} OR goal."endDate"::date >= ${startDate}) AND` : sql``}
-      ${endDate ? sql`(goal."endDate"::date <= ${endDate} OR goal."endDate"::date <= ${endDate}) AND` : sql``}
+      ${endDate ? sql`(goal."startDate"::date <= ${endDate} OR goal."endDate"::date <= ${endDate}) AND` : sql``}
       goal."userId" = ${userId}
   `;
 };

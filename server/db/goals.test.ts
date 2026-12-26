@@ -269,6 +269,58 @@ suite("queryGoals", () => {
       });
       expect(goals).toMatchObject([{ name: "goal 1" }]);
     });
+    test("start and end dates", async () => {
+      await insertGoal({
+        name: "goal 5",
+        targetWordCount: 620,
+        startDate: "2025-06-03",
+        endDate: "2025-08-01",
+        color: "emerald",
+        userId,
+      });
+      await insertGoal({
+        name: "goal 3",
+        targetWordCount: 620,
+        startDate: "2025-06-03",
+        endDate: "2026-08-01",
+        color: "emerald",
+        userId,
+      });
+      await insertGoal({
+        name: "goal 1",
+        targetWordCount: 620,
+        startDate: "2026-05-01",
+        endDate: "2026-05-31",
+        color: "emerald",
+        userId,
+      });
+      await insertGoal({
+        name: "goal 2",
+        targetWordCount: 620,
+        startDate: "2027-01-02",
+        endDate: "2027-02-15",
+        color: "emerald",
+        userId,
+      });
+      await insertGoal({
+        name: "goal 4",
+        targetWordCount: 652,
+        startDate: "2026-11-02",
+        endDate: "2027-02-15",
+        color: "emerald",
+        userId,
+      });
+      const goals = await queryGoals({
+        startDate: "2026-01-01",
+        endDate: "2026-12-31",
+        userId,
+      });
+      expect(goals).toMatchObject([
+        { name: "goal 3" },
+        { name: "goal 1" },
+        { name: "goal 4" },
+      ]);
+    });
   });
 });
 
